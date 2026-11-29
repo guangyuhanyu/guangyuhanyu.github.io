@@ -1,4 +1,4 @@
-/*! gy-tools.js v7.6 · Công cụ giáo viên Guangyu Hanyu (dùng chung mọi quyển: q1…, h1–h4…)
+/*! gy-tools.js v7.9 · Công cụ giáo viên Guangyu Hanyu (dùng chung mọi quyển: q1…, h1–h4…)
  * Bút · dạ quang · tẩy · ô chữ (có pinyin) · dấu ✓ ✗ · trình chiếu phóng to · tải PDF · mở bảng trắng.
  * Đặt tại https://guangyuhanyu.github.io/gy-tools.js (cùng gy-pinyin.js). Chỉ chạy trên máy đã bật ?gv=1.
  * Sửa công cụ = chỉ cần up lại file này.
@@ -20,11 +20,11 @@ var CSS=[
 '.gyNotes{position:absolute;left:0;top:0;width:100%;height:100%}',
 '.gyNote{position:absolute;pointer-events:none}',
 'html:not(.gyAct) .gyNote,html.gyT-tx .gyNote{pointer-events:auto;cursor:move;touch-action:none}html .gyNote.ed{cursor:text}','html:not(.gyAct) .gyNote:hover .gyNt,html:not(.gyAct) .gyNote.py:hover .gyNr,html.gyT-tx .gyNote:hover .gyNt,html.gyT-tx .gyNote.py:hover .gyNr{outline:1px dashed rgba(73,113,126,.5);outline-offset:2px}','.gyNote.drag{opacity:.85}.gyNote.drag .gyNt,.gyNote.drag .gyNr{box-shadow:0 0 0 2px #2a5d76!important}','.gyNote.ed{visibility:hidden}','.gyNh .mv{display:none!important}','.gyStp{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}',
-'.gyNt,.gyNr{font-family:\"Kaiti SC\",\"STKaiti\",\"KaiTi\",\"楷体\",\"Noto Serif SC\",\"Songti SC\",serif;font-weight:400;white-space:pre;padding:0 2px;border-radius:4px}',
+'.gyNt,.gyNr{font-family:\"LXGW WenKai\",\"Kaiti SC\",\"STKaiti\",\"KaiTi\",\"楷体\",\"Noto Serif SC\",\"Songti SC\",serif;font-weight:400;white-space:pre;padding:0 2px;border-radius:4px}',
 '.gyNt{line-height:1.3;outline:none}',
 '.gyNr{display:none;line-height:1.15}.gyNr .gyL{display:block;white-space:nowrap}.gyNr .gyR{display:inline-flex!important;flex-direction:column!important;align-items:center;vertical-align:bottom;margin:0 .04em}.gyNr .gyR i{display:block!important;visibility:visible!important;font:400 .46em/1.25 "Be Vietnam Pro",Andika,system-ui,sans-serif!important;font-style:normal!important;letter-spacing:0;opacity:.95;white-space:nowrap}.gyNr .gyR b{display:block;font-weight:400}.gyNr .gyC{vertical-align:bottom}',
 '.gyNote.py:not(.ed) .gyNt{display:none}.gyNote.py:not(.ed) .gyNr{display:block}',
-'#gyEd{position:fixed;z-index:2147482400;display:none;min-width:.6em;min-height:1.3em;line-height:1.3;padding:0 2px;white-space:pre;outline:1.5px dashed rgba(207,61,47,.7);outline-offset:3px;background:rgba(255,253,248,.55);font-family:\"Kaiti SC\",\"STKaiti\",\"KaiTi\",\"楷体\",\"Noto Serif SC\",\"Songti SC\",serif;font-weight:400;cursor:text;-webkit-user-select:text;user-select:text;caret-color:#CF3D2F}',
+'#gyEd{position:fixed;z-index:2147482400;display:none;min-width:.6em;min-height:1.3em;line-height:1.3;padding:0 2px;white-space:pre;outline:1.5px dashed rgba(207,61,47,.7);outline-offset:3px;background:rgba(255,253,248,.55);font-family:\"LXGW WenKai\",\"Kaiti SC\",\"STKaiti\",\"KaiTi\",\"楷体\",\"Noto Serif SC\",\"Songti SC\",serif;font-weight:400;cursor:text;-webkit-user-select:text;user-select:text;caret-color:#CF3D2F}',
 '.gyNh{position:absolute;left:-4px;top:-30px;display:flex;gap:4px;padding:2px 4px 10px 4px;visibility:hidden;transition:visibility 0s .5s}',
 'html.gyT-tx .gyNote:hover .gyNh,html:not(.gyAct) .gyNote:hover .gyNh{visibility:visible;transition-delay:0s}.gyNote.ed .gyNh{visibility:hidden!important}',
 '.gyNh span{display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:6px;background:#2a5d76;color:#fbf6ec;font:700 13px system-ui;cursor:move;user-select:none;-webkit-user-select:none}',
@@ -68,7 +68,7 @@ var IFR=false,PDOC=null;try{IFR=window.parent!==window;PDOC=IFR?window.parent.do
 var DE=document.documentElement,NS='http://www.w3.org/2000/svg';
 var DECK=document.getElementById('deck');
 var root=null;
-if(!DECK){var cand=[].slice.call(document.querySelectorAll('.gy-root,.lesson,.wrap,.app,#app,.page,main,.bai,.gy-khung,.box')),ba=0;
+if(!DECK){var cand=[].slice.call(document.querySelectorAll('.gy-root,.lesson,.wrap,.app,#app,.page,main,.bai,.gy-khung,.box,#stage')),ba=0;
  /* trang lạ: thêm các khối lớn nằm thẳng trong body (bỏ nền cố định) */
  [].slice.call(document.body.children).forEach(function(e){if(/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(e.tagName))return;var ps=getComputedStyle(e).position;if(ps==='fixed'||ps==='absolute')return;if(cand.indexOf(e)<0)cand.push(e);});
  for(var ci=0;ci<cand.length;ci++){var ce=cand[ci],ar=ce.offsetWidth*ce.offsetHeight;if(ar>ba*1.05){ba=ar;root=ce;}}}
@@ -77,7 +77,7 @@ var st=document.createElement('style');st.id='gy-tools-css';st.textContent=CSS;(
 DE.classList.add('gyT');
 
 var on=false,fsUsed=false,zAdj=1,tool='hand',penC='#e53935',hlC='#ffe14d',lzC='#e53935',szI=0,txI=1,mul=1,lzOn=false,selN=null;
-var PEN=[2,3.5,6],HLW=[12,18,26],FS=[18,24,32],STP=[20,28,38];
+var PEN=[2,3.5,6],HLW=[12,18,26],FS=[24,32,42],STP=[20,28,38];
 var COLORS=['#e53935','#1e88e5','#222222','#2eaa4a','#d81b60','#fb8c00'];
 var CN=['đỏ tươi','xanh dương','đen','xanh lá','hồng cánh sen','cam'],SN=['nhỏ','vừa','to'];
 var HLC=['#ffe14d','#ff9ec7','#8ef0c8','#8fd3ff','#ffc29a','#c9a7ff'],HN=['vàng chanh','hồng phấn','xanh bạc hà','xanh da trời','cam đào','tím oải hương'];
@@ -164,7 +164,9 @@ applyBar();
 function zr(){var s=root.__gyS;if(!s)return 1;var w=s.ink.offsetWidth;return w?s.ink.getBoundingClientRect().width/w:1;}
 function rootTop(){return root.getBoundingClientRect().top+(window.scrollY||0);}
 function fit(){if(!on)return;var w=root.offsetWidth||1;root.style.transform='scale('+Math.max(0.5,Math.min(4,(innerWidth-28)/w*zAdj))+')';}
+var SELFFIT=false;try{SELFFIT=!!root&&/absolute|fixed/.test(getComputedStyle(root).position);}catch(e){}
 function enter(){
+ if(SELFFIT){say('Trang này tự vừa màn hình sẵn · dùng bút, chữ… như bình thường');return;}
  if(on||DECK)return;
  var anchor=((window.scrollY||0)-rootTop())/zr();
  root.style.width=root.offsetWidth+'px';root.classList.add('gyZoom');
@@ -183,9 +185,9 @@ function exit(){
  var fix=function(){window.scrollTo(0,Math.max(0,rootTop()+anchor));};fix();setTimeout(fix,250);
 }
 var escT=0;
-function canQuit(){if(on)return true;try{if(IFR&&PDOC&&PDOC.querySelector('.fov,.gy-ov'))return true;}catch(e){}return false;}
+function canQuit(){if(on)return true;try{if(IFR&&PDOC&&PDOC.querySelector('.fov,.gy-ov,.bai-xem'))return true;}catch(e){}return false;}
 function quit(){
- if(IFR&&PDOC){var fv=PDOC.querySelector('.fov,.gy-ov');if(fv){on=false;try{window.parent.focus();}catch(e){}var cb=fv.querySelector('.gy-ovx')||fv.querySelector('button');if(cb)cb.click();return true;}}
+ if(IFR&&PDOC){var fv=PDOC.querySelector('.fov,.gy-ov,.bai-xem');if(fv){on=false;try{window.parent.focus();}catch(e){}var cb=fv.querySelector('.gy-ovx')||fv.querySelector('button');if(cb)cb.click();return true;}}
  if(on){exit();return true;}
  return false;
 }
@@ -327,6 +329,7 @@ function selNote(x){if(selN&&selN.n.el)selN.n.el.classList.remove('sel');selN=x;
 function noteSize(i){var n=selN.n,s=selN.s,f=FS[i]/zOf(s);n.f=f;var w=n.el;if(!w)return;var t=w.querySelector('.gyNt'),rb=w.querySelector('.gyNr');t.style.fontSize=f+'px';rb.style.fontSize=f+'px';if(NPY)rubyNote(n);say('Cỡ ô chữ: '+SN[i]);}
 function setSize(i){if(selN&&selN.n.el&&selN.n.el.parentNode){noteSize(i);return;}mul=1;if(tool==='tx')txI=i;else{szI=i;if(tool==='hand'||tool==='er')tool='pen';}setTool(tool);state();}
 /* ---------- ô chữ: bộ gõ pinyin giống trình đọc sách ---------- */
+(function(){if(document.getElementById('gyKaiF'))return;var l=document.createElement('link');l.id='gyKaiF';l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css';(document.head||DE).appendChild(l);})();
 var EDN=null,gyEd=document.createElement('div');gyEd.id='gyEd';gyEd.setAttribute('contenteditable','true');gyEd.setAttribute('spellcheck','false');document.body.appendChild(gyEd);
 var pendW=null,ib='',icands=[],icp=0,shiftAlone=false,qOpen={d:false,s:false},imeMode='zh';
 try{imeMode=localStorage.getItem('gy-ime-mode')==='en'?'en':'zh';}catch(e){}
@@ -543,6 +546,8 @@ function detachPrint(){
 }
 function prePrint(){
  if(saved)return;
+ /* trang chứa (vd /hsk) thoát trình chiếu TRƯỚC khi đo bố cục để in, nếu không ghi chú sẽ lệch */
+ try{window.dispatchEvent(new CustomEvent('gy-preprint'));}catch(e){}
  PR=DECK||root;freezeMedia();
  var cs=getComputedStyle(PR);
  saved={w:PR.style.width,mw:PR.style.maxWidth,fs:PR.style.fontSize,pd:PR.style.padding};
@@ -556,11 +561,13 @@ function postPrint(){
  if(!saved)return;thawMedia();
  detachPrint();PR.style.marginLeft=saved.ml||'';if('mr' in saved)PR.style.marginRight=saved.mr||'';PR.style.width=saved.w;PR.style.maxWidth=saved.mw;PR.style.fontSize=saved.fs;PR.style.padding=saved.pd;PR.style.removeProperty('--gyPZ');PR.classList.remove('gyPR');
  saved=null;if(on){root.style.width=root.offsetWidth+'px';fit();}
+ try{window.dispatchEvent(new CustomEvent('gy-postprint'));}catch(e){}
  if(deckMode){var b=document.getElementById(deckMode);deckMode=null;if(b)setTimeout(function(){b.click();},50);}
 }
 addEventListener('beforeprint',prePrint);addEventListener('afterprint',postPrint);
 function download(){
  blurNote();
+ if(typeof window.GY_EXPORT==='function'){try{window.GY_EXPORT();}catch(e){}return;}
  var wait=350;
  if(DECK){var pres=isPres();
   var ms=document.getElementById('mStudy');if(pres&&ms){deckMode='mPresent';ms.click();wait=900;}}
@@ -583,7 +590,7 @@ bar.addEventListener('click',function(e){
 bar.addEventListener('pointerdown',function(e){if(e.target.closest('.sw'))e.preventDefault();});
 addEventListener('keydown',function(e){
  var wbf=document.getElementById('gyWbF');if(wbf&&wbf.style.display!=='none'){try{wbf.contentWindow.focus();}catch(_){}return;}
- var fov=document.querySelector('.fov,.gy-ov');
+ var fov=document.querySelector('.fov,.gy-ov,.bai-xem');
  if(fov){var fr=fov.querySelector('iframe');try{if(fr)fr.contentWindow.focus();}catch(_){}return;}
  var t=e.target;
  if(EDN){e.stopPropagation();e.stopImmediatePropagation();var syn=document.activeElement!==gyEd;if(syn&&!(e.metaKey||e.ctrlKey))focusEd();imeKey(e,gyEd,syn);return;}
@@ -630,6 +637,18 @@ addEventListener('keydown',function(e){
  if(done){e.preventDefault();e.stopImmediatePropagation();}
 },true);
 setTool('hand');
+/* trang trình chiếu tự vừa màn hình (vd bài thiếu nhi #stage): ghi chú theo từng slide */
+if(SELFFIT){var pgEl=document.getElementById('pg');if(pgEl){var slStore={},slKey=function(){return (pgEl.textContent||'').split('/')[0].trim();},slCur=slKey();
+ new MutationObserver(function(){var k=slKey();if(k===slCur)return;var s=root.__gyS;if(s){try{commitEd();}catch(_){}selNote(null);
+  slStore[slCur]={S:s.S.slice(),N:s.N.slice()};var nx=slStore[k]||{S:[],N:[]};s.S.length=0;Array.prototype.push.apply(s.S,nx.S);s.N.length=0;Array.prototype.push.apply(s.N,nx.N);render(s);}
+  slCur=k;}).observe(pgEl,{childList:true,characterData:true,subtree:true});}}
+/* khung nhúng cùng trang (vd nút "Học từ vựng" / "Ôn từ vựng" mở trang con trong khung): tự nạp bộ công cụ vào trong khung */
+function gyInject(f){try{if(!f||f.id==='gyWbF'||f.id==='gy-wb')return;var w=f.contentWindow,d=f.contentDocument;
+ if(!w||!d||!d.body||d.URL==='about:blank'||w.__gyPres||w.__gyInj)return;if(d.querySelector('script[src*="gy-tools.js"]'))return;
+ w.__gyInj=1;var sc=d.createElement('script');sc.src=GY_BASE+'gy-tools.js?t='+Math.floor(Date.now()/6e5);(d.head||d.documentElement).appendChild(sc);}catch(e){}}
+function watchFrame(f){if(f.__gyW)return;f.__gyW=1;f.addEventListener('load',function(){gyInject(f);});gyInject(f);}
+[].forEach.call(document.querySelectorAll('iframe'),watchFrame);
+try{new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(nd){if(nd.nodeType!==1)return;if(nd.tagName==='IFRAME')watchFrame(nd);else if(nd.querySelectorAll)[].forEach.call(nd.querySelectorAll('iframe'),watchFrame);});});}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 try{if(IFR&&PDOC&&PDOC.documentElement.classList.contains('gyP')){setTimeout(function(){enter();try{window.focus();}catch(e){}},60);}}catch(e){}
 window.GYPresent={enter:enter,exit:exit,on:function(){return on;},surfaces:function(){return SURF;},S:function(){var s=curSurf();return s?s.S:[];},N:function(){var s=curSurf();return s?s.N:[];},cur:curSurf,deck:!!DECK};
 }
