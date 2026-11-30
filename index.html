@@ -229,11 +229,6 @@ html[data-mua="trungthu"] .gl-t{color:#9A4A0E;text-shadow:0 0 10px rgba(255,200,
 html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 110%22%3E%3Cdefs%3E%3ClinearGradient id=%22l%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%23B71F1B%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%23EB4A38%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B71F1B%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M30 0V16%22 stroke=%22%23C9A24A%22 stroke-width=%221.4%22/%3E%3Crect x=%2221%22 y=%2214%22 width=%2218%22 height=%226%22 rx=%222%22 fill=%22%23E2B64B%22/%3E%3Cellipse cx=%2230%22 cy=%2240%22 rx=%2221%22 ry=%2220%22 fill=%22url(%23l)%22/%3E%3Cg fill=%22none%22 stroke=%22%23F2C14E%22 stroke-width=%221%22%3E%3Cellipse cx=%2230%22 cy=%2240%22 rx=%2212%22 ry=%2220%22/%3E%3Cellipse cx=%2230%22 cy=%2240%22 rx=%224.5%22 ry=%2220%22/%3E%3C/g%3E%3Crect x=%2222%22 y=%2258%22 width=%2216%22 height=%225%22 rx=%222%22 fill=%22%23E2B64B%22/%3E%3Cpath d=%22M30 63V78M26 63L24 82M34 63L36 82%22 stroke=%22%23E2B64B%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M70 6V22%22 stroke=%22%23C9A24A%22 stroke-width=%221.2%22/%3E%3Cpolygon points=%2270,22 74.5,34 87,34 77,42 81,55 70,47.5 59,55 63,42 53,34 65.5,34%22 fill=%22%23F7C62B%22 stroke=%22%23C9791A%22 stroke-width=%221.1%22/%3E%3Ccircle cx=%2270%22 cy=%2240%22 r=%224%22 fill=%22%23FFF3B0%22/%3E%3C/svg%3E");width:1.3em;height:1.5em;right:-1.3em;bottom:-.2em;opacity:1;animation:gl-sway 4.8s ease-in-out infinite}
 @media (max-width:900px){.hero h1 em.gl{padding-right:0}}
 @media (prefers-reduced-motion:reduce){.gl-t::after{animation:none!important}}
-.ve-thay{display:flex;align-items:center;gap:12px;margin-top:18px;text-decoration:none;color:inherit;max-width:340px;padding:8px 14px 8px 8px;border:1px solid rgba(205,197,122,.45);border-radius:14px;transition:background .2s}
-.ve-thay:hover{background:rgba(255,255,255,.07)}
-.ve-thay img{width:44px;height:55px;object-fit:cover;border-radius:8px;flex:0 0 auto}
-.ve-thay span{font:600 15px var(--f-body)}
-.ve-thay small{display:block;font-weight:400;font-size:12.5px;opacity:.8}
 </style>
 
 </head><body><header class="bar"><div class="inner">
@@ -366,7 +361,6 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
       <p>Điền form đăng ký để nhận ngay bộ quà 3 tài liệu:</p>
       <ul class="gift"><li>100 mẫu câu giao tiếp và văn phòng</li><li>Giấy luyện viết chữ Hán</li><li>Lộ trình học theo trình độ</li></ul>
       <a class="btn-red" data-link="dangKy" href="#">Điền form đăng ký</a>
-      <a class="ve-thay" href="/vethay/"><img src="/vethay/thay.webp" alt="" width="44" height="55"><span>Tìm hiểu về Guangyu Laoshi<small>Thầy là ai, dạy theo cách nào</small></span></a>
     </div>
     <div class="zcard">
       <div class="qr"><img data-img="qr" alt="Mã QR Zalo Guangyu Hanyu"></div>
@@ -1266,7 +1260,7 @@ html[data-mua="thu"],html[data-mua="trungthu"]{--lt-nen:#DCD3F2;--lt-chu:#4E3C86
 }
 .ve-thay-dt{display:none;font:700 13px var(--f-body);text-decoration:none;padding:6px 12px;border-radius:99px;white-space:nowrap;color:var(--mac-dam);border:1px solid var(--vang-tram);background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 /* điện thoại: thanh trên đã chật, nút "Về Thầy" xuống ngay dưới thanh, bên phải (đối xứng với 2 nút chuông + hiệu ứng bên trái) */
-@media (max-width:760px){.ve-thay-dt{display:inline-block;position:absolute;top:calc(100% + 6px);right:max(16px,env(safe-area-inset-right,0px));height:32px;line-height:18px}.ve-thay{display:none!important}}
+@media (max-width:760px){.ve-thay-dt{display:inline-block;position:absolute;top:calc(100% + 6px);right:max(16px,env(safe-area-inset-right,0px));height:32px;line-height:18px}}
 </style>
 <script src="lop-cua-toi.js"></script>
 </body></html>
