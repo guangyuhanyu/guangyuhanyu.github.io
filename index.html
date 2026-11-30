@@ -240,6 +240,7 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
   <a href="#top" aria-label="Guangyu Hanyu – về đầu trang"><img data-img="logo" alt="Guangyu Hanyu"></a>
   <div class="right">
     <nav class="nav" aria-label="Mục chính"><a data-link="nhapMon" href="#">Nhập môn</a><a data-link="onLuyen" href="#">Ôn luyện</a><a href="/vethay/">Về Thầy</a><a href="#cam-nhan">Cảm nhận</a><a href="#lien-he">Liên hệ</a><a class="lop-toi" data-lop-cua-toi href="/lop/">Lớp của tôi</a></nav>
+    <a class="ve-thay-dt" href="/vethay/">Về Thầy</a>
     <a class="lop-toi lop-toi-dt" data-lop-cua-toi href="/lop/" aria-label="Lớp của tôi">Lớp tôi</a>
     <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Bật/tắt tiếng chuông" title="Tiếng chuông">
       <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
@@ -1263,6 +1264,9 @@ html[data-mua="thu"],html[data-mua="trungthu"]{--lt-nen:#DCD3F2;--lt-chu:#4E3C86
   .bar #fxbtn{left:calc(var(--lt-trai,16px) + 38px)}
   .hero{padding-top:34px}
 }
+.ve-thay-dt{display:none;font:700 13px var(--f-body);text-decoration:none;padding:6px 12px;border-radius:99px;white-space:nowrap;color:var(--mac-dam);border:1px solid var(--vang-tram);background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* điện thoại: thanh trên đã chật, nút "Về Thầy" xuống ngay dưới thanh, bên phải (đối xứng với 2 nút chuông + hiệu ứng bên trái) */
+@media (max-width:760px){.ve-thay-dt{display:inline-block;position:absolute;top:calc(100% + 6px);right:max(16px,env(safe-area-inset-right,0px));height:32px;line-height:18px}.ve-thay{display:none!important}}
 </style>
 <script src="lop-cua-toi.js"></script>
 </body></html>
