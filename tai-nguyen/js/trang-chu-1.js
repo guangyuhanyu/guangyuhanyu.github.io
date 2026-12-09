@@ -10,7 +10,8 @@ const CONFIG={
     {no:'Q2',title:'Sơ cấp 1',han:'第二册',href:SITE+'q2/',ready:true},
     {no:'Q3',title:'Sơ cấp 2',han:'第三册',href:SITE+'q3/',ready:true},
     {no:'Q4',title:'Sơ cấp 3',han:'第四册',href:SITE+'q4/',ready:true},
-    {no:'Q5',title:'Tiền trung cấp',han:'第五册',href:SITE+'q5/',ready:true}]},
+    {no:'Q5',title:'Tiền trung cấp',han:'第五册',href:SITE+'q5/',ready:true},
+    {no:'Q6',title:'Trung cấp',han:'第六册',href:SITE+'q6/',ready:false}]},
   hsk:{title:'HSK 3.0',han:'汉语水平考试',sub:'Giáo trình chuẩn HSK 3.0',items:[
     {feat:true,no:'人',title:'Làm quen nhân vật',han:'人物介绍',href:SITE+'nhanvat/',ready:true},
     {no:'1',title:'HSK 1',han:'一级',href:SITE+'h1/',ready:true},
