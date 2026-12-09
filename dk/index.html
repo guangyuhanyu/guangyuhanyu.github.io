@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2a5d76">
+<title>Điều khiển bài giảng · Guangyu Hanyu</title>
+<link rel="icon" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--muc:#2a5d76;--muc2:#1f4a5f;--nen:#F4EFE6;--the:#FBF8F2;--vien:#e0d8c8;--chu:#24383f;--mo:#6b7b80;--do:#b3322a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--nen);color:var(--chu);font:15px/1.45 "Be Vietnam Pro",system-ui,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+body{min-height:100dvh;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 14px);
+  background:radial-gradient(120% 60% at 100% 0,rgba(42,93,118,.10),transparent 60%),radial-gradient(90% 50% at 0 100%,rgba(179,50,42,.06),transparent 60%),var(--nen)}
+.dau{display:flex;align-items:center;gap:10px}
+.dau img{width:38px;height:38px;border-radius:8px}
+.dau .t{flex:1;min-width:0}
+.dau small{display:block;font-size:11px;letter-spacing:.14em;color:var(--mo)}
+.dau b{display:block;font:700 16px Lora,Georgia,serif;color:var(--muc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.den{width:10px;height:10px;border-radius:50%;background:#c9b9a0;flex:none}.den.ok{background:#3c9a5f;box-shadow:0 0 0 4px rgba(60,154,95,.18)}.den.cho{background:#d6a23a}
+.tt{margin:8px 0 10px;font-size:13px;color:var(--mo);min-height:19px}
+.so{font:700 13px "Be Vietnam Pro";color:var(--muc);background:#e6eef0;border-radius:999px;padding:2px 10px;margin-left:6px}
+.dk{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.dk button{border:0;border-radius:20px;font:700 20px "Be Vietnam Pro";padding:0;height:118px;color:#fff;background:var(--muc);box-shadow:0 6px 0 var(--muc2);transition:transform .06s,box-shadow .06s}
+.dk button.truoc{background:#e9e3d6;color:var(--muc);box-shadow:0 6px 0 #cfc6b4}
+.dk button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--muc2)}.dk button.truoc:active{box-shadow:0 1px 0 #cfc6b4}
+.dk button span{display:block;font-size:12px;font-weight:600;opacity:.8;margin-top:2px}
+.pad{position:relative;margin:16px 0 6px;border-radius:16px;background:#fff;border:1.5px dashed #b9c9cf;touch-action:none;overflow:hidden;aspect-ratio:16/10}
+.pad p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;margin:0;padding:12px;color:#8a9a9f;font-size:13px;pointer-events:none}
+.pad i{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:rgba(230,40,40,.8);box-shadow:0 0 12px 4px rgba(230,40,40,.4);display:none;pointer-events:none}
+.ghi{font-size:12px;color:var(--mo);text-align:center;margin:0 0 12px}
+.cc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cc button{border:1px solid var(--vien);background:var(--the);border-radius:14px;padding:10px 4px;font:600 13px "Be Vietnam Pro";color:var(--chu)}
+.cc button:active{background:#ece5d6}.cc button[hidden]{display:none}
+h2{font:700 16px Lora,Georgia,serif;color:var(--muc);margin:18px 2px 8px}
+.ds{background:var(--the);border:1px solid var(--vien);border-radius:16px;max-height:46vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.ds button{display:flex;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid #eee6d8;background:none;padding:11px 14px;font:14px "Be Vietnam Pro";color:var(--chu)}
+.ds button:last-child{border-bottom:0}.ds button b{color:var(--mo);font-weight:600;min-width:26px}
+.ds button.on{background:#e3edf0;color:var(--muc);font-weight:700}.ds button.on b{color:var(--muc)}
+.trong{padding:26px 18px;text-align:center;color:var(--mo)}
+.trong b{display:block;font:700 18px Lora,serif;color:var(--muc);margin-bottom:6px}
+.chan{margin-top:18px;text-align:center;font-size:11px;letter-spacing:.18em;color:#9aa6a9}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:rgba(36,56,63,.92);color:#fff;padding:9px 16px;border-radius:12px;font-size:13.5px;z-index:9}
+</style>
+</head>
+<body>
+<div class="dau"><img src="../favicon-192.png" alt=""><div class="t"><small>光余汉语 · ĐIỀU KHIỂN</small><b id="ten">Bài giảng</b></div><span class="den" id="den"></span></div>
+<div id="khung"></div>
+<div class="chan">GUANGYU HANYU</div>
+<script src="../quanly/vendor/supabase.js"></script>
+<script>
+const SB = 'https://tifzrefqfygavobfjysi.supabase.co', K = 'sb_publishable_PS5aOpMFzG8tC25KC5yFMg_XZFV1uli';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const PHONG = (new URLSearchParams(location.search).get('p') || '').replace(/[^a-z0-9]/g, '');
+let kenh = null, T = null, lanCuoi = 0, dsVe = '';
+const toast = t => { const n = document.createElement('div'); n.className = 'toast'; n.textContent = t; document.body.appendChild(n); setTimeout(() => n.remove(), 1800); };
+
+function gui(k, them) { if (!kenh) return; kenh.send({ type: 'broadcast', event: 'lenh', payload: Object.assign({ k }, them || {}) }); }
+
+function veKhung() {
+  if (!PHONG) { $('#khung').innerHTML = `<div class="trong" style="margin-top:20px"><b>Chưa có mã kết nối</b>Trên máy tính, mở bài giảng ở chế độ giáo viên → bấm 📱 (hoặc phím J) → quét mã QR bằng Camera.</div>`; return; }
+  $('#khung').innerHTML = `
+    <div class="tt" id="tt">Đang kết nối…</div>
+    <div class="dk"><button class="truoc" data-k="truoc">‹ Trước<span>lùi lại</span></button><button data-k="sau">Sau ›<span>bước tiếp</span></button></div>
+    <div class="pad" id="pad"><p>Giữ ngón tay ở đây để chỉ bút laze lên màn hình<br>Vuốt nhanh trái / phải = Sau / Trước</p><i></i></div>
+    <p class="ghi">Khung này ứng với màn hình máy tính</p>
+    <div class="cc"><button data-k="dau">⤒ Về đầu</button><button data-k="xoa">🧽 Xoá ghi chú</button><button data-k="chieu" id="nChieu" hidden>🖥 Trình chiếu</button></div>
+    <h2 id="tdDs">Danh sách</h2><div class="ds" id="ds"><div class="trong">Đang chờ máy tính…</div></div>`;
+  ganPad();
+}
+
+function veTrang(p) {
+  T = p; lanCuoi = Date.now(); $('#den').className = 'den ok';
+  $('#ten').textContent = p.ten || 'Bài giảng';
+  const nhan = p.kieu === 'deck' ? 'Slide' : 'Mục';
+  $('#tt').innerHTML = `Đã nối với máy tính<span class="so">${p.kieu === 'deck' ? 'Slide ' + (p.i + 1) + '/' + p.n : (p.n ? 'Mục ' + (p.i + 1) + '/' + p.n + ' · ' : '') + (p.pt || 0) + '%'}</span>`;
+  $('#nChieu').hidden = p.kieu === 'deck'; $('#nChieu').textContent = p.chieu ? '🖥 Thôi chiếu' : '🖥 Trình chiếu';
+  $('#tdDs').textContent = p.kieu === 'deck' ? 'Các slide' : 'Các mục trong bài';
+  if (p.w && p.h) $('#pad').style.aspectRatio = p.w + '/' + p.h;
+  const ds = p.ds || [], ky = JSON.stringify(ds);
+  if (ky !== dsVe) { dsVe = ky; $('#ds').innerHTML = ds.length ? ds.map((t, i) => `<button data-i="${i}"><b>${i + 1}</b><span>${esc(t)}</span></button>`).join('') : `<div class="trong">Bài này không chia mục · dùng Trước/Sau để cuộn.</div>`; }
+  document.querySelectorAll('#ds button').forEach(b => b.classList.toggle('on', +b.dataset.i === p.i));
+  const on = document.querySelector('#ds button.on'); if (on && !veTrang.keo) on.scrollIntoView({ block: 'nearest' });
+}
+
+function ganPad() {
+  const pad = $('#pad'), dot = pad.querySelector('i');
+  let t0 = 0, x0 = 0, y0 = 0, gui0 = 0, dangLz = false, hen = 0;
+  const vt = e => { const r = pad.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return { x: Math.max(0, Math.min(1, (t.clientX - r.left) / r.width)), y: Math.max(0, Math.min(1, (t.clientY - r.top) / r.height)), cx: t.clientX, cy: t.clientY }; };
+  const hien = p => { dot.style.display = 'block'; dot.style.left = p.x * 100 + '%'; dot.style.top = p.y * 100 + '%'; const n = Date.now(); if (n - gui0 > 40) { gui0 = n; gui('lz', { x: +p.x.toFixed(4), y: +p.y.toFixed(4) }); } };
+  const bd = e => { e.preventDefault(); const p = vt(e); t0 = Date.now(); x0 = p.cx; y0 = p.cy; dangLz = false; clearTimeout(hen); hen = setTimeout(() => { dangLz = true; hien(p); }, 140); };
+  const di = e => { e.preventDefault(); const p = vt(e); if (!dangLz && (Math.abs(p.cx - x0) > 14 || Math.abs(p.cy - y0) > 14) && Date.now() - t0 > 260) { dangLz = true; clearTimeout(hen); } if (dangLz) hien(p); };
+  const kt = e => { e.preventDefault(); clearTimeout(hen); const t = e.changedTouches ? e.changedTouches[0] : e, dx = t.clientX - x0, dy = t.clientY - y0;
+    if (!dangLz && Date.now() - t0 < 450 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) gui(dx < 0 ? 'sau' : 'truoc');
+    else if (dangLz) gui('lzx');
+    dot.style.display = 'none'; dangLz = false; };
+  pad.addEventListener('touchstart', bd, { passive: false }); pad.addEventListener('touchmove', di, { passive: false }); pad.addEventListener('touchend', kt, { passive: false }); pad.addEventListener('touchcancel', kt, { passive: false });
+  let chuot = false; pad.addEventListener('mousedown', e => { chuot = true; bd(e); }); addEventListener('mousemove', e => { if (chuot) di(e); }); addEventListener('mouseup', e => { if (chuot) { chuot = false; kt(e); } });
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-k]'); if (b) { gui(b.dataset.k); if (b.dataset.k === 'xoa') toast('Đã xoá ghi chú trên trang đang chiếu'); return; }
+  const d = e.target.closest('#ds [data-i]'); if (d) { gui('den', { i: +d.dataset.i }); document.querySelectorAll('#ds button').forEach(x => x.classList.toggle('on', x === d)); }
+});
+document.addEventListener('touchstart', e => { if (e.target.closest('#ds')) { veTrang.keo = true; clearTimeout(veTrang.kt); veTrang.kt = setTimeout(() => veTrang.keo = false, 2500); } }, { passive: true });
+
+/* giữ màn hình điện thoại không tắt trong buổi học */
+let khoaMH = null;
+async function giuSang() { try { if ('wakeLock' in navigator && document.visibilityState === 'visible') khoaMH = await navigator.wakeLock.request('screen'); } catch (e) { } }
+
+function ketNoi() {
+  if (!PHONG || !window.supabase) return;
+  const sb = window.__sb || (window.__sb = supabase.createClient(SB, K, { auth: { persistSession: false, autoRefreshToken: false, storageKey: 'gy_dk_dt' } }));
+  if (kenh) { try { sb.removeChannel(kenh); } catch (e) { } }
+  kenh = sb.channel('gydk-' + PHONG, { config: { broadcast: { self: false } } });
+  kenh.on('broadcast', { event: 'trang' }, e => veTrang(e.payload || {}));
+  kenh.on('broadcast', { event: 'ngat' }, () => { $('#den').className = 'den'; $('#tt').textContent = 'Máy tính đã ngắt kết nối. Quét lại mã QR mới nhé.'; });
+  kenh.subscribe(st => {
+    if (st === 'SUBSCRIBED') { $('#den').className = 'den cho'; $('#tt').textContent = 'Đang tìm máy tính…'; gui('hoi'); }
+    else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { $('#den').className = 'den'; $('#tt').textContent = 'Mất kết nối mạng · đang thử lại…'; }
+  });
+}
+setInterval(() => {
+  if (!kenh || !$('#tt')) return;
+  if (Date.now() - lanCuoi > 6000) { $('#den').className = 'den cho'; if (!T || Date.now() - lanCuoi > 6000) $('#tt').textContent = T ? 'Không thấy máy tính · mở bài giảng (chế độ giáo viên) trên máy tính' : 'Đang tìm máy tính… (bài giảng phải đang mở ở chế độ giáo viên)'; gui('hoi'); }
+}, 3000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { giuSang(); ketNoi(); } });
+veKhung(); ketNoi(); giuSang();
+</script>
+</body>
+</html>

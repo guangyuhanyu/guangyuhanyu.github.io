@@ -53,7 +53,7 @@
     });
     return ra;
   }
-  function anUI(an) { ['gyBar', 'gyTip', 'gyHelp', 'gyNutHv', 'gyChuMo', 'gyGL'].forEach(function (id) { var e = document.getElementById(id); if (e) e.style.visibility = an ? 'hidden' : ''; }); }
+  function anUI(an) { ['gyBar', 'gyTip', 'gyHelp', 'gyNutHv', 'gyChuMo', 'gyGL', 'gyDkLz'].forEach(function (id) { var e = document.getElementById(id); if (e) e.style.visibility = an ? 'hidden' : ''; }); }
   function locNode(n) { return !(n && n.id && /^(gyBar|gyTip|gyHelp|gyNutHv|gyChuMo|gyGL|gyWm)$/.test(n.id)); }
   function dauAnh(cv) {   // in chìm nhỏ góc phải dưới
     var c = cv.getContext('2d'), d = new Date(), t = 'Guangyu Hanyu · ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
