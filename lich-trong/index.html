@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Lịch còn trống · Guangyu Hanyu</title>
+<meta name="description" content="Các khung giờ Guangyu Laoshi còn nhận lớp tiếng Trung online (1-1 và nhóm 2–4 người).">
+<meta property="og:title" content="Lịch còn trống · Guangyu Hanyu">
+<meta property="og:description" content="Chọn khung giờ bạn muốn học, nhắn Thầy qua Zalo.">
+<meta name="theme-color" content="#F3EDE0">
+<link rel="icon" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Lora:wght@600;700&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--do:#7C2C20;--dod:#5C2018;--muc:#2B2013;--nhat:#8C7E62;--vien:#e2d6ba;--giay:rgba(253,250,242,.88);--xanh:#56707A}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:var(--muc);background:#F3EDE0;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 60% at 100% 0,rgba(86,112,122,.14),transparent 60%),radial-gradient(70% 50% at 0 100%,rgba(124,44,32,.08),transparent 60%)}
+.khung{max-width:980px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 18px 60px}
+.dau{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.dau img{width:54px;height:54px}
+.dau small{display:block;font:500 12px "Noto Serif SC",serif;letter-spacing:.3em;color:var(--do)}
+.dau b{font:700 20px Lora,serif;letter-spacing:.06em;color:var(--dod)}
+h1{font:700 30px/1.2 Lora,serif;color:var(--dod);margin:18px 0 6px}
+h1 span{font:500 15px "Noto Serif SC",serif;letter-spacing:.3em;color:var(--nhat);margin-left:8px}
+.phu{color:var(--nhat);margin:0 0 6px}
+.loi{background:var(--giay);border:1px solid var(--vien);border-left:3px solid var(--do);border-radius:10px;padding:10px 14px;margin:14px 0}
+.cach{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--nhat);margin:6px 0 18px}
+.cach b{color:var(--muc)}
+.tuan{font:700 15px Lora,serif;color:var(--nhat);margin:22px 2px 10px;display:flex;align-items:center;gap:10px}
+.tuan::after{content:"";flex:1;height:1px;background:var(--vien)}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.ngay{background:var(--giay);border:1px solid var(--vien);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ngay.het{opacity:.55}
+.ngay h3{margin:0;display:flex;align-items:baseline;gap:8px;font:700 16px Lora,serif;color:var(--dod)}
+.ngay h3 small{font:600 12.5px "Be Vietnam Pro";color:var(--nhat)}
+.ngay h3 em{margin-left:auto;font:600 11px "Be Vietnam Pro";font-style:normal;color:#fff;background:var(--do);border-radius:99px;padding:1px 8px}
+.k{display:flex;flex-wrap:wrap;gap:6px}
+.k button{border:1px solid color-mix(in srgb,var(--xanh) 40%,transparent);background:#fff;color:var(--xanh);border-radius:99px;padding:6px 11px;font:600 13.5px "Be Vietnam Pro";cursor:pointer;transition:.15s}
+.k button:hover,.k button:active{background:var(--xanh);color:#fff}
+.k .trong{font-size:13px;color:var(--nhat)}
+.chan{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--giay);border:1px solid var(--vien);border-radius:14px;padding:14px 18px}
+.chan a{display:inline-flex;align-items:center;gap:8px;background:var(--do);color:#fff;text-decoration:none;border-radius:99px;padding:10px 18px;font-weight:700}
+.cap{font-size:12.5px;color:var(--nhat);margin-top:14px;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);background:rgba(43,32,19,.92);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:92vw;text-align:center;z-index:9}
+.cho{color:var(--nhat);padding:30px 0;text-align:center}
+</style>
+</head>
+<body>
+<div class="khung">
+  <div class="dau"><img src="../favicon-192.png" alt=""><div><small>光余汉语</small><b>GUANGYU HANYU</b></div></div>
+  <h1>Lịch còn trống <span>空闲时间</span></h1>
+  <p class="phu">Tiếng Trung cùng Guangyu Laoshi · học online qua Zoom · lớp 1-1 và nhóm 2–4 người</p>
+  <div id="loi"></div>
+  <div class="cach"><span>① Chọn khung giờ bạn muốn học</span><span>② Zalo mở ra, tin nhắn đã ghi sẵn khung đó</span><span>③ Dán & gửi – mình sẽ phản hồi sớm nhất</span></div>
+  <div id="ds"><p class="cho">Đang tải lịch…</p></div>
+  <div class="chan"><span>Không thấy khung phù hợp? Nhắn mình, mình sẽ cố gắng sắp xếp.</span><a href="https://zalo.me/0358840411" target="_blank" rel="noopener">💬 Nhắn Zalo 0358 840 411</a></div>
+  <p class="cap" id="cap"></p>
+</div>
+<script>
+const SB = 'https://tifzrefqfygavobfjysi.supabase.co', K = 'sb_publishable_PS5aOpMFzG8tC25KC5yFMg_XZFV1uli';
+const THU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const d = s => new Date(s + 'T00:00:00');
+const nn = s => `${s.slice(8)}/${s.slice(5, 7)}`;
+let ZALO = '0358840411';
+function toast(t) { const n = document.createElement('div'); n.className = 'toast'; n.textContent = t; document.body.appendChild(n); setTimeout(() => n.remove(), 3200); }
+function chep(t) { try { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); document.execCommand('copy'); a.remove(); } catch (e) { try { navigator.clipboard.writeText(t); } catch (x) { } } }
+function chon(n, a, b) {
+  const t = `Chào Thầy, mình muốn đăng ký học tiếng Trung khung ${THU[d(n).getDay()]} ${nn(n)} · ${a}–${b}. Mình học [1-1 / nhóm …], trình độ hiện tại: […]. Thầy tư vấn giúp mình nhé!`;
+  chep(t); window.open('https://zalo.me/' + ZALO, '_blank'); toast('Đã chép tin nhắn ✓ – trong Zalo, giữ ô chat → Dán → Gửi');
+}
+async function tai() {
+  try {
+    const r = await fetch(`${SB}/rest/v1/cong_khai?khoa=eq.lich_trong&select=du_lieu,cap_nhat`, { headers: { apikey: K, Authorization: 'Bearer ' + K }, cache: 'no-store' });
+    const j = await r.json(), x = j && j[0] && j[0].du_lieu;
+    if (!x || !Array.isArray(x.ngay)) throw new Error('trống');
+    ZALO = (x.zalo || ZALO).replace(/\D/g, '');
+    if (x.loi) document.getElementById('loi').innerHTML = `<div class="loi">${esc(x.loi)}</div>`;
+    const hn = new Date(); hn.setHours(0, 0, 0, 0);
+    const ngay = x.ngay.filter(o => d(o.n) >= hn), tuan = {};
+    ngay.forEach(o => { const t = d(o.n), dau = new Date(t); dau.setDate(t.getDate() - ((t.getDay() + 6) % 7)); const k = `${dau.getFullYear()}-${String(dau.getMonth() + 1).padStart(2, '0')}-${String(dau.getDate()).padStart(2, '0')}`; (tuan[k] = tuan[k] || []).push(o); });
+    const tenTuan = (k, i) => i === 0 ? 'Tuần này' : i === 1 ? 'Tuần sau' : `Tuần từ ${nn(k)}`;
+    document.getElementById('ds').innerHTML = ngay.length ? Object.keys(tuan).map((k, i) => `<div class="tuan">${tenTuan(k, i)}</div><div class="luoi">${tuan[k].map(o => {
+      const t = d(o.n), homnay = +t === +hn, het = !o.k.length;
+      return `<div class="ngay ${het ? 'het' : ''}"><h3>${THU[t.getDay()]} <small>${nn(o.n)}</small>${homnay ? '<em>Hôm nay</em>' : ''}</h3><div class="k">${het ? `<span class="trong">${o.off ? 'Thầy nghỉ' : 'Đã kín lịch'}</span>` : o.k.map(([a, b]) => `<button data-n="${o.n}" data-a="${a}" data-b="${b}">${a} – ${b}</button>`).join('')}</div></div>`; }).join('')}</div>`).join('') : '<p class="cho">Hiện chưa có khung trống – bạn nhắn Zalo để mình xếp lịch nhé.</p>';
+    if (j[0].cap_nhat) { const c = new Date(j[0].cap_nhat); document.getElementById('cap').textContent = `Cập nhật lúc ${String(c.getHours()).padStart(2, '0')}:${String(c.getMinutes()).padStart(2, '0')} ngày ${c.getDate()}/${c.getMonth() + 1} · mỗi khung tối thiểu ${x.it || 60} phút`; }
+  } catch (e) { document.getElementById('ds').innerHTML = '<p class="cho">Chưa tải được lịch – bạn nhắn Zalo cho mình để biết giờ trống nhé.</p>'; }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) chon(b.dataset.n, b.dataset.a, b.dataset.b); });
+tai();
+</script>
+</body>
+</html>
