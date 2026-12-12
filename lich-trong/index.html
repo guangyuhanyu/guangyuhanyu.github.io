@@ -36,8 +36,6 @@ a{color:inherit}
 
 /* ---------- tờ lịch ---------- */
 .giay{position:relative;z-index:3;max-width:760px;margin:-66px auto 0;background:#FFFDF6;border:1px solid var(--vien);padding:34px 48px 26px;box-shadow:0 30px 60px -40px rgba(66,89,97,.55)}
-.giay>i{position:absolute;width:46px;height:46px;background:url(khung-goc.svg) center/contain no-repeat;pointer-events:none}
-.giay>i.g1{left:10px;top:10px}.giay>i.g2{right:10px;top:10px;transform:scaleX(-1)}.giay>i.g3{left:10px;bottom:10px;transform:scaleY(-1)}.giay>i.g4{right:10px;bottom:10px;transform:scale(-1)}
 .loi{text-align:center;font:italic 500 16px Lora,serif;color:var(--py);margin:0 0 18px}
 .buoc{display:flex;justify-content:center;gap:10px 26px;flex-wrap:wrap;font-size:13px;color:var(--py2);padding-bottom:20px;border-bottom:1px solid var(--vien)}
 .buoc b{color:var(--cs);font:600 14px var(--zh);margin-right:6px}
@@ -88,7 +86,7 @@ a{color:inherit}
   <img class="may" src="may-tram.svg" alt=""><img class="gon" src="gon-nuoc.svg" alt=""><img class="ca" src="ca-chep-thuy-mac.webp" alt="">
   <div class="noi"><div class="zh">空闲时间</div><h1>Lịch còn trống</h1><p>Chọn khung giờ phù hợp với Anh/chị/bạn, nhắn mình qua Zalo để giữ chỗ.</p></div>
 </header>
-<main class="giay"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i>
+<main class="giay">
   <p class="loi" id="loi">Nhận lớp 1-1 và nhóm 2–4 người · học online qua Zoom</p>
   <div class="buoc"><span><b>一</b>Chọn khung giờ</span><span><b>二</b>Zalo mở, tin đã ghi sẵn</span><span><b>三</b>Dán & gửi cho mình</span></div>
   <div id="ds"><p class="cho">Đang tải lịch…</p></div>
@@ -113,7 +111,7 @@ let ZALO = '0358840411';
 function toast(t) { const n = document.createElement('div'); n.className = 'toast'; n.textContent = t; document.body.appendChild(n); setTimeout(() => n.remove(), 3200); }
 function chep(t) { try { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); document.execCommand('copy'); a.remove(); } catch (e) { try { navigator.clipboard.writeText(t); } catch (x) { } } }
 function chon(n, a, b) {
-  const t = `Chào Thầy, mình muốn đăng ký học tiếng Trung khung ${THU[d(n).getDay()]} ${nn(n)} · ${a}–${b}. Mình học [1-1 / nhóm …], trình độ hiện tại: […]. Thầy tư vấn giúp mình nhé!`;
+  const t = `Thầy ơi, khung giờ ${a}–${b} ${THU[d(n).getDay()]} ${nn(n)} Thầy còn trống đúng không Thầy?`;
   chep(t); window.open('https://zalo.me/' + ZALO, '_blank'); toast('Đã chép tin nhắn ✓ – trong Zalo, giữ ô chat → Dán → Gửi');
 }
 async function tai() {
