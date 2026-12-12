@@ -158,6 +158,8 @@
       }
       var ins = await sb.from('ghi_chu_buoi').insert(rows);
       if (ins.error) throw ins.error;
+      /* (28) buổi hôm nay chưa ghi nội dung → ghi luôn tên bài giảng (hiện trên bảng PNG, trang lớp, tiến độ giáo trình) */
+      if (b && tieuDe) { try { await sb.from('buoi_hoc').update({ noi_dung: tieuDe.slice(0, 120) }).eq('id', b.id).or('noi_dung.is.null,noi_dung.eq.'); } catch (x) { } }
       /* xoá ghi chú của những mặt đã gửi hết ảnh */
       var daGui = []; mat.forEach(function (s) { var cua = DS.filter(function (x) { return x.s === s; }); if (cua.length && cua.every(function (x) { return x.chon; })) daGui.push(s); });
       if (P.clear) daGui.forEach(function (s) { P.clear(s); });
