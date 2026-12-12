@@ -7,57 +7,68 @@
 <meta name="description" content="Các khung giờ Guangyu Laoshi còn nhận lớp tiếng Trung online (1-1 và nhóm 2–4 người).">
 <meta property="og:title" content="Lịch còn trống · Guangyu Hanyu">
 <meta property="og:description" content="Chọn khung giờ bạn muốn học, nhắn Thầy qua Zalo.">
-<meta name="theme-color" content="#F3EDE0">
+<meta name="theme-color" content="#425961">
 <link rel="icon" href="../favicon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Lora:wght@600;700&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Lora:ital,wght@0,600;0,700;1,600&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--do:#7C2C20;--dod:#5C2018;--muc:#2B2013;--nhat:#8C7E62;--vien:#e2d6ba;--giay:rgba(253,250,242,.88);--xanh:#56707A}
+:root{--xx:#425961;--xx2:#4F666E;--xx3:#60777C;--kem:#F9F3E3;--kem2:#EBE6D0;--chu-sa:#CF3D2F;--nau:#5E1F0B;--py:#49717E;--dong:#CDC57A;--tram:#AEA56B;--vien:#D6C997;--muc:#0D0E05}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:var(--muc);background:#F3EDE0;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 60% at 100% 0,rgba(86,112,122,.14),transparent 60%),radial-gradient(70% 50% at 0 100%,rgba(124,44,32,.08),transparent 60%)}
-.khung{max-width:980px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 18px 60px}
-.dau{display:flex;align-items:center;gap:14px;margin-bottom:6px}
-.dau img{width:54px;height:54px}
-.dau small{display:block;font:500 12px "Noto Serif SC",serif;letter-spacing:.3em;color:var(--do)}
-.dau b{font:700 20px Lora,serif;letter-spacing:.06em;color:var(--dod)}
-h1{font:700 30px/1.2 Lora,serif;color:var(--dod);margin:18px 0 6px}
-h1 span{font:500 15px "Noto Serif SC",serif;letter-spacing:.3em;color:var(--nhat);margin-left:8px}
-.phu{color:var(--nhat);margin:0 0 6px}
-.loi{background:var(--giay);border:1px solid var(--vien);border-left:3px solid var(--do);border-radius:10px;padding:10px 14px;margin:14px 0}
-.cach{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--nhat);margin:6px 0 18px}
-.cach b{color:var(--muc)}
-.tuan{font:700 15px Lora,serif;color:var(--nhat);margin:22px 2px 10px;display:flex;align-items:center;gap:10px}
-.tuan::after{content:"";flex:1;height:1px;background:var(--vien)}
+body{margin:0;font:15px/1.55 "Be Vietnam Pro",system-ui,sans-serif;color:var(--muc);background:var(--kem);min-height:100vh}
+.dau{position:relative;overflow:hidden;background:var(--xx);color:#fff;padding:calc(env(safe-area-inset-top) + 22px) 0 70px}
+.dau::before{content:"";position:absolute;left:0;right:0;bottom:-6px;height:120px;background:url(nui.svg) center bottom/1100px 120px repeat-x;opacity:.22}
+.dau::after{content:"";position:absolute;top:18px;right:-10px;width:230px;height:290px;background:url(hac.webp) center/contain no-repeat;opacity:.9;pointer-events:none}
+.dau .may{position:absolute;top:26px;right:210px;width:120px;height:60px;background:url(may.svg) center/contain no-repeat;opacity:.8}
+.trong{max-width:980px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.logo{display:inline-block;line-height:0}
+.logo img{height:58px;width:auto}
+h1{font:700 32px/1.2 Lora,serif;color:#fff;margin:28px 0 4px;letter-spacing:.01em}
+h1 span{display:block;font:500 15px "Noto Serif SC",serif;letter-spacing:.4em;color:var(--dong);margin-bottom:6px}
+.dau p{margin:0;color:rgba(249,243,227,.85);max-width:560px}
+.than{max-width:980px;margin:-40px auto 0;padding:0 20px 60px;position:relative;z-index:2}
+.loi{background:#fff;border:1px solid var(--vien);border-left:3px solid var(--chu-sa);border-radius:10px;padding:12px 16px;margin:0 0 14px;color:var(--nau);font-weight:600}
+.cach{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#fff;border:1px solid var(--vien);border-radius:12px;padding:14px 16px;margin-bottom:6px}
+.cach div{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#5D6F73}
+.cach b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--chu-sa);color:#fff;display:grid;place-items:center;font:700 12.5px "Be Vietnam Pro"}
+.pc{height:26px;background:url(phan-cach.svg) center/contain no-repeat;margin:22px 0 4px}
+.tuan{font:700 18px Lora,serif;color:var(--nau);margin:18px 2px 10px;display:flex;align-items:baseline;gap:10px}
+.tuan small{font:500 13px "Noto Serif SC",serif;letter-spacing:.3em;color:var(--py)}
 .luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.ngay{background:var(--giay);border:1px solid var(--vien);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ngay{background:var(--kem2);border:1px solid var(--vien);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:9px}
 .ngay.het{opacity:.55}
-.ngay h3{margin:0;display:flex;align-items:baseline;gap:8px;font:700 16px Lora,serif;color:var(--dod)}
-.ngay h3 small{font:600 12.5px "Be Vietnam Pro";color:var(--nhat)}
-.ngay h3 em{margin-left:auto;font:600 11px "Be Vietnam Pro";font-style:normal;color:#fff;background:var(--do);border-radius:99px;padding:1px 8px}
+.ngay h3{margin:0;display:flex;align-items:baseline;gap:8px;font:700 17px Lora,serif;color:var(--nau)}
+.ngay h3 small{font:600 12.5px "Be Vietnam Pro";color:var(--py)}
+.ngay h3 em{margin-left:auto;font:700 11px "Be Vietnam Pro";font-style:normal;color:#fff;background:var(--chu-sa);border-radius:99px;padding:2px 9px}
 .k{display:flex;flex-wrap:wrap;gap:6px}
-.k button{border:1px solid color-mix(in srgb,var(--xanh) 40%,transparent);background:#fff;color:var(--xanh);border-radius:99px;padding:6px 11px;font:600 13.5px "Be Vietnam Pro";cursor:pointer;transition:.15s}
-.k button:hover,.k button:active{background:var(--xanh);color:#fff}
-.k .trong{font-size:13px;color:var(--nhat)}
-.chan{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--giay);border:1px solid var(--vien);border-radius:14px;padding:14px 18px}
-.chan a{display:inline-flex;align-items:center;gap:8px;background:var(--do);color:#fff;text-decoration:none;border-radius:99px;padding:10px 18px;font-weight:700}
-.cap{font-size:12.5px;color:var(--nhat);margin-top:14px;text-align:center}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);background:rgba(43,32,19,.92);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:92vw;text-align:center;z-index:9}
-.cho{color:var(--nhat);padding:30px 0;text-align:center}
+.k button{border:1px solid var(--vien);background:#fff;color:var(--py);border-radius:99px;padding:7px 12px;font:600 14px "Be Vietnam Pro";cursor:pointer;transition:.15s}
+.k button:hover,.k button:active{background:var(--xx);border-color:var(--xx);color:#fff}
+.k .kin{font-size:13px;color:#5D6F73}
+.chan{position:relative;overflow:hidden;margin-top:30px;background:var(--xx);color:var(--kem);border-radius:14px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.chan::after{content:"";position:absolute;right:-8px;bottom:-10px;width:120px;height:140px;background:url(ca-chep.webp) center/contain no-repeat;opacity:.35;pointer-events:none}
+.chan .ky{font:italic 600 18px Lora,serif;color:var(--dong)}
+.chan .ll{flex:1;min-width:220px;font-size:14px}
+.chan a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;background:var(--chu-sa);color:#fff;text-decoration:none;border-radius:99px;padding:11px 20px;font-weight:700}
+.cap{font-size:12.5px;color:#5D6F73;margin-top:14px;text-align:center}
+.cap a{color:var(--py)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);background:rgba(13,14,5,.9);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:92vw;text-align:center;z-index:9}
+.cho{color:#5D6F73;padding:30px 0;text-align:center}
+@media (max-width:640px){h1{font-size:27px}.dau::after{width:140px;height:180px;top:60px;right:-24px;opacity:.45}.dau .may{display:none}.logo img{height:46px}.cach{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="khung">
-  <div class="dau"><img src="../favicon-192.png" alt=""><div><small>光余汉语</small><b>GUANGYU HANYU</b></div></div>
-  <h1>Lịch còn trống <span>空闲时间</span></h1>
-  <p class="phu">Tiếng Trung cùng Guangyu Laoshi · học online qua Zoom · lớp 1-1 và nhóm 2–4 người</p>
+<header class="dau"><span class="may"></span><div class="trong">
+  <a class="logo" href="https://guangyuhanyu.github.io/" title="Về trang chủ Guangyu Hanyu"><img src="logo-ngang-toi.webp" alt="Guangyu Hanyu – Tiếng Trung cùng Guangyu Laoshi"></a>
+  <h1><span>空闲时间</span>Lịch còn trống</h1>
+  <p>Học tiếng Trung online qua Zoom cùng Guangyu Laoshi · lớp 1-1 và nhóm 2–4 người</p>
+</div></header>
+<main class="than">
   <div id="loi"></div>
-  <div class="cach"><span>① Chọn khung giờ bạn muốn học</span><span>② Zalo mở ra, tin nhắn đã ghi sẵn khung đó</span><span>③ Dán & gửi – mình sẽ phản hồi sớm nhất</span></div>
+  <div class="cach"><div><b>1</b>Chọn khung giờ bạn muốn học</div><div><b>2</b>Zalo mở ra, tin nhắn đã ghi sẵn khung giờ</div><div><b>3</b>Dán và gửi – mình phản hồi sớm nhất</div></div>
   <div id="ds"><p class="cho">Đang tải lịch…</p></div>
-  <div class="chan"><span>Không thấy khung phù hợp? Nhắn mình, mình sẽ cố gắng sắp xếp.</span><a href="https://zalo.me/0358840411" target="_blank" rel="noopener">💬 Nhắn Zalo 0358 840 411</a></div>
-  <p class="cap" id="cap"></p>
-</div>
+  <div class="chan"><span class="ky">Guangyu Laoshi</span><span class="ll">Không thấy khung phù hợp? Nhắn mình, mình sẽ cố gắng sắp xếp.<br>Zalo 0358 840 411 · guangyuhanyu@gmail.com</span><a href="https://zalo.me/0358840411" target="_blank" rel="noopener">Nhắn Zalo</a></div>
+  <p class="cap"><span id="cap"></span> · <a href="https://guangyuhanyu.github.io/">Trang chủ Guangyu Hanyu</a></p>
+</main>
 <script>
 const SB = 'https://tifzrefqfygavobfjysi.supabase.co', K = 'sb_publishable_PS5aOpMFzG8tC25KC5yFMg_XZFV1uli';
 const THU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
@@ -81,10 +92,10 @@ async function tai() {
     const hn = new Date(); hn.setHours(0, 0, 0, 0);
     const ngay = x.ngay.filter(o => d(o.n) >= hn), tuan = {};
     ngay.forEach(o => { const t = d(o.n), dau = new Date(t); dau.setDate(t.getDate() - ((t.getDay() + 6) % 7)); const k = `${dau.getFullYear()}-${String(dau.getMonth() + 1).padStart(2, '0')}-${String(dau.getDate()).padStart(2, '0')}`; (tuan[k] = tuan[k] || []).push(o); });
-    const tenTuan = (k, i) => i === 0 ? 'Tuần này' : i === 1 ? 'Tuần sau' : `Tuần từ ${nn(k)}`;
-    document.getElementById('ds').innerHTML = ngay.length ? Object.keys(tuan).map((k, i) => `<div class="tuan">${tenTuan(k, i)}</div><div class="luoi">${tuan[k].map(o => {
+    const tenTuan = (k, i) => (i === 0 ? 'Tuần này <small>本周</small>' : i === 1 ? 'Tuần sau <small>下周</small>' : `Tuần từ ${nn(k)}`);
+    document.getElementById('ds').innerHTML = ngay.length ? Object.keys(tuan).map((k, i) => `${i ? '<div class="pc"></div>' : ''}<div class="tuan">${tenTuan(k, i)}</div><div class="luoi">${tuan[k].map(o => {
       const t = d(o.n), homnay = +t === +hn, het = !o.k.length;
-      return `<div class="ngay ${het ? 'het' : ''}"><h3>${THU[t.getDay()]} <small>${nn(o.n)}</small>${homnay ? '<em>Hôm nay</em>' : ''}</h3><div class="k">${het ? `<span class="trong">${o.off ? 'Thầy nghỉ' : 'Đã kín lịch'}</span>` : o.k.map(([a, b]) => `<button data-n="${o.n}" data-a="${a}" data-b="${b}">${a} – ${b}</button>`).join('')}</div></div>`; }).join('')}</div>`).join('') : '<p class="cho">Hiện chưa có khung trống – bạn nhắn Zalo để mình xếp lịch nhé.</p>';
+      return `<div class="ngay ${het ? 'het' : ''}"><h3>${THU[t.getDay()]} <small>${nn(o.n)}</small>${homnay ? '<em>Hôm nay</em>' : ''}</h3><div class="k">${het ? `<span class="kin">${o.off ? 'Thầy nghỉ' : 'Đã kín lịch'}</span>` : o.k.map(([a, b]) => `<button data-n="${o.n}" data-a="${a}" data-b="${b}">${a} – ${b}</button>`).join('')}</div></div>`; }).join('')}</div>`).join('') : '<p class="cho">Hiện chưa có khung trống – bạn nhắn Zalo để mình xếp lịch nhé.</p>';
     if (j[0].cap_nhat) { const c = new Date(j[0].cap_nhat); document.getElementById('cap').textContent = `Cập nhật lúc ${String(c.getHours()).padStart(2, '0')}:${String(c.getMinutes()).padStart(2, '0')} ngày ${c.getDate()}/${c.getMonth() + 1} · mỗi khung tối thiểu ${x.it || 60} phút`; }
   } catch (e) { document.getElementById('ds').innerHTML = '<p class="cho">Chưa tải được lịch – bạn nhắn Zalo cho mình để biết giờ trống nhé.</p>'; }
 }
