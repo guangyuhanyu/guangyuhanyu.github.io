@@ -123,8 +123,8 @@ async function tai() {
     ZALO = (x.zalo || ZALO).replace(/\D/g, '');
     if (x.loi) document.getElementById('loi').textContent = x.loi;
     const hn = new Date(); hn.setHours(0, 0, 0, 0);
-    // chỉ tuần này (Thầy cập nhật lịch tuần sau vào Chủ nhật → từ Chủ nhật hiện thêm tuần sau)
-    const cuoi = new Date(hn); cuoi.setDate(hn.getDate() + (7 - ((hn.getDay() + 6) % 7)) - 1 + (hn.getDay() === 0 ? 7 : 0));
+    // chỉ tuần này – lịch tuần sau hiện từ thứ Hai
+    const cuoi = new Date(hn); cuoi.setDate(hn.getDate() + (7 - ((hn.getDay() + 6) % 7)) - 1);
     const ngay = x.ngay.filter(o => d(o.n) >= hn && d(o.n) <= cuoi), tuan = {};
     ngay.forEach(o => { const t = d(o.n), dau = new Date(t); dau.setDate(t.getDate() - ((t.getDay() + 6) % 7)); const k = `${dau.getFullYear()}-${p2(dau.getMonth() + 1)}-${p2(dau.getDate())}`; (tuan[k] = tuan[k] || []).push(o); });
     const tenTuan = (k, i) => (i === 0 ? 'Tuần này<small>本周</small>' : i === 1 ? 'Tuần sau<small>下周</small>' : `Tuần từ ${nn(k)}`);
