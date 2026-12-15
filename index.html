@@ -1,9 +1,14 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Guangyu Hanyu</title>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Guangyu Hanyu · Tiếng Trung cùng Guangyu Laoshi</title>
 <style id="gy-cho">html.gy-cho body{visibility:hidden}html.gy-cho{background:#F9F3E3 url(/favicon-192.png) center 42%/72px no-repeat;min-height:100%}</style>
 <script>(function(){var h=document.documentElement;h.classList.add('gy-cho');function mo(){h.classList.remove('gy-cho')}document.addEventListener('DOMContentLoaded',function(){requestAnimationFrame(function(){requestAnimationFrame(mo)})});setTimeout(mo,8000)})();</script>
 
 <link rel="icon" href="/lop/logo.webp">
 <link rel="apple-touch-icon" href="/lop/icon-180.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Guangyu Hanyu"><meta property="og:url" content="https://guangyuhanyu.github.io/">
+<meta property="og:title" content="Guangyu Hanyu · Tiếng Trung cùng Guangyu Laoshi">
+<meta property="og:description" content="Học tiếng Trung online qua Zoom: Nhập môn, Giao tiếp, HSK. Lớp kèm 1-1 và nhóm nhỏ 2–4 người.">
+<meta property="og:image" content="https://guangyuhanyu.github.io/tai-nguyen/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F9F3E3">
 <meta name="description" content="Tiếng Trung cùng Guangyu Laoshi – Nhập môn, Giao tiếp và HSK 3.0, học online qua Zoom.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,400&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap">
@@ -20,6 +25,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:72px}
 body{background:var(--giay-nga);color:var(--muc);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -163,7 +169,10 @@ a.item:hover{border-color:var(--vang-tram);transform:translateY(-2px)}
 .letter .who{border-top:1px dashed var(--vang-nhat);padding-top:10px;font-size:14px;color:var(--lam-hac)}
 .letter .who b{color:var(--nau-son);font-weight:600}
 .demo{display:inline-block;font:600 10.5px var(--f-body);letter-spacing:.14em;background:var(--mac-dam);color:#fff;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
-.empty{text-align:center;color:var(--mac-dam);padding:30px 0 0}
+.empty{text-align:center;color:var(--mac-dam);padding:30px 0 0;grid-column:1/-1}
+.lt-lien{display:inline-block;margin:14px 0 0 4px;color:#F9F3E3;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(205,197,122,.6);padding-bottom:2px}
+.lt-lien:hover{color:#CDC57A}
+@media (max-width:700px){.lt-lien{display:block;margin:16px 0 0}}
 .empty b{display:block;font:700 20px var(--f-head);color:var(--nau-son)}
 .fb-cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
 .ghost{font:700 14.5px var(--f-body);text-decoration:none;border:1.5px solid var(--vang-tram);color:var(--mac-dam);padding:11px 20px;border-radius:12px}
@@ -234,7 +243,7 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
 </head><body><header class="bar"><div class="inner">
   <a href="#top" aria-label="Guangyu Hanyu – về đầu trang"><img data-img="logo" alt="Guangyu Hanyu"></a>
   <div class="right">
-    <nav class="nav" aria-label="Mục chính"><a data-link="nhapMon" href="#">Nhập môn</a><a data-link="onLuyen" href="#">Ôn luyện</a><a href="/vethay/">Về Thầy</a><a href="#cam-nhan">Cảm nhận</a><a href="#lien-he">Liên hệ</a><a class="lop-toi" data-lop-cua-toi href="/lop/">Lớp của tôi</a></nav>
+    <nav class="nav" aria-label="Mục chính"><a data-link="nhapMon" href="#">Nhập môn</a><a data-link="onLuyen" href="#">Ôn luyện</a><a href="/vethay/">Về Thầy</a><a href="/lich-trong/">Lịch trống</a><a href="#cam-nhan">Cảm nhận</a><a href="#lien-he">Liên hệ</a><a class="lop-toi" data-lop-cua-toi href="/lop/">Lớp của tôi</a></nav>
     <a class="ve-thay-dt" href="/vethay/">Về Thầy</a>
     <a class="lop-toi lop-toi-dt" data-lop-cua-toi href="/lop/" aria-label="Lớp của tôi">Lớp tôi</a>
     <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Bật/tắt tiếng chuông" title="Tiếng chuông">
@@ -361,6 +370,7 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
       <p>Điền form đăng ký để nhận ngay bộ quà 3 tài liệu:</p>
       <ul class="gift"><li>100 mẫu câu giao tiếp và văn phòng</li><li>Giấy luyện viết chữ Hán</li><li>Lộ trình học theo trình độ</li></ul>
       <a class="btn-red" data-link="dangKy" href="#">Điền form đăng ký</a>
+      <a class="lt-lien" href="/lich-trong/">Xem lịch còn trống của Thầy →</a>
     </div>
     <div class="zcard">
       <div class="qr"><img data-img="qr" alt="Mã QR Zalo Guangyu Hanyu"></div>
@@ -1262,5 +1272,11 @@ html[data-mua="thu"],html[data-mua="trungthu"]{--lt-nen:#DCD3F2;--lt-chu:#4E3C86
 /* điện thoại: thanh trên đã chật, nút "Về Thầy" xuống ngay dưới thanh, bên phải (đối xứng với 2 nút chuông + hiệu ứng bên trái) */
 @media (max-width:760px){.ve-thay-dt{display:inline-block;position:absolute;top:calc(100% + 6px);right:max(16px,env(safe-area-inset-right,0px));height:32px;line-height:18px}}
 </style>
+<style>
+/* điện thoại: 3 nút nổi dưới thanh trên tự ẩn khi cuộn xuống để không đè lên tiêu đề các mục */
+@media (max-width:760px){.bar #snd,.bar #fxbtn,.ve-thay-dt{transition:opacity .25s,transform .25s}
+html.da-cuon .bar #snd,html.da-cuon .bar #fxbtn,html.da-cuon .ve-thay-dt{opacity:0;transform:translateY(-8px);pointer-events:none}}
+</style>
+<script>(function(){var h=document.documentElement,t=0;function c(){t=0;h.classList.toggle('da-cuon',scrollY>140)}addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(c)},{passive:true});c()})();</script>
 <script src="lop-cua-toi.js"></script>
 </body></html>
