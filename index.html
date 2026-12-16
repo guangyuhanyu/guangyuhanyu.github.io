@@ -365,7 +365,6 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
 
 <div style="background:var(--fb-bg)"><div class="wave" aria-hidden="true"><div class="lay" style="--t:55s"><svg viewBox="0 0 2880 110" preserveAspectRatio="none"><path d="M0 55 C210.0 35 210.0 35 360.0 55 S510.0 75 720 55 C930.0 35 930.0 35 1080.0 55 S1230.0 75 1440 55 C1650.0 35 1650.0 35 1800.0 55 S1950.0 75 2160 55 C2370.0 35 2370.0 35 2520.0 55 S2670.0 75 2880 55 V110 H0Z" fill="#AEC1C6" fill-opacity="0.55"/></svg></div><div class="lay" style="--t:40s"><svg viewBox="0 0 2880 110" preserveAspectRatio="none"><path d="M0 69 C160.0 53 160.0 53 360.0 69 S560.0 85 720 69 C880.0 53 880.0 53 1080.0 69 S1280.0 85 1440 69 C1600.0 53 1600.0 53 1800.0 69 S2000.0 85 2160 69 C2320.0 53 2320.0 53 2520.0 69 S2720.0 85 2880 69 V110 H0Z" fill="#5D6F73" fill-opacity="0.6"/></svg></div><div class="lay" style="--t:28s"><svg viewBox="0 0 2880 110" preserveAspectRatio="none"><path d="M0 83 C190.0 71 190.0 71 360.0 83 S530.0 95 720 83 C910.0 71 910.0 71 1080.0 83 S1250.0 95 1440 83 C1630.0 71 1630.0 71 1800.0 83 S1970.0 95 2160 83 C2350.0 71 2350.0 71 2520.0 83 S2690.0 95 2880 83 V110 H0Z" fill="#425961" fill-opacity="1"/></svg></div></div></div>
 <section class="contact" id="lien-he">
-  <div class="cloud" data-svg="cloud" aria-hidden="true"></div>
   <div class="inner">
     <div>
       <span class="eyebrow">Đăng ký · 报名</span>
@@ -374,18 +373,13 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
       <ul class="gift"><li>100 mẫu câu giao tiếp và văn phòng</li><li>Giấy luyện viết chữ Hán</li><li>Lộ trình học theo trình độ</li></ul>
       <a class="btn-red" data-link="dangKy" href="#">Điền form đăng ký</a>
     </div>
-    <div class="zcard">
-      <div class="qr"><img data-img="qr" alt="Mã QR Zalo Guangyu Hanyu"></div>
-      <div>
-        <span class="lbl">Liên hệ Zalo</span>
-        <span class="num" id="zalo">0358 840 411</span>
-        <div class="row"><button class="copy" id="copyZ" type="button">Sao chép số</button><a class="zbtn" href="https://zalo.me/0358840411" target="_blank" rel="noopener">Mở Zalo</a></div>
-        <span class="lbl" style="display:block;margin-top:14px">Email</span>
-        <span class="mail" id="mail">guangyuhanyu@gmail.com</span>
-        <div class="row"><button class="copy" id="copyM" type="button">Sao chép email</button><a class="zbtn" href="mailto:guangyuhanyu@gmail.com">Gửi email</a></div>
-        <span class="msg" id="msgZ" role="status"></span>
-      </div>
-    </div>
+    <div class="zframe"><div class="zcard">
+      <span class="eyebrow">Liên hệ · 联系</span>
+      <div class="zline"><span class="k">Zalo:</span><span class="v cpy" id="zalo" data-copy="0358 840 411" title="Giữ hoặc chạm để sao chép">0358 840 411</span></div>
+      <a class="zbtn" href="https://zalo.me/0358840411" target="_blank" rel="noopener">Mở Zalo</a>
+      <div class="zline"><span class="k">Email:</span><span class="v mail cpy" id="mail" data-copy="guangyuhanyu@gmail.com" title="Giữ hoặc chạm để sao chép">guangyuhanyu@gmail.com</span></div>
+      <a class="zbtn" href="mailto:guangyuhanyu@gmail.com">Gửi email</a>
+    </div></div>
   </div>
 </section>
 </main>
@@ -1284,4 +1278,40 @@ html.da-cuon .bar #snd,html.da-cuon .bar #fxbtn,html.da-cuon .ve-thay-dt{opacity
 html .bar .cta,html[data-mua] .bar .cta{background:#CF3D2F!important;border-color:#CF3D2F!important;color:#fff!important;box-shadow:0 4px 14px -6px rgba(207,61,47,.7)}
 html .bar .cta:hover,html[data-mua] .bar .cta:hover{background:#B5342A!important;border-color:#B5342A!important}</style>
 <script src="lop-cua-toi.js"></script>
+<style id="lh-khung">
+.zframe{position:relative;width:min(480px,100%);margin-left:auto;box-sizing:border-box;min-height:300px;
+  display:flex;align-items:center;justify-content:center;padding:52px 74px}
+.zframe::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  border-style:solid;border-width:88px 120px;border-color:transparent;
+  border-image:url('frame_gold.png') 360 490 360 490 stretch}
+html[data-mua="xuan"] .zframe::before,html[data-mua="ha"] .zframe::before,html[data-mua="thu"] .zframe::before{border-image-source:url('frame_red.png')}
+.zcard{position:relative;z-index:1;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:10px}
+.zcard .eyebrow{margin-bottom:3px}
+.zline{display:flex;align-items:baseline;gap:9px}
+.zline .k{font:600 13px var(--f-body);letter-spacing:.04em;color:var(--vang-dong);opacity:.9}
+.zline .v{font:700 23px var(--f-head);letter-spacing:.02em;white-space:nowrap;color:#F6EBCB}
+.zline .v.mail{font-size:16px;color:#EAF1F3}
+.zline .cpy{cursor:pointer}
+.zcard .zbtn{align-self:flex-start;background:var(--vang-dong);color:#2A2008;padding:8px 18px;margin:-1px 0 4px;font:700 14px var(--f-body);border-radius:10px;text-decoration:none}
+.zcard .zbtn:last-child{margin-bottom:0}
+html[data-mua="xuan"] .zline .k,html[data-mua="ha"] .zline .k,html[data-mua="thu"] .zline .k{color:var(--nau-son);opacity:.75}
+html[data-mua="xuan"] .zline .v,html[data-mua="ha"] .zline .v,html[data-mua="thu"] .zline .v{color:var(--nau-son)}
+html[data-mua="xuan"] .zcard .zbtn,html[data-mua="ha"] .zcard .zbtn,html[data-mua="thu"] .zcard .zbtn{background:var(--mac-dam);color:#fff}
+</style>
+<script>
+(function(){
+ function toast(m){var t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#2A2008;color:#F6EBCB;padding:9px 18px;border-radius:999px;font:600 13px system-ui,sans-serif;z-index:99999;opacity:0;transition:opacity .2s;box-shadow:0 6px 20px rgba(0,0,0,.25)';document.body.appendChild(t);requestAnimationFrame(function(){t.style.opacity='1';});setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.remove();},300);},1300);}
+ function copy(txt){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).catch(function(){fallback(txt);});}else{fallback(txt);}}
+ function fallback(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();}
+ document.querySelectorAll('.zframe .cpy').forEach(function(el){
+   var txt=el.getAttribute('data-copy')||el.textContent.trim();
+   function doCopy(e){if(e)e.preventDefault();copy(txt);toast('Đã sao chép: '+txt);}
+   el.addEventListener('click',doCopy);
+   var tm=null;
+   el.addEventListener('touchstart',function(){tm=setTimeout(doCopy,450);},{passive:true});
+   el.addEventListener('touchend',function(){if(tm)clearTimeout(tm);});
+   el.addEventListener('touchmove',function(){if(tm)clearTimeout(tm);});
+ });
+})();
+</script>
 </body></html>

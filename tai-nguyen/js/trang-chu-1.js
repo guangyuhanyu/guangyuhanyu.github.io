@@ -191,5 +191,5 @@ if(CONFIG.camNhanCSV){dbg(['Đang tải link Google Sheet…']);fetch(CONFIG.cam
 }).catch(e=>{dbg(['Không tải được link Google Sheet.','Lỗi: '+(e&&e.message||e),'Hãy kiểm tra: tab đã "Công bố lên web" dạng .csv chưa, và trang có đang mở trên guangyuhanyu.github.io không.'])})}
 
 function copyTxt(t,el,ok){return async()=>{const m=$('msgZ');try{await navigator.clipboard.writeText(t);m.textContent=ok}catch(e){const r=document.createRange();r.selectNodeContents($(el));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Đã chọn sẵn, nhấn Cmd+C để sao chép.'}}}
-$('copyM').addEventListener('click',copyTxt('guangyuhanyu@gmail.com','mail','Đã sao chép email.'));
-$('copyZ').addEventListener('click',async()=>{const m=$('msgZ');try{await navigator.clipboard.writeText('0358840411');m.textContent='Đã sao chép số Zalo.'}catch(e){const r=document.createRange();r.selectNodeContents($('zalo'));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Số đã được chọn, nhấn Cmd+C để sao chép.'}});
+if($('copyM'))$('copyM').addEventListener('click',copyTxt('guangyuhanyu@gmail.com','mail','Đã sao chép email.'));
+if($('copyZ'))$('copyZ').addEventListener('click',async()=>{const m=$('msgZ');try{await navigator.clipboard.writeText('0358840411');if(m)m.textContent='Đã sao chép số Zalo.'}catch(e){const r=document.createRange();r.selectNodeContents($('zalo'));const s=getSelection();s.removeAllRanges();s.addRange(r);if(m)m.textContent='Số đã được chọn, nhấn Cmd+C để sao chép.'}});
