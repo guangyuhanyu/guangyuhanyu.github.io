@@ -1297,6 +1297,15 @@ html[data-mua="xuan"] .zframe::before,html[data-mua="ha"] .zframe::before,html[d
 html[data-mua="xuan"] .zline .k,html[data-mua="ha"] .zline .k,html[data-mua="thu"] .zline .k{color:var(--nau-son);opacity:.75}
 html[data-mua="xuan"] .zline .v,html[data-mua="ha"] .zline .v,html[data-mua="thu"] .zline .v{color:var(--nau-son)}
 html[data-mua="xuan"] .zcard .zbtn,html[data-mua="ha"] .zcard .zbtn,html[data-mua="thu"] .zcard .zbtn{background:var(--mac-dam);color:#fff}
+@media (max-width:600px){
+  .zframe{width:100%;max-width:420px;margin:0 auto;min-height:0;padding:44px 58px}
+  .zframe::before{border-width:60px 62px}
+  .zcard{align-items:center;text-align:center}
+  .zline{justify-content:center;flex-wrap:wrap;gap:7px}
+  .zline .v{font-size:21px}
+  .zline .v.mail{font-size:15px;white-space:normal;overflow-wrap:anywhere}
+  .zcard .zbtn{align-self:center}
+}
 </style>
 <script>
 (function(){
