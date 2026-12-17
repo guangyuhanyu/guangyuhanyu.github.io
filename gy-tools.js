@@ -1,7 +1,8 @@
-/*! gy-tools.js v8.0 · Công cụ giáo viên Guangyu Hanyu (dùng chung mọi quyển: q1…, h1–h4…)
+/*! gy-tools.js v8.1 · Công cụ giáo viên Guangyu Hanyu (dùng chung mọi quyển: q1…, h1–h4…)
  * Bút · dạ quang · tẩy · ô chữ (có pinyin) · dấu ✓ ✗ · trình chiếu phóng to · tải PDF · mở bảng trắng.
  * Đặt tại https://guangyuhanyu.github.io/gy-tools.js (cùng gy-pinyin.js). Chỉ chạy trên máy đã bật ?gv=1.
  * Sửa công cụ = chỉ cần up lại file này.
+ * v8.1: F = trình chiếu + toàn màn hình sạch (ẩn thanh trình duyệt) giống trang đọc sách.
  * v8.0: mục lục bên trái (N · ⇧N · T) + chống nhảy trang khi gõ ô chữ.
  */
 (function(){
@@ -146,8 +147,8 @@ var tip=document.createElement('div');tip.id='gyTip';document.body.appendChild(t
 function say(t,ms){tip.textContent=t;tip.style.display='block';clearTimeout(say.k);say.k=setTimeout(function(){tip.style.display='none';},ms||1600);}
 var help=document.createElement('div');help.id='gyHelp';
 var own=DECK?'<b>Phím của bài giảng (giữ như cũ):</b> <kbd>←</kbd><kbd>→</kbd> chuyển slide · <kbd>F</kbd> toàn màn hình · <kbd>P</kbd> pinyin · <kbd>T</kbd> thanh điệu / đồng hồ · <kbd>N</kbd> nghĩa · <kbd>L</kbd> danh sách từ. Ghi chú gắn theo từng slide.'
- :'<kbd>F</kbd> trình chiếu phóng to (nhấn lại để thôi) · <kbd>+</kbd><kbd>−</kbd><kbd>0</kbd> cỡ chiếu · <kbd>P</kbd> pinyin cả bài.';
-help.innerHTML='<div class="bx"><h4>Phím tắt của Thầy <span style="font:500 12px system-ui;color:#8a7b6b">· gy-tools v8</span></h4><table>'+
+ :'<kbd>F</kbd> trình chiếu toàn màn hình (nhấn lại để thôi) · <kbd>+</kbd><kbd>−</kbd><kbd>0</kbd> cỡ chiếu · <kbd>P</kbd> pinyin cả bài.';
+help.innerHTML='<div class="bx"><h4>Phím tắt của Thầy <span style="font:500 12px system-ui;color:#8a7b6b">· gy-tools v8.1</span></h4><table>'+
 '<tr><td><kbd>V</kbd></td><td>Con trỏ (bấm, làm bài)</td><td><kbd>B</kbd></td><td>Bút</td></tr>'+
 '<tr><td><kbd>H</kbd></td><td>Bút dạ quang</td><td><kbd>E</kbd></td><td>Tẩy (chạm vào nét để xóa)</td></tr>'+
 '<tr><td><kbd>G</kbd></td><td>Ô chữ: bấm chỗ muốn gõ, gõ pinyin không dấu (nihao → 你好), Space / 1–9 chọn chữ, Shift đổi 中/英</td><td><kbd>D</kbd> / <kbd>S</kbd></td><td>Đóng dấu ✓ đúng / ✗ sai</td></tr>'+
@@ -158,7 +159,7 @@ help.innerHTML='<div class="bx"><h4>Phím tắt của Thầy <span style="font:5
 '<tr><td><kbd>Z</kbd> · <kbd>⇧</kbd><kbd>Z</kbd></td><td>Hoàn tác · làm lại</td><td><kbd>X</kbd> ×2</td><td>Xóa hết ghi chú '+(DECK?'của slide đang xem':'của bài')+'</td></tr>'+
 '<tr><td><kbd>U</kbd></td><td>Gửi trang có ghi chú lên trang Lớp của tôi (gửi xong tự xoá ghi chú)</td><td><kbd>J</kbd></td><td>Điều khiển bài bằng điện thoại (quét mã QR)</td></tr>'+
 '<tr><td><kbd>K</kbd></td><td>Tải bài kèm ghi chú (lưu PDF)</td><td><kbd>M</kbd></td><td>Hiện / ẩn thanh công cụ</td></tr>'+
-'<tr><td><kbd>Esc</kbd></td><td>Về con trỏ · bấm Esc 2 lần liền: thôi chiếu</td><td><kbd>?</kbd></td><td>Mở / đóng bảng này</td></tr>'+
+'<tr><td><kbd>Esc</kbd></td><td>Đang toàn màn hình: thoát toàn màn hình (F vào lại; cất bút thì bấm V) · Khi không toàn màn hình: về con trỏ, bấm 2 lần liền để thôi chiếu</td><td><kbd>?</kbd></td><td>Mở / đóng bảng này</td></tr>'+
 '</table><div class="ft">'+own+'<br>Đang gõ trong ô chữ: <kbd>Enter</kbd> hoặc <kbd>Esc</kbd> là xong ô chữ, <kbd>Shift</kbd>+<kbd>Enter</kbd> xuống dòng. Ghi chú giữ đến khi đóng hoặc tải lại trang.</div></div>';
 document.body.appendChild(help);help.addEventListener('click',function(){help.classList.remove('show');});
 var bar=document.createElement('div');bar.id='gyBar';
@@ -181,23 +182,33 @@ function zr(){var s=root.__gyS;if(!s)return 1;var w=s.ink.offsetWidth;return w?s
 function rootTop(){return root.getBoundingClientRect().top+(window.scrollY||0);}
 function fit(){if(!on)return;var w=root.offsetWidth||1;root.style.transform='scale('+Math.max(0.5,Math.min(4,(innerWidth-28)/w*zAdj))+')';}
 var SELFFIT=false;try{SELFFIT=!!root&&/absolute|fixed/.test(getComputedStyle(root).position);}catch(e){}
-function enter(){
- if(SELFFIT){say('Trang này tự vừa màn hình sẵn · dùng bút, chữ… như bình thường');return;}
+/* toàn màn hình sạch như trang đọc sách: gọi trên trang ngoài cùng để khung bài lồng bên trong cũng theo */
+var TD=document;try{var tw=window;while(tw.parent!==tw&&tw.parent.document){tw=tw.parent;TD=tw.document;}}catch(e){}
+var fsFix=null;
+function fsEl(){return TD.fullscreenElement||TD.webkitFullscreenElement||null;}
+function goFs(){if(fsEl()){fsUsed=true;return;}var d=TD.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(!f)return;try{var r=f.call(d);if(r&&r.catch)r.catch(function(){});}catch(e){}}
+function outFs(){if(!fsEl())return;try{var r=(TD.exitFullscreen||TD.webkitExitFullscreen).call(TD);if(r&&r.catch)r.catch(function(){});}catch(e){}}
+/* F / nút 🖥: chưa chiếu → chiếu; đang chiếu mà lỡ bấm Esc rớt toàn màn hình → vào lại; còn lại → thôi chiếu */
+function togglePres(){
+ if(SELFFIT){fsEl()?outFs():goFs();return;}
+ if(!on)enter();else if(fsUsed&&!fsEl())goFs();else exit();
+}
+function enter(noFs){
+ if(SELFFIT){if(!noFs)goFs();return;}
  if(on||DECK)return;
  var anchor=((window.scrollY||0)-rootTop())/zr();
  root.style.width=root.offsetWidth+'px';root.classList.add('gyZoom');
  on=true;DE.classList.add('gyP');fit();
- fsUsed=false;
+ fsUsed=!!fsEl();if(!noFs)goFs();
  var t0=Date.now();var fix=function(){if(!on||userTs>t0)return;fit();ownScroll();window.scrollTo(0,Math.max(0,rootTop()+anchor*zr()));};
- fix();setTimeout(fix,250);setTimeout(fix,700);
- var full=(window.outerHeight||0)>=(screen.height||0)-4;
- say(full?'Đang chiếu · F để thôi · ? xem phím tắt':'Đang chiếu · mẹo: bấm ⌃⌘F để Safari toàn màn hình (Esc không làm thoát)',full?1600:4200);
+ fsFix=fix;fix();setTimeout(fix,250);setTimeout(fix,700);
+ say('Đang chiếu · F để thôi · V để cất bút · ? xem phím tắt',2200);
 }
 function exit(){
  if(!on)return;
  var anchor=((window.scrollY||0)-rootTop())/zr();
  on=false;DE.classList.remove('gyP');root.style.transform='';root.style.width='';root.classList.remove('gyZoom');
- if(document.fullscreenElement||document.webkitFullscreenElement){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document);}catch(e){}}
+ fsFix=null;outFs();
  var t0=Date.now();var fix=function(){if(userTs>t0)return;ownScroll();window.scrollTo(0,Math.max(0,rootTop()+anchor));};fix();setTimeout(fix,250);
 }
 var escT=0;
@@ -208,8 +219,10 @@ function quit(){
  return false;
 }
 addEventListener('resize',function(){if(on)fit();});
-function onFs(){if(on&&fsUsed&&!(document.fullscreenElement||document.webkitFullscreenElement))exit();}
-document.addEventListener('fullscreenchange',onFs);document.addEventListener('webkitfullscreenchange',onFs);
+function onFs(){if(!on)return;
+ if(fsEl()){fsUsed=true;if(fsFix){fsFix();setTimeout(fsFix,300);}}
+ else if(fsUsed)say('Vẫn đang chiếu · F: toàn màn hình lại · Esc 2 lần: thôi chiếu',2600);}
+TD.addEventListener('fullscreenchange',onFs);TD.addEventListener('webkitfullscreenchange',onFs);
 
 /* ---------- vẽ ---------- */
 function setTool(t){
@@ -587,6 +600,7 @@ function download(){
  var wait=350;
  if(DECK){var pres=isPres();
   var ms=document.getElementById('mStudy');if(pres&&ms){deckMode='mPresent';ms.click();wait=900;}}
+ if(fsEl()){outFs();wait=Math.max(wait,1300);} /* ra khỏi toàn màn hình rồi mới mở hộp in */
  say('Hộp in mở ra → góc dưới bên trái chọn “PDF” → “Lưu dưới dạng PDF”',3500);
  setTimeout(function(){ensure();prePrint();try{window.print();}finally{setTimeout(postPrint,300);}},wait);
 }
@@ -599,7 +613,7 @@ bar.addEventListener('click',function(e){
   if(EDN){EDN.n.c=penC;gyEd.style.color=penC;var rb0=EDN.n.el&&EDN.n.el.querySelector('.gyNt');if(rb0)rb0.style.color=penC;var rr=EDN.n.el&&EDN.n.el.querySelector('.gyNr');if(rr)rr.style.color=penC;focusEd();}return;}
  if(b.hasAttribute('data-s')){setSize(+b.getAttribute('data-s'));return;}
  var a=b.getAttribute('data-a');
- if(a==='pres'){on?exit():enter();}else if(a==='undo')undo();else if(a==='redo')redo();else if(a==='clear')clearAll();
+ if(a==='pres')togglePres();else if(a==='undo')undo();else if(a==='redo')redo();else if(a==='clear')clearAll();
  else if(a==='npy')toggleNotePy();else if(a==='wb')openBoard();else if(a==='sm')sizeBy(1/1.2);else if(a==='sb')sizeBy(1.2);else if(a==='dl')download();else if(a==='send')guiLop();else if(a==='dk')dienThoai();
  else if(a==='help')help.classList.toggle('show');else if(a==='hide'){barOn=false;applyBar();}
 });
@@ -693,7 +707,7 @@ addEventListener('keydown',function(e){
   case 'x':clearAll();break;
   case '[':sizeBy(1/1.2);break;
   case ']':sizeBy(1.2);break;
-  case 'f':if(DECK)done=false;else{on?exit():enter();}break;
+  case 'f':if(DECK)done=false;else togglePres();break;
   case 'p':if(DECK||!togglePy())done=false;break;
   case '+':case '=':if(on)zoomBy(1.15);else done=false;break;
   case '-':case '_':if(on)zoomBy(1/1.15);else done=false;break;
@@ -726,7 +740,7 @@ function gyInject(f){try{if(!f||f.id==='gyWbF'||f.id==='gy-wb')return;var w=f.co
 function watchFrame(f){if(f.__gyW)return;f.__gyW=1;f.addEventListener('load',function(){gyInject(f);});gyInject(f);}
 [].forEach.call(document.querySelectorAll('iframe'),watchFrame);
 try{new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(nd){if(nd.nodeType!==1)return;if(nd.tagName==='IFRAME')watchFrame(nd);else if(nd.querySelectorAll)[].forEach.call(nd.querySelectorAll('iframe'),watchFrame);});});}).observe(document.body,{childList:true,subtree:true});}catch(e){}
-try{if(IFR&&PDOC&&PDOC.documentElement.classList.contains('gyP')){setTimeout(function(){enter();try{window.focus();}catch(e){}},60);}}catch(e){}
+try{if(IFR&&PDOC&&PDOC.documentElement.classList.contains('gyP')){setTimeout(function(){enter(true);try{window.focus();}catch(e){}},60);}}catch(e){}
 function guiLop(){blurNote();if(window.GYGuiLop){window.GYGuiLop.mo();return;}say('Đang mở phần gửi lớp…');var sc=document.createElement('script');sc.src=GY_BASE+'gy-gui-lop.js?v=2';sc.onload=function(){if(window.GYGuiLop)window.GYGuiLop.mo();};sc.onerror=function(){say('Chưa tải được phần gửi lớp (mất mạng?)',2500);};document.head.appendChild(sc);}
 function napDk(cb){if(window.GYDk)return cb();var sc=document.createElement('script');sc.src=GY_BASE+'gy-dk.js?v=1';sc.onload=function(){if(window.GYDk)cb();};sc.onerror=function(){say('Chưa tải được phần điều khiển (mất mạng?)',2500);};document.head.appendChild(sc);}
 function dienThoai(){blurNote();napDk(function(){window.GYDk.mo();});}
