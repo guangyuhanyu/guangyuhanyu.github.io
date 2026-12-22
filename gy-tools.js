@@ -746,7 +746,7 @@ function napDk(cb){if(window.GYDk)return cb();var sc=document.createElement('scr
 function dienThoai(){blurNote();napDk(function(){window.GYDk.mo();});}
 try{var dk0=JSON.parse(localStorage.getItem('gy-dk')||'null');if(dk0&&dk0.r&&Date.now()-dk0.t<432e5&&!IFR)setTimeout(function(){napDk(function(){window.GYDk.tuNoi();});},1200);}catch(e){}
 /* ---------- (12/2026) tự lưu ghi chú trên máy: tắt trang / chuyển bài rồi mở lại vẫn còn, gửi lớp xong mới xoá ---------- */
-var LK='gy-note:'+location.pathname,lHen=0,lMo=false;
+var LK=(function(){var k=location.pathname;try{if(location.protocol==='about:'||/srcdoc/.test(location.href)){var fe=window.frameElement;k=(parent.location.pathname||'')+'#'+((fe&&fe.getAttribute('title'))||document.title||'xem');}}catch(e){k+='#'+(document.title||'');}return 'gy-note:'+k;})(),lHen=0,lMo=false;
 function lPath(el,base){var a=[];while(el&&el!==base){var p=el.parentElement;if(!p)return null;a.unshift(Array.prototype.indexOf.call(p.children,el));el=p;}return el===base?a:null;}
 function lTim(a,base){var el=base;if(!a)return null;for(var i=0;i<a.length&&el;i++)el=el.children[a[i]];return el||null;}
 function r1(v){return Math.round((v||0)*10)/10;}
