@@ -2,7 +2,7 @@
    gy-dk.js · (10.9) Điều khiển bài giảng bằng điện thoại (khi dạy Zoom)
    Máy tính: bộ công cụ GV (gy-tools.js) nạp file này khi Thầy bấm 📱 (phím J),
    hoặc tự nạp nếu trong 12 giờ qua Thầy đã nối điện thoại (mở bài khác vẫn giữ kết nối).
-   Điện thoại: quét QR → guangyuhanyu.github.io/dk/?p=PHÒNG → Trước/Sau, chọn slide/mục, bút laze, xoá ghi chú.
+   Điện thoại: quét QR → guangyuhanyu.github.io/dk/?p=PHÒNG → Trước/Sau, chọn slide/mục, bút laze, xoá ghi chú, phát/dừng file nghe.
    Kênh: Supabase Realtime (broadcast, không lưu gì vào cơ sở dữ liệu).
    ===================================================================== */
 (function () {
@@ -49,9 +49,89 @@
   }
   function trangThai(ep) {
     if (!kenh || document.visibilityState !== 'visible') return;
-    var v = viTri(), sig = v.kieu + v.i + '|' + v.ds.length + '|' + (v.pt || 0) + '|' + location.pathname;
+    var v = viTri(), ng = trangNghe(), sig = v.kieu + v.i + '|' + v.ds.length + '|' + (v.pt || 0) + '|' + location.pathname + '|' + ng.ds.length + ng.cur + ng.play + ng.t + ng.d + ng.r;
     if (!ep && sig === sigCu) return; sigCu = sig;
-    kenh.send({ type: 'broadcast', event: 'trang', payload: { ten: (document.title || '').replace(/\s*[·|–-]\s*Guangyu.*$/i, ''), kieu: v.kieu, i: v.i, ds: v.ds, n: v.ds.length, pt: v.pt, w: innerWidth, h: innerHeight, chieu: !!(P && P.on && P.on()) } });
+    kenh.send({ type: 'broadcast', event: 'trang', payload: { ten: (document.title || '').replace(/\s*[·|–-]\s*Guangyu.*$/i, ''), kieu: v.kieu, i: v.i, ds: v.ds, n: v.ds.length, pt: v.pt, w: innerWidth, h: innerHeight, chieu: !!(P && P.on && P.on()), nghe: ng } });
+  }
+
+
+  /* ---------- (12/2026) file nghe: phát / dừng từ điện thoại ---------- */
+  var MAY = new Audio(), CUR = null, moKhoa = false, IM = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+  MAY.preload = 'auto';
+  function khoaAm() {   // Safari chỉ cho phát khi đã có 1 lần bấm trên trang → mở khoá trình phát chung
+    if (moKhoa) return; moKhoa = true;
+    try { MAY.muted = true; MAY.src = IM; var p = MAY.play(); if (p && p.then) p.then(function () { MAY.pause(); MAY.muted = false; }, function () { MAY.muted = false; moKhoa = false; }); else { MAY.pause(); MAY.muted = false; } } catch (e) { moKhoa = false; }
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, khoaAm, { capture: true, passive: true }); });
+  var goc = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { if (this !== MAY || this.src !== IM) { if (!CUR || (CUR.el !== this && (CUR.el.paused || CUR.el.ended))) CUR = { el: this, i: -1 }; } return goc.apply(this, arguments); };
+  function nhanNghe(el) {
+    var t = el.getAttribute('title') || el.getAttribute('aria-label') || '';
+    var k = el.closest('.drive,.audio,.nghe,figure,li,tr,section,div');
+    var ten = k && k.querySelector('.ten,figcaption,.tieu-de,.title');
+    var tt = ten && chu(ten).replace(/^🎧\s*/, '');
+    if (tt && !/^nghe$/i.test(tt)) return tt;
+    if (t && !/^nghe$/i.test(t)) return t; tt = tt || t;
+    for (var n = el, d = 0; n && d < 60; d++) { n = n.previousElementSibling || n.parentElement; if (n && /^H[1-4]$/.test(n.tagName) && chu(n)) return (tt ? 'Nghe · ' : '') + chu(n).slice(0, 30); }
+    return tt || 'File nghe';
+  }
+  function dsNghe() {   // khung nghe 🎧 của bài (gyn) + thẻ <audio> + khung Drive còn nguyên
+    var a = [], g = 0;
+    [].forEach.call(document.querySelectorAll('iframe[data-gyn-id], audio, iframe[src*="drive.google.com/file/d/"]'), function (el) {
+      if (el === MAY || el.closest('#gynKhung')) return;
+      if (el.dataset && el.dataset.gynId) { a.push({ el: el, gyn: g++, ten: nhanNghe(el) }); return; }
+      if (el.tagName === 'AUDIO') { if (!(el.currentSrc || el.src || el.querySelector('source'))) return; a.push({ el: el, ten: nhanNghe(el) }); }
+      else { var m = /\/file\/d\/([\w-]{10,})/.exec(el.src); if (m) a.push({ el: el, id: m[1], ten: nhanNghe(el) }); }
+    });
+    return a.slice(0, 60);
+  }
+  function bam(el, ev) { if (el) el.dispatchEvent(new (window.PointerEvent || MouseEvent)(ev || 'pointerdown', { bubbles: true, cancelable: true })); }
+  function phatGyn(x, i) {   // bấm hộ vào khung 🎧 trên trang
+    var k = document.getElementById('gynKhung'), nut = document.getElementById('gynNut');
+    if (!k || !nut) return guiLoi('Không thấy khung nghe trên trang');
+    if (!k.classList.contains('mo')) nut.click();
+    var b = k.querySelector('[data-i="' + x.gyn + '"]');
+    if (b) bam(b); else if (!k.querySelector('.pp')) { nut.click(); nut.click(); b = k.querySelector('[data-i="' + x.gyn + '"]'); if (b) bam(b); }
+    setTimeout(function () {
+      if (k.querySelector('iframe')) return guiLoi('Trình duyệt này đang mở file bằng khung Drive · Thầy bấm ▶ trong khung trên máy nhé');
+      var pp = k.querySelector('.pp'); if (pp && (!CUR || CUR.el.paused)) bam(pp);
+      setTimeout(function () { if (!CUR || CUR.el.paused) guiLoi('Trình duyệt chặn tự phát · Thầy bấm 1 lần vào trang trên máy (hoặc cho phép Tự động phát)'); }, 900);
+    }, 120);
+  }
+  function guiLoi(t) { if (kenh) kenh.send({ type: 'broadcast', event: 'nloi', payload: { t: t } }); say(t, 2600); }
+  function phatMay(src, el, i) {
+    MAY.src = src; MAY.playbackRate = 1; CUR = { el: MAY, i: i, goc: el };
+    MAY.onerror = function () { if (CUR && CUR.el === MAY) guiLoi('Chưa phát được file này từ điện thoại · Thầy bấm ▶ ngay trên máy nhé'); };
+    return MAY.play().catch(function (e) { guiLoi(e && e.name === 'NotAllowedError' ? 'Trình duyệt chặn tự phát · Thầy bấm 1 lần vào trang bài giảng trên máy rồi thử lại' : 'Chưa phát được file này'); });
+  }
+  function tatHet() { dsNghe().forEach(function (x) { if (x.el.tagName === 'AUDIO') try { x.el.pause(); } catch (e) { } }); if (CUR && CUR.el) try { CUR.el.pause(); } catch (e) { } try { MAY.pause(); } catch (e) { } try { speechSynthesis.cancel(); } catch (e) { } }
+  function nghe(m) {
+    var ds = dsNghe(), c = CUR && CUR.el;
+    if (m.k === 'n-phat') {
+      var x = ds[+m.i]; if (!x) return;
+      tatHet();
+      if (x.gyn == null) try { (x.el.closest('.drive') || x.el).scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
+      if (x.gyn != null) return phatGyn(x, +m.i);
+      if (x.id) return phatMay('https://drive.usercontent.google.com/download?id=' + x.id + '&export=download&confirm=t', x.el, +m.i);
+      CUR = { el: x.el, i: +m.i }; x.el.currentTime = 0;
+      x.el.play().catch(function () { phatMay(x.el.currentSrc || x.el.src, x.el, +m.i); });
+    } else if (!c) return;
+    else if (m.k === 'n-dung') c.pause();
+    else if (m.k === 'n-tiep') c.play().catch(function () { guiLoi('Trình duyệt chặn tự phát · Thầy bấm 1 lần vào trang trên máy'); });
+    else if (m.k === 'n-tua') { try { c.currentTime = Math.max(0, Math.min((c.duration || 1e9) - .2, c.currentTime + (+m.s || 0))); } catch (e) { } }
+    else if (m.k === 'n-den') { if (isFinite(c.duration)) c.currentTime = Math.max(0, Math.min(1, +m.p || 0)) * c.duration; }
+    else if (m.k === 'n-toc') c.playbackRate = +m.r || 1;
+    else if (m.k === 'n-tat') { tatHet(); }
+  }
+  function trangNghe() {
+    var ds = dsNghe(), c = CUR && CUR.el, o = { ds: ds.map(function (x) { return x.ten; }), cur: -1 };
+    if (c) {
+      var i = ds.findIndex(function (x) { return x.el === c; });
+      if (i < 0 && c !== MAY) { var k = document.getElementById('gynKhung'), on = k && k.querySelector('.ds .on'), gi = on ? +on.dataset.i : 0; var j = ds.findIndex(function (x) { return x.gyn === gi; }); if (j >= 0 && (c.currentSrc || c.src || '').indexOf(ds[j].el.dataset.gynId) >= 0) i = j; }
+      if (i < 0 && c === MAY) i = CUR.i;
+      o.cur = i; o.ten = i >= 0 && ds[i] ? ds[i].ten : 'Âm thanh trên trang'; o.play = !c.paused && !c.ended; o.t = Math.round(c.currentTime || 0); o.d = isFinite(c.duration) ? Math.round(c.duration) : 0; o.r = c.playbackRate || 1;
+    }
+    return o;
   }
 
   /* ---------- làm theo lệnh ---------- */
@@ -89,6 +169,7 @@
   function lenh(m) {
     if (document.visibilityState !== 'visible') return;   // chỉ tab đang hiện trên màn hình làm theo
     dtCuoi = Date.now(); if (!noi) { noi = true; say('📱 Điện thoại đã nối · điều khiển được rồi', 2200); veHop(); }
+    if (/^n-/.test(m.k)) { nghe(m); setTimeout(function () { trangThai(); }, 150); setTimeout(function () { trangThai(); }, 900); return; }
     switch (m.k) {
       case 'sau': buoc(true); break;
       case 'truoc': buoc(false); break;
@@ -138,6 +219,7 @@
       '<div class="n"><button data-moi>Đổi mã mới</button>' + (phong ? '<button data-ngat>Ngắt kết nối</button>' : '') + '<button class="c" data-x>Xong</button></div></div>';
   }
   async function mo() {
+    khoaAm();
     var d = document.getElementById('gyDk');
     if (!d) { if (!document.getElementById('gyDkCss')) { var st = document.createElement('style'); st.id = 'gyDkCss'; st.textContent = CSS; document.head.appendChild(st); } d = document.createElement('div'); d.id = 'gyDk'; document.body.appendChild(d);
       d.addEventListener('click', function (e) {

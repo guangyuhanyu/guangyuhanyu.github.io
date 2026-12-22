@@ -40,10 +40,21 @@ body{min-height:100dvh;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(e
 h2{font:700 16px Lora,Georgia,serif;color:var(--muc);margin:18px 2px 8px}
 .ds{background:var(--the);border:1px solid var(--vien);border-radius:16px;max-height:46vh;overflow:auto;-webkit-overflow-scrolling:touch}
 .ds button{display:flex;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid #eee6d8;background:none;padding:11px 14px;font:14px "Be Vietnam Pro";color:var(--chu)}
-.ds button:last-child{border-bottom:0}.ds button b{color:var(--mo);font-weight:600;min-width:26px}
+.ds[hidden]{display:none}.ds button:last-child{border-bottom:0}.ds button b{color:var(--mo);font-weight:600;min-width:26px}
 .ds button.on{background:#e3edf0;color:var(--muc);font-weight:700}.ds button.on b{color:var(--muc)}
 .trong{padding:26px 18px;text-align:center;color:var(--mo)}
 .trong b{display:block;font:700 18px Lora,serif;color:var(--muc);margin-bottom:6px}
+.ng{background:var(--the);border:1px solid var(--vien);border-radius:16px;padding:12px 12px 10px}
+.ng .dp{font-weight:700;color:var(--muc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ng .dp small{display:block;font-weight:400;color:var(--mo);font-size:12px}
+.ng .tg{height:28px;display:flex;align-items:center;gap:8px;font:600 12px "Be Vietnam Pro";color:var(--mo)}
+.ng .tg .vach{flex:1;height:6px;border-radius:9px;background:#e6dfd0;position:relative;overflow:hidden}.ng .tg .vach i{position:absolute;left:0;top:0;bottom:0;background:var(--do);border-radius:9px}
+.ng .nn{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;margin-top:4px}
+.ng .nn button{border:0;border-radius:14px;height:58px;font:700 17px "Be Vietnam Pro";background:#e9e3d6;color:var(--muc)}
+.ng .nn button.p{background:var(--do);color:#fff;font-size:22px}
+.ng .nn button:active{transform:translateY(2px)}
+.ng .ph{display:flex;gap:8px;margin-top:8px}.ng .ph button{flex:1;border:1px solid var(--vien);background:#fff;border-radius:12px;padding:8px 2px;font:600 13px "Be Vietnam Pro";color:var(--chu)}.ng .ph button.on{background:#e3edf0;border-color:#9fbac4;color:var(--muc)}
+.ngds{margin-top:8px;max-height:34vh}.ngds button span::before{content:"▶ ";color:var(--do)}.ngds button.on span::before{content:"🔊 "}
 .chan{margin-top:18px;text-align:center;font-size:11px;letter-spacing:.18em;color:#9aa6a9}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:rgba(36,56,63,.92);color:#fff;padding:9px 16px;border-radius:12px;font-size:13.5px;z-index:9}
 </style>
@@ -71,6 +82,13 @@ function veKhung() {
     <div class="pad" id="pad"><p>Giữ ngón tay ở đây để chỉ bút laze lên màn hình<br>Vuốt nhanh trái / phải = Sau / Trước</p><i></i></div>
     <p class="ghi">Khung này ứng với màn hình máy tính</p>
     <div class="cc"><button data-k="dau">⤒ Về đầu</button><button data-k="xoa">🧽 Xoá ghi chú</button><button data-k="chieu" id="nChieu" hidden>🖥 Trình chiếu</button></div>
+
+    <div id="ngK" hidden><h2>🎧 File nghe</h2><div class="ng">
+      <div class="dp" id="ngTen">Chưa phát file nào<small>Chạm vào một file bên dưới để phát trên máy tính</small></div>
+      <div class="tg"><span id="ngT">0:00</span><div class="vach" id="ngV"><i id="ngI" style="width:0"></i></div><span id="ngD">0:00</span></div>
+      <div class="nn"><button data-n="n-tua" data-s="-5">« 5 giây</button><button class="p" id="ngP" data-n="n-tiep">▶</button><button data-n="n-tua" data-s="5">5 giây »</button></div>
+      <div class="ph"><button data-n="n-toc" data-r="0.75">Chậm 0.75×</button><button data-n="n-toc" data-r="1" class="on">Thường 1×</button><button data-n="n-tat">⏹ Tắt hết</button></div>
+      <div class="ds ngds" id="ngDs"></div></div></div>
     <h2 id="tdDs">Danh sách</h2><div class="ds" id="ds"><div class="trong">Đang chờ máy tính…</div></div>`;
   ganPad();
 }
@@ -87,6 +105,7 @@ function veTrang(p) {
   if (ky !== dsVe) { dsVe = ky; $('#ds').innerHTML = ds.length ? ds.map((t, i) => `<button data-i="${i}"><b>${i + 1}</b><span>${esc(t)}</span></button>`).join('') : `<div class="trong">Bài này không chia mục · dùng Trước/Sau để cuộn.</div>`; }
   document.querySelectorAll('#ds button').forEach(b => b.classList.toggle('on', +b.dataset.i === p.i));
   const on = document.querySelector('#ds button.on'); if (on && !veTrang.keo) on.scrollIntoView({ block: 'nearest' });
+  veNghe(p.nghe);
 }
 
 function ganPad() {
@@ -104,6 +123,26 @@ function ganPad() {
   let chuot = false; pad.addEventListener('mousedown', e => { chuot = true; bd(e); }); addEventListener('mousemove', e => { if (chuot) di(e); }); addEventListener('mouseup', e => { if (chuot) { chuot = false; kt(e); } });
 }
 
+
+const mmss = t => { t = Math.max(0, t | 0); return (t / 60 | 0) + ':' + String(t % 60).padStart(2, '0'); };
+let ngVe = '', ngTd = 0;
+function veNghe(n) {
+  const k = $('#ngK'); if (!k) return;
+  const ds = (n && n.ds) || []; k.hidden = !ds.length && !(n && n.ten);
+  if (k.hidden) return;
+  const ky = JSON.stringify(ds);
+  if (ky !== ngVe) { ngVe = ky; $('#ngDs').innerHTML = ds.length ? ds.map((t, i) => `<button data-ni="${i}"><b>${i + 1}</b><span>${esc(t)}</span></button>`).join('') : ''; $('#ngDs').hidden = !ds.length; }
+  document.querySelectorAll('#ngDs button').forEach(b => b.classList.toggle('on', +b.dataset.ni === n.cur));
+  $('#ngTen').innerHTML = n.ten ? `${esc(n.ten)}<small>${n.play ? 'Đang phát trên máy tính' : 'Đang dừng'}</small>` : 'Chưa phát file nào<small>Chạm vào một file bên dưới để phát trên máy tính</small>';
+  ngTd = n.d || 0; $('#ngT').textContent = mmss(n.t); $('#ngD').textContent = mmss(n.d); $('#ngI').style.width = (n.d ? Math.min(100, n.t / n.d * 100) : 0) + '%';
+  const p = $('#ngP'); p.textContent = n.play ? '⏸' : '▶'; p.dataset.n = n.play ? 'n-dung' : 'n-tiep';
+  document.querySelectorAll('.ph [data-r]').forEach(b => b.classList.toggle('on', Math.abs((+b.dataset.r) - (n.r || 1)) < .01));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-n]'); if (b) { gui(b.dataset.n, { s: +b.dataset.s || 0, r: +b.dataset.r || 1 }); if (b.dataset.n === 'n-tat') toast('Đã tắt mọi âm thanh trên máy'); return; }
+  const f = e.target.closest('[data-ni]'); if (f) { gui('n-phat', { i: +f.dataset.ni }); toast('Đang mở file trên máy tính…'); return; }
+  const v = e.target.closest('#ngV'); if (v && ngTd) { const r = v.getBoundingClientRect(); gui('n-den', { p: (e.clientX - r.left) / r.width }); }
+});
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-k]'); if (b) { gui(b.dataset.k); if (b.dataset.k === 'xoa') toast('Đã xoá ghi chú trên trang đang chiếu'); return; }
   const d = e.target.closest('#ds [data-i]'); if (d) { gui('den', { i: +d.dataset.i }); document.querySelectorAll('#ds button').forEach(x => x.classList.toggle('on', x === d)); }
@@ -120,6 +159,7 @@ function ketNoi() {
   if (kenh) { try { sb.removeChannel(kenh); } catch (e) { } }
   kenh = sb.channel('gydk-' + PHONG, { config: { broadcast: { self: false } } });
   kenh.on('broadcast', { event: 'trang' }, e => veTrang(e.payload || {}));
+  kenh.on('broadcast', { event: 'nloi' }, e => toast((e.payload || {}).t || 'Chưa phát được'));
   kenh.on('broadcast', { event: 'ngat' }, () => { $('#den').className = 'den'; $('#tt').textContent = 'Máy tính đã ngắt kết nối. Quét lại mã QR mới nhé.'; });
   kenh.subscribe(st => {
     if (st === 'SUBSCRIBED') { $('#den').className = 'den cho'; $('#tt').textContent = 'Đang tìm máy tính…'; gui('hoi'); }
