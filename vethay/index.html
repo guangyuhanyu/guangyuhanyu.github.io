@@ -89,6 +89,27 @@ h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance}
 .btn.red{background:var(--chu-sa);color:#fff}
 .btn.line{border:1.5px solid var(--vang-dong);color:var(--vang-dong)}
 .cta-sec .mt{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px;opacity:.12}
+/* họa tiết bộ nhận diện (01 tường vân, 04 hồi văn, 05 khung góc, 10 hoa mai, 12 lá trúc, hạc) */
+.tv{position:absolute;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hero .tv-a{right:-30px;top:26px;width:260px;stroke:var(--vang-tram);stroke-width:4;opacity:.55}
+.hero .tv-b{left:46%;bottom:18px;width:150px;stroke:var(--vang-tram);stroke-width:4;opacity:.35}
+.hero .truc{position:absolute;left:-24px;bottom:-30px;width:170px;fill:var(--vang-tram);stroke:var(--vang-tram);opacity:.28;pointer-events:none}
+@media (max-width:860px){.hero .tv-a{width:170px;right:-50px;top:10px}.hero .tv-b{display:none}.hero .truc{width:110px}}
+.hero .inner{position:relative;z-index:1}
+.paper{position:relative}
+@media (min-width:601px){.paper{padding:56px 64px}}
+.paper::before{content:"";position:absolute;inset:12px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 74' fill='none' stroke='%23AEA56B' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform=''%3E%3Cpath d='M4 70V4H70'/%3E%3Cpath d='M14 70V14H70'/%3E%3Cpath d='M24 24h18v18H24z' fill='%23AEA56B' fill-opacity='.18'/%3E%3Cpath d='M4 4l20 20'/%3E%3C/g%3E%3C/svg%3E") top left/46px 46px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 74' fill='none' stroke='%23AEA56B' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2874 0%29 scale%28-1 1%29'%3E%3Cpath d='M4 70V4H70'/%3E%3Cpath d='M14 70V14H70'/%3E%3Cpath d='M24 24h18v18H24z' fill='%23AEA56B' fill-opacity='.18'/%3E%3Cpath d='M4 4l20 20'/%3E%3C/g%3E%3C/svg%3E") top right/46px 46px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 74' fill='none' stroke='%23AEA56B' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%280 74%29 scale%281 -1%29'%3E%3Cpath d='M4 70V4H70'/%3E%3Cpath d='M14 70V14H70'/%3E%3Cpath d='M24 24h18v18H24z' fill='%23AEA56B' fill-opacity='.18'/%3E%3Cpath d='M4 4l20 20'/%3E%3C/g%3E%3C/svg%3E") bottom left/46px 46px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 74' fill='none' stroke='%23AEA56B' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2874 74%29 scale%28-1 -1%29'%3E%3Cpath d='M4 70V4H70'/%3E%3Cpath d='M14 70V14H70'/%3E%3Cpath d='M24 24h18v18H24z' fill='%23AEA56B' fill-opacity='.18'/%3E%3Cpath d='M4 4l20 20'/%3E%3C/g%3E%3C/svg%3E") bottom right/46px 46px no-repeat}
+@media (max-width:600px){.paper::before{inset:8px;background-size:30px 30px}.paper{padding:40px 30px}}
+.hoivan{display:block;width:100%;height:22px;background:var(--giay-nga);opacity:.7}
+.way{position:relative;overflow:hidden}
+.way .inner{position:relative;z-index:1}
+.card{position:relative;overflow:hidden}
+.card .mai{position:absolute;right:14px;top:14px;width:34px;color:var(--vang-tram);fill:none;stroke:var(--vang-tram);stroke-width:3;opacity:.55}
+.way .truc2{position:absolute;right:-20px;top:30px;width:150px;fill:var(--vang-tram);stroke:var(--vang-tram);opacity:.22;transform:scaleX(-1);pointer-events:none}
+.cta-sec .hac{position:absolute;right:max(10px,calc(50% - 640px));top:-20px;width:210px;opacity:.8;pointer-events:none}
+.cta-sec .tv-c{left:max(10px,calc(50% - 600px));top:24px;width:170px;stroke:var(--vang-dong);stroke-width:4;opacity:.45}
+@media (max-width:760px){.cta-sec .hac{width:130px;opacity:.3}.cta-sec .tv-c{width:110px;opacity:.3}}
 footer{background:#36494F;color:#AEC1C6;font-size:13px}
 footer .inner{padding-block:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
@@ -99,7 +120,7 @@ footer .inner{padding-block:18px;display:flex;justify-content:space-between;gap:
 </div></header>
 
 <main>
-<section class="hero"><div class="inner">
+<section class="hero"><svg class="tv tv-a" viewBox="0 0 240 130" aria-hidden="true"><path d="M30 104c-16 0-24-20-10-30 0-22 26-30 38-16 8-26 46-30 58-6 16-14 42-4 40 18 18 2 22 26 6 34z"/><path d="M58 80c-2-12 14-18 20-8s-6 18-12 12"/><path d="M118 66c0-14 18-18 24-6s-8 18-14 10"/><path d="M176 92h48c14 0 14-18 2-20M10 104h-4M200 112h30"/></svg><svg class="tv tv-b" viewBox="0 0 240 130" aria-hidden="true"><path d="M30 104c-16 0-24-20-10-30 0-22 26-30 38-16 8-26 46-30 58-6 16-14 42-4 40 18 18 2 22 26 6 34z"/><path d="M58 80c-2-12 14-18 20-8s-6 18-12 12"/><path d="M118 66c0-14 18-18 24-6s-8 18-14 10"/><path d="M176 92h48c14 0 14-18 2-20M10 104h-4M200 112h30"/></svg><svg class="truc" viewBox="0 0 200 200" aria-hidden="true"><path d="M40 196C60 140 90 90 150 20" fill="none" stroke-width="3"/><path transform="translate(70 120) rotate(-20)" d="M0 0C14-8 44-8 70 0 44 8 14 8 0 0z" stroke="none"/><path transform="translate(70 120) rotate(-80) scale(0.9)" d="M0 0C14-8 44-8 70 0 44 8 14 8 0 0z" stroke="none"/><path transform="translate(100 80) rotate(-10) scale(0.8)" d="M0 0C14-8 44-8 70 0 44 8 14 8 0 0z" stroke="none"/><path transform="translate(100 80) rotate(-60) scale(1.1)" d="M0 0C14-8 44-8 70 0 44 8 14 8 0 0z" stroke="none"/><path transform="translate(128 48) rotate(10) scale(0.7)" d="M0 0C14-8 44-8 70 0 44 8 14 8 0 0z" stroke="none"/><path transform="translate(128 48) rotate(-45) scale(0.8)" d="M0 0C14-8 44-8 70 0 44 8 14 8 0 0z" stroke="none"/></svg><div class="inner">
   <div class="photo">
     <svg class="cloud" viewBox="0 0 260 80" aria-hidden="true"><path d="M6 62c20 0 26-26 50-24 6-26 44-30 56-8 14-16 40-10 44 10 18-6 34 4 34 22h64"/><path d="M84 52c18-6 30 0 36 10"/></svg>
     <div class="back"></div><div class="frame"><img src="thay.webp" alt="Guangyu Laoshi – Thầy Chí Quang Vy" width="800" height="1000"></div>
@@ -133,22 +154,22 @@ footer .inner{padding-block:18px;display:flex;justify-content:space-between;gap:
   </div>
 </div></section>
 
-<section class="way"><div class="inner">
+<section class="way"><svg class="hoivan" viewBox="0 -6 1280 52" preserveAspectRatio="xMinYMid slice" aria-hidden="true" fill="none" stroke="#AEA56B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -2H1280M0 42H1280"/><path d="M4 36V4H36V36H12V12H28V28H20V20"/><path d="M44 36V4H76V36H52V12H68V28H60V20"/><path d="M84 36V4H116V36H92V12H108V28H100V20"/><path d="M124 36V4H156V36H132V12H148V28H140V20"/><path d="M164 36V4H196V36H172V12H188V28H180V20"/><path d="M204 36V4H236V36H212V12H228V28H220V20"/><path d="M244 36V4H276V36H252V12H268V28H260V20"/><path d="M284 36V4H316V36H292V12H308V28H300V20"/><path d="M324 36V4H356V36H332V12H348V28H340V20"/><path d="M364 36V4H396V36H372V12H388V28H380V20"/><path d="M404 36V4H436V36H412V12H428V28H420V20"/><path d="M444 36V4H476V36H452V12H468V28H460V20"/><path d="M484 36V4H516V36H492V12H508V28H500V20"/><path d="M524 36V4H556V36H532V12H548V28H540V20"/><path d="M564 36V4H596V36H572V12H588V28H580V20"/><path d="M604 36V4H636V36H612V12H628V28H620V20"/><path d="M644 36V4H676V36H652V12H668V28H660V20"/><path d="M684 36V4H716V36H692V12H708V28H700V20"/><path d="M724 36V4H756V36H732V12H748V28H740V20"/><path d="M764 36V4H796V36H772V12H788V28H780V20"/><path d="M804 36V4H836V36H812V12H828V28H820V20"/><path d="M844 36V4H876V36H852V12H868V28H860V20"/><path d="M884 36V4H916V36H892V12H908V28H900V20"/><path d="M924 36V4H956V36H932V12H948V28H940V20"/><path d="M964 36V4H996V36H972V12H988V28H980V20"/><path d="M1004 36V4H1036V36H1012V12H1028V28H1020V20"/><path d="M1044 36V4H1076V36H1052V12H1068V28H1060V20"/><path d="M1084 36V4H1116V36H1092V12H1108V28H1100V20"/><path d="M1124 36V4H1156V36H1132V12H1148V28H1140V20"/><path d="M1164 36V4H1196V36H1172V12H1188V28H1180V20"/><path d="M1204 36V4H1236V36H1212V12H1228V28H1220V20"/><path d="M1244 36V4H1276V36H1252V12H1268V28H1260V20"/></svg><svg class="truc2" viewBox="0 0 200 200" aria-hidden="true"><path d="M40 196C60 140 90 90 150 20" fill="none" stroke-width="3"/><path transform="translate(70 120) rotate(-20)" d="M0 0C14-8 44-8 70 0 44 8 14 8 0 0z" stroke="none"/><path transform="translate(70 120) rotate(-80) scale(0.9)" d="M0 0C14-8 44-8 70 0 44 8 14 8 0 0z" stroke="none"/><path transform="translate(100 80) rotate(-10) scale(0.8)" d="M0 0C14-8 44-8 70 0 44 8 14 8 0 0z" stroke="none"/><path transform="translate(100 80) rotate(-60) scale(1.1)" d="M0 0C14-8 44-8 70 0 44 8 14 8 0 0z" stroke="none"/><path transform="translate(128 48) rotate(10) scale(0.7)" d="M0 0C14-8 44-8 70 0 44 8 14 8 0 0z" stroke="none"/><path transform="translate(128 48) rotate(-45) scale(0.8)" d="M0 0C14-8 44-8 70 0 44 8 14 8 0 0z" stroke="none"/></svg><div class="inner">
   <div class="head">
     <span class="eyebrow">Cách mình dạy<span class="han">教学理念</span></span>
     <h2>Học đúng điều mình cần</h2>
     <svg class="divider" viewBox="0 0 400 40" aria-hidden="true"><path d="M10 20H168M232 20H390" stroke-width="2"/><path d="M168 20l8-8 8 8-8 8z" stroke-width="2"/><path d="M232 20l-8-8-8 8 8 8z" stroke-width="2"/><rect x="190" y="10" width="20" height="20" fill="#CF3D2F" stroke="none"/></svg>
   </div>
   <div class="cards">
-    <div class="card"><div class="no">一</div><h3>Theo mục tiêu của bạn</h3><p>Anh/chị/bạn muốn dùng tiếng Trung để làm gì, mình dạy theo hướng đó, để đến được nơi bạn muốn.</p></div>
-    <div class="card"><div class="no">二</div><h3>Không kéo dài bài</h3><p>Mỗi nội dung học đủ là chuyển tiếp. Học bao lâu, học đến đâu là do bạn quyết định.</p></div>
-    <div class="card"><div class="no">三</div><h3>Đồng hành tận tâm</h3><p>Mình truyền lại tất cả những gì mình biết, và luôn trân trọng thời gian bạn dành cho việc học.</p></div>
+    <div class="card"><svg class="mai" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="38" r="17"/><circle cx="80.9" cy="53.2" r="17"/><circle cx="72.9" cy="77.8" r="17"/><circle cx="47.1" cy="77.8" r="17"/><circle cx="39.1" cy="53.2" r="17"/><circle cx="60" cy="60" r="8" fill="currentColor"/></svg><div class="no">一</div><h3>Theo mục tiêu của bạn</h3><p>Anh/chị/bạn muốn dùng tiếng Trung để làm gì, mình dạy theo hướng đó, để đến được nơi bạn muốn.</p></div>
+    <div class="card"><svg class="mai" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="38" r="17"/><circle cx="80.9" cy="53.2" r="17"/><circle cx="72.9" cy="77.8" r="17"/><circle cx="47.1" cy="77.8" r="17"/><circle cx="39.1" cy="53.2" r="17"/><circle cx="60" cy="60" r="8" fill="currentColor"/></svg><div class="no">二</div><h3>Không kéo dài bài</h3><p>Mỗi nội dung học đủ là chuyển tiếp. Học bao lâu, học đến đâu là do bạn quyết định.</p></div>
+    <div class="card"><svg class="mai" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="38" r="17"/><circle cx="80.9" cy="53.2" r="17"/><circle cx="72.9" cy="77.8" r="17"/><circle cx="47.1" cy="77.8" r="17"/><circle cx="39.1" cy="53.2" r="17"/><circle cx="60" cy="60" r="8" fill="currentColor"/></svg><div class="no">三</div><h3>Đồng hành tận tâm</h3><p>Mình truyền lại tất cả những gì mình biết, và luôn trân trọng thời gian bạn dành cho việc học.</p></div>
   </div>
 </div></section>
 
 <section class="cta-sec">
   <svg class="mt" viewBox="0 0 480 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120c40-30 70-70 110-60s60 30 90 10 60-60 110-40 50 50 90 40 50-20 80-10v100H0z" fill="#fff" opacity=".6"/><path d="M0 140c50-10 80-50 130-40s70 40 120 30 80-30 120-20 70 20 110 10v40H0z" fill="#fff"/></svg>
-  <div class="inner">
+  <img class="hac" src="hac.webp" alt="" width="424" height="535"><svg class="tv tv-c" viewBox="0 0 240 130" aria-hidden="true"><path d="M30 104c-16 0-24-20-10-30 0-22 26-30 38-16 8-26 46-30 58-6 16-14 42-4 40 18 18 2 22 26 6 34z"/><path d="M58 80c-2-12 14-18 20-8s-6 18-12 12"/><path d="M118 66c0-14 18-18 24-6s-8 18-14 10"/><path d="M176 92h48c14 0 14-18 2-20M10 104h-4M200 112h30"/></svg><div class="inner">
     <span class="eyebrow">Bắt đầu · 开始</span>
     <h2>Cùng mình bắt đầu hành trình tiếng Trung</h2>
     <p>Học online qua Zoom, kèm 1-1 hoặc nhóm nhỏ 2–4 người do anh/chị/bạn tự lập nhóm.</p>
