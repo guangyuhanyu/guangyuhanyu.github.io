@@ -220,6 +220,8 @@
   addEventListener('pointerdown',onCatch,{passive:true,capture:true});
 
   /* ====== Âm nền theo mùa (học viên tự bật) ====== */
+  /* 22/12/2026: tắt hẳn âm nền (gió, nhạc theo mùa) theo ý Thầy – học viên chê ồn. Muốn bật lại: đổi AMB_BAT thành true. */
+  const AMB_BAT=false;
   let ambOn=false,amb=null;
   function acx(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx}catch(e){return null}}
   function nbuf(c,sec,brown){const n=Math.floor(c.sampleRate*sec),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;if(brown){l=(l+.03*w)/1.03;d[i]=l*3.2}else d[i]=w}return b}
@@ -243,7 +245,7 @@
   }
   function ambStop(){if(!amb)return;const a=amb;amb=null;a.timers.forEach(clearTimeout);try{a.m.gain.setTargetAtTime(0,a.c.currentTime,.25)}catch(e){}setTimeout(()=>{a.nodes.forEach(n=>{try{n.stop&&n.stop()}catch(e){}try{n.disconnect()}catch(e){}})},1200)}
   function ambStart(){
-    ambStop();if(!ambOn||season==='tat')return;
+    ambStop();if(!AMB_BAT||!ambOn||season==='tat')return;
     const c=acx();if(!c)return;
     const m=c.createGain();m.gain.value=0;m.connect(c.destination);
     const a={c,m,nodes:[m],timers:[],lvl:.9};amb=a;
@@ -266,7 +268,7 @@
   setInterval(()=>{if(amb)try{amb.m.gain.setTargetAtTime((muted||document.hidden)?0:amb.lvl,amb.c.currentTime,.3)}catch(e){}},700);
   let ambUnlocked=false;const ambUnlock=()=>{if(ambUnlocked)return;ambUnlocked=true;if(!muted){ambOn=true;if(!amb)ambStart()}};
   ['pointerdown','touchend','click'].forEach(ev=>addEventListener(ev,ambUnlock,{once:true,capture:true}));
-  (function(){const sb=document.getElementById('snd');if(!sb)return;const o=sb.onclick;sb.title='Âm thanh (tiếng chuông và âm nền theo mùa)';sb.setAttribute('aria-label','Bật/tắt âm thanh');sb.onclick=function(e){ambUnlocked=true;o&&o.call(this,e);if(muted){ambOn=false;ambStop()}else{ambOn=true;ambStart()}}})();
+  (function(){const sb=document.getElementById('snd');if(!sb)return;const o=sb.onclick;sb.title=AMB_BAT?'Âm thanh (tiếng chuông và âm nền theo mùa)':'Tiếng chuông';sb.setAttribute('aria-label','Bật/tắt âm thanh');sb.onclick=function(e){ambUnlocked=true;o&&o.call(this,e);if(muted){ambOn=false;ambStop()}else{ambOn=true;ambStart()}}})();
 
 
   /* ---------- icon nút hiệu ứng đổi theo mùa ---------- */
