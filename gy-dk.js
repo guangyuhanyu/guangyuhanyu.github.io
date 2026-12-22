@@ -115,7 +115,15 @@
       if (x.id) return phatMay('https://drive.usercontent.google.com/download?id=' + x.id + '&export=download&confirm=t', x.el, +m.i);
       CUR = { el: x.el, i: +m.i }; x.el.currentTime = 0;
       x.el.play().catch(function () { phatMay(x.el.currentSrc || x.el.src, x.el, +m.i); });
-    } else if (!c) return;
+    } else if (!c) {   // chưa chọn file mà bấm ▶ → phát file của phần đang xem trên máy
+      if (m.k !== 'n-tiep') return;
+      var k = document.getElementById('gynKhung'), nut = document.getElementById('gynNut');
+      if (k && nut) { if (!k.classList.contains('mo')) nut.click();
+        setTimeout(function () { if (k.querySelector('iframe')) return guiLoi('Trình duyệt này đang mở file bằng khung Drive · Thầy bấm ▶ trong khung trên máy nhé');
+          bam(k.querySelector('.pp')); setTimeout(function () { if (!CUR || CUR.el.paused) guiLoi('Trình duyệt chặn tự phát · Thầy bấm 1 lần vào trang trên máy (hoặc cho phép Tự động phát)'); }, 1200); }, 150); return; }
+      if (ds.length) return nghe({ k: 'n-phat', i: 0 });
+      return guiLoi('Bài này không có file nghe');
+    }
     else if (m.k === 'n-dung') c.pause();
     else if (m.k === 'n-tiep') c.play().catch(function () { guiLoi('Trình duyệt chặn tự phát · Thầy bấm 1 lần vào trang trên máy'); });
     else if (m.k === 'n-tua') { try { c.currentTime = Math.max(0, Math.min((c.duration || 1e9) - .2, c.currentTime + (+m.s || 0))); } catch (e) { } }
