@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,400;1,500&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap">
 <style>
-:root{--mac-dam:#425961;--lam-hac:#49717E;--xam:#5D6F73;--giay-nga:#F9F3E3;--kem:#EBE6D0;--vang-dong:#CDC57A;--vang-nhat:#D6C997;--vang-tram:#AEA56B;--chu-sa:#CF3D2F;--nau-son:#5E1F0B;--muc:#0D0E05;
+:root{--mac-dam:#425961;--lam-hac:#49717E;--xam:#5D6F73;--giay-nga:#F9F3E3;--kem:#EBE6D0;--vang-dong:#C8A33A;--vang-nhat:#D6C997;--vang-tram:#AEA56B;--chu-sa:#CF3D2F;--nau-son:#5E1F0B;--muc:#0D0E05;
   --f-head:'Lora',Georgia,serif;--f-body:'Be Vietnam Pro',system-ui,sans-serif;--f-han:'Noto Serif SC','Songti SC','STSong',serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -38,8 +38,7 @@ h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance}
 .photo .frame{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;box-shadow:0 18px 36px -18px rgba(47,67,73,.45)}
 .photo .frame img{width:100%;height:100%;object-fit:cover;display:block}
 .photo .seal{position:absolute;right:2px;bottom:46px;width:70px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));transform:rotate(-6deg)}
-.photo .cloud{position:absolute;left:-40px;top:-14px;width:120px;opacity:.85}
-.photo .cloud path{fill:none;stroke:var(--vang-tram);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.photo .cloud{position:absolute;left:-46px;top:-22px;width:130px;opacity:.9;z-index:2}
 @media (max-width:860px){.photo{width:min(310px,82%);padding:0 16px 16px 0}.photo .back{width:calc(100% - 16px);height:calc(100% - 16px)}.photo .cloud{left:-26px;width:90px}.photo .seal{width:56px;bottom:36px}}
 .eyebrow{font:600 12.5px var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--chu-sa)}
 .eyebrow .han{font-family:var(--f-han);letter-spacing:.14em;margin-left:6px}
@@ -91,6 +90,14 @@ h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance}
 .cta-sec .mt{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px;opacity:.12}
 .cta-sec .hac{position:absolute;right:max(10px,calc(50% - 640px));top:-20px;width:210px;opacity:.8;pointer-events:none}
 @media (max-width:760px){.cta-sec .hac{width:130px;opacity:.45}}
+.hero .may-hero{position:absolute;right:max(16px,calc(50% - 600px));top:30px;width:170px;opacity:.75;pointer-events:none}
+.hero .inner{position:relative;z-index:1}
+.cta-sec .may-cta{position:absolute;left:max(16px,calc(50% - 600px));top:30px;width:160px;opacity:.7;pointer-events:none}
+@media (max-width:860px){.hero .may-hero{width:110px;top:12px;right:8px;opacity:.6}.cta-sec .may-cta{width:100px;opacity:.45}}
+.paper{position:relative}
+.paper::before{content:"";position:absolute;inset:14px;pointer-events:none;background:url(goc-tl-do.png) top left/50px auto no-repeat,url(goc-tr-do.png) top right/50px auto no-repeat,url(goc-bl-do.png) bottom left/50px auto no-repeat,url(goc-br-do.png) bottom right/50px auto no-repeat}
+@media (min-width:601px){.paper{padding:60px 66px}}
+@media (max-width:600px){.paper::before{inset:8px;background-size:36px auto}.paper{padding:44px 30px}}
 footer{background:#36494F;color:#AEC1C6;font-size:13px}
 footer .inner{padding-block:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
@@ -101,9 +108,9 @@ footer .inner{padding-block:18px;display:flex;justify-content:space-between;gap:
 </div></header>
 
 <main>
-<section class="hero"><div class="inner">
+<section class="hero"><img class="may-hero" src="may-do-2.png" alt="" width="202" height="95"><div class="inner">
   <div class="photo">
-    <svg class="cloud" viewBox="0 0 260 80" aria-hidden="true"><path d="M6 62c20 0 26-26 50-24 6-26 44-30 56-8 14-16 40-10 44 10 18-6 34 4 34 22h64"/><path d="M84 52c18-6 30 0 36 10"/></svg>
+    <img class="cloud" src="may-do-1.png" alt="" width="198" height="94">
     <div class="back"></div><div class="frame"><img src="thay.webp" alt="Guangyu Laoshi – Thầy Chí Quang Vy" width="800" height="1000"></div>
     <img class="seal" src="/lop/logo.webp" alt="">
   </div>
@@ -150,7 +157,7 @@ footer .inner{padding-block:18px;display:flex;justify-content:space-between;gap:
 
 <section class="cta-sec">
   <svg class="mt" viewBox="0 0 480 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120c40-30 70-70 110-60s60 30 90 10 60-60 110-40 50 50 90 40 50-20 80-10v100H0z" fill="#fff" opacity=".6"/><path d="M0 140c50-10 80-50 130-40s70 40 120 30 80-30 120-20 70 20 110 10v40H0z" fill="#fff"/></svg>
-  <img class="hac" src="hac.webp" alt="" width="424" height="535"><div class="inner">
+  <img class="may-cta" src="may-vang.png" alt="" width="205" height="97"><img class="hac" src="hac.webp" alt="" width="424" height="535"><div class="inner">
     <span class="eyebrow">Bắt đầu · 开始</span>
     <h2>Cùng mình bắt đầu hành trình tiếng Trung</h2>
     <p>Học online qua Zoom, kèm 1-1 hoặc nhóm nhỏ 2–4 người do anh/chị/bạn tự lập nhóm.</p>
