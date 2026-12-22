@@ -7,7 +7,10 @@
   /* Tết: 23 tháng Chạp đến mùng 10 tháng Giêng. Trung Thu: 10 đến 16 tháng Tám âm lịch. Các mùa còn lại theo tháng dương lịch. */
   const QN=new URLSearchParams(location.search).get('ngay');
   const NOW=()=>/^\d{4}-\d{2}-\d{2}$/.test(QN||'')?new Date(QN+'T12:00:00'):new Date();
-  function lunar(d){try{const p=new Intl.DateTimeFormat('en-u-ca-chinese',{month:'numeric',day:'numeric'}).formatToParts(d);const m=parseInt(p.find(x=>x.type==='month').value,10),dd=parseInt(p.find(x=>x.type==='day').value,10);return(m>0&&dd>0)?[m,dd]:null}catch(e){return null}}
+  /* Lịch âm Việt Nam đôi khi lệch 1 ngày so với lịch Trung Quốc của trình duyệt (VD Tết 2027: VN 6/2, máy tính ra 7/2) → ghim ngày mùng 1 Tết theo lịch VN */
+  const TET_VN={2027:'2027-02-06',2028:'2028-01-26'};
+  function lunarTet(d){const y=d.getFullYear();for(const k of [y,y+1]){const t=TET_VN[k];if(!t)continue;const n=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(t+'T00:00:00'))/864e5);if(n>=-8&&n<=15)return n>=0?[1,n+1]:[12,31+n]}return null}
+  function lunar(d){const v=lunarTet(d);if(v)return v;try{const p=new Intl.DateTimeFormat('en-u-ca-chinese',{month:'numeric',day:'numeric'}).formatToParts(d);const m=parseInt(p.find(x=>x.type==='month').value,10),dd=parseInt(p.find(x=>x.type==='day').value,10);return(m>0&&dd>0)?[m,dd]:null}catch(e){return null}}
   const autoSeason=()=>{const now=NOW(),l=lunar(now);if(l&&((l[0]===12&&l[1]>=23)||(l[0]===1&&l[1]<=10)))return'tet';const m=now.getMonth()+1;return m<=3?'xuan':m<=6?'ha':m<=9?'thu':'dong'};
   const valid=s=>s&&NAMES[s];
   let setting='auto',season='dong',parts=[],raf=0,last=0;
@@ -220,8 +223,8 @@
   addEventListener('pointerdown',onCatch,{passive:true,capture:true});
 
   /* ====== Âm nền theo mùa (học viên tự bật) ====== */
-  /* 22/12/2026: tắt hẳn âm nền (gió, nhạc theo mùa) theo ý Thầy – học viên chê ồn. Muốn bật lại: đổi AMB_BAT thành true. */
-  const AMB_BAT=false;
+  /* 22/12/2026: chỉ giữ nhạc Tết (nhac/tet.mp3) – các mùa khác tắt hẳn âm nền (học viên chê tiếng gió). */
+  const AMB_BAT=true,AMB_CHI=['tet'];
   let ambOn=false,amb=null;
   function acx(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx}catch(e){return null}}
   function nbuf(c,sec,brown){const n=Math.floor(c.sampleRate*sec),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;if(brown){l=(l+.03*w)/1.03;d[i]=l*3.2}else d[i]=w}return b}
@@ -245,7 +248,7 @@
   }
   function ambStop(){if(!amb)return;const a=amb;amb=null;a.timers.forEach(clearTimeout);try{a.m.gain.setTargetAtTime(0,a.c.currentTime,.25)}catch(e){}setTimeout(()=>{a.nodes.forEach(n=>{try{n.stop&&n.stop()}catch(e){}try{n.disconnect()}catch(e){}})},1200)}
   function ambStart(){
-    ambStop();if(!AMB_BAT||!ambOn||season==='tat')return;
+    ambStop();if(!AMB_BAT||!ambOn||season==='tat'||AMB_CHI.indexOf(season)<0)return;
     const c=acx();if(!c)return;
     const m=c.createGain();m.gain.value=0;m.connect(c.destination);
     const a={c,m,nodes:[m],timers:[],lvl:.9};amb=a;
@@ -262,13 +265,13 @@
       const PN=[220,261.6,293.7,329.6,392];let last=-1;
       loop(t=>{let j;do{j=Math.floor(R(0,PN.length))}while(j===last);last=j;erhu(c,m,t,PN[j],R(2.2,3.4))},6500,11500)})}
     else if(season==='dong'){musicFor(a,'dong',MUS_VOL.dong,()=>{const g=src(B,'bandpass',360,.9,.11);lfo(g,.08,.05);const h=src(W,'bandpass',950,6,.012);lfo(h,.05,.01)})}
-    else if(season==='tet'){musicFor(a,'tet',MUS_VOL.tet,()=>loop(t=>{const P=SND.xuan,f=P.notes[Math.floor(R(0,P.notes.length))]/2;P.play(c,m,t,f,0)},1600,3600))}
+    else if(season==='tet'){musicFor(a,'tet',MUS_VOL.tet,()=>{})}
     m.gain.setTargetAtTime(muted?0:a.lvl,c.currentTime,2.2);
   }
   setInterval(()=>{if(amb)try{amb.m.gain.setTargetAtTime((muted||document.hidden)?0:amb.lvl,amb.c.currentTime,.3)}catch(e){}},700);
   let ambUnlocked=false;const ambUnlock=()=>{if(ambUnlocked)return;ambUnlocked=true;if(!muted){ambOn=true;if(!amb)ambStart()}};
   ['pointerdown','touchend','click'].forEach(ev=>addEventListener(ev,ambUnlock,{once:true,capture:true}));
-  (function(){const sb=document.getElementById('snd');if(!sb)return;const o=sb.onclick;sb.title=AMB_BAT?'Âm thanh (tiếng chuông và âm nền theo mùa)':'Tiếng chuông';sb.setAttribute('aria-label','Bật/tắt âm thanh');sb.onclick=function(e){ambUnlocked=true;o&&o.call(this,e);if(muted){ambOn=false;ambStop()}else{ambOn=true;ambStart()}}})();
+  (function(){const sb=document.getElementById('snd');if(!sb)return;const o=sb.onclick;sb.title='Âm thanh (tiếng chuông, nhạc Tết)';sb.setAttribute('aria-label','Bật/tắt âm thanh');sb.onclick=function(e){ambUnlocked=true;o&&o.call(this,e);if(muted){ambOn=false;ambStop()}else{ambOn=true;ambStart()}}})();
 
 
   /* ---------- icon nút hiệu ứng đổi theo mùa ---------- */
