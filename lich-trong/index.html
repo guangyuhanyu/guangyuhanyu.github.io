@@ -14,14 +14,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--xx:#425961;--xx2:#4F666E;--xx3:#60777C;--kem:#F9F3E3;--kem2:#EBE6D0;--cs:#CF3D2F;--nau:#5E1F0B;--py:#49717E;--py2:#5D6F73;--dong:#CDC57A;--tram:#AEA56B;--vien:#D6C997;--muc:#0D0E05;--zh:"Noto Serif SC",serif}
+:root{--xx:#425961;--xx2:#4F666E;--xx3:#60777C;--kem:#F9F3E3;--kem2:#EBE6D0;--cs:#CF3D2F;--nau:#5E1F0B;--py:#49717E;--py2:#5D6F73;--dong:#C8A33A;--tram:#AEA56B;--vien:#D6C997;--muc:#0D0E05;--zh:"Noto Serif SC",serif}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.6 "Be Vietnam Pro",system-ui,sans-serif;color:var(--muc);background:var(--kem);min-height:100vh}
 a{color:inherit}
 
 /* ---------- đầu trang: giấy ngà + cá chép ---------- */
 .dau{position:relative;overflow:hidden;background:var(--kem) radial-gradient(70% 90% at 78% 40%,#fffaf0,transparent 70%);padding:calc(env(safe-area-inset-top) + 24px) 24px 130px}
-.dau::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url(hoi-van.svg) left center/auto 18px repeat-x;opacity:.8}
+.dau::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url(song-do.png) left bottom/auto 18px repeat-x;opacity:.3}
 .nav{position:relative;z-index:2;max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .nav .logo{line-height:0}.nav .logo img{height:46px;width:auto}
 .nav .ve{font-size:13px;letter-spacing:.05em;text-decoration:none;color:var(--py);border:1px solid var(--vien);padding:7px 14px;white-space:nowrap}
@@ -33,7 +33,7 @@ a{color:inherit}
 .noi p{margin:14px 0 0;max-width:430px;color:var(--py2);font-size:15.5px}
 .dau .ca{position:absolute;z-index:1;right:max(3%,calc(50% - 540px));top:92px;width:220px;transform:rotate(-8deg)}
 .dau .gon{position:absolute;z-index:0;right:max(-40px,calc(50% - 640px));top:170px;width:420px;opacity:.75}
-.dau .may{position:absolute;left:max(1%,calc(50% - 700px));top:150px;width:160px;opacity:.6}
+.dau .may{position:absolute;left:max(1%,calc(50% - 700px));top:140px;width:150px;opacity:.7}
 
 /* ---------- tờ lịch ---------- */
 .giay{position:relative;z-index:3;max-width:760px;margin:-66px auto 0;background:#FFFDF6;border:1px solid var(--vien);padding:34px 48px 26px;box-shadow:0 30px 60px -40px rgba(66,89,97,.55)}
@@ -42,7 +42,7 @@ a{color:inherit}
 .buoc b{color:var(--cs);font:600 14px var(--zh);margin-right:6px}
 .tuan{display:flex;align-items:center;gap:14px;margin:26px 0 6px}
 .tuan h2{font:600 19px Lora,serif;color:var(--nau);margin:0;white-space:nowrap}.tuan h2 small{font:500 13px var(--zh);letter-spacing:.3em;color:var(--py);margin-left:8px}
-.tuan::after{content:"";flex:1;height:14px;background:url(hoi-van.svg) left center/auto 14px repeat-x;opacity:.55}
+.tuan::after{content:"";flex:1;height:1px;background:#D6C997}
 .ngay{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:14px 0;border-bottom:1px dashed var(--vien)}
 .ngay:last-child{border-bottom:0}
 .so{text-align:center;line-height:1.1}.so b{display:block;font:600 34px Lora,serif;color:var(--nau)}.so small{display:block;font-size:12px;color:var(--py2)}.so em{display:block;font:500 12px var(--zh);font-style:normal;color:var(--tram);letter-spacing:.2em;margin-top:3px}
@@ -84,7 +84,7 @@ a{color:inherit}
 <body>
 <header class="dau">
   <nav class="nav"><a class="logo" href="https://guangyuhanyu.github.io/" title="Về trang chủ Guangyu Hanyu"><img src="logo-ngang-sang.webp" alt="Guangyu Hanyu – Tiếng Trung cùng Guangyu Laoshi"></a><a class="ve" href="https://guangyuhanyu.github.io/">← Trang chủ</a></nav>
-  <img class="may" src="may-tram.svg" alt=""><img class="gon" src="gon-nuoc.svg" alt=""><img class="ca" src="ca-chep-thuy-mac.webp" alt="">
+  <img class="may" src="may-do.png" alt=""><img class="ca" src="ca-chep-thuy-mac.webp" alt="">
   <div class="noi"><div class="zh">空闲时间</div><h1>Lịch còn trống</h1><p>Chọn khung giờ phù hợp với Anh/chị/bạn, nhắn mình qua Zalo để giữ chỗ.</p></div>
 </header>
 <main class="giay">
