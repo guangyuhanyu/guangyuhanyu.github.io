@@ -745,6 +745,35 @@ function guiLop(){blurNote();if(window.GYGuiLop){window.GYGuiLop.mo();return;}sa
 function napDk(cb){if(window.GYDk)return cb();var sc=document.createElement('script');sc.src=GY_BASE+'gy-dk.js?v=2';sc.onload=function(){if(window.GYDk)cb();};sc.onerror=function(){say('Chưa tải được phần điều khiển (mất mạng?)',2500);};document.head.appendChild(sc);}
 function dienThoai(){blurNote();napDk(function(){window.GYDk.mo();});}
 try{var dk0=JSON.parse(localStorage.getItem('gy-dk')||'null');if(dk0&&dk0.r&&Date.now()-dk0.t<432e5&&!IFR)setTimeout(function(){napDk(function(){window.GYDk.tuNoi();});},1200);}catch(e){}
+/* ---------- (12/2026) tự lưu ghi chú trên máy: tắt trang / chuyển bài rồi mở lại vẫn còn, gửi lớp xong mới xoá ---------- */
+var LK='gy-note:'+location.pathname,lHen=0,lMo=false;
+function lPath(el,base){var a=[];while(el&&el!==base){var p=el.parentElement;if(!p)return null;a.unshift(Array.prototype.indexOf.call(p.children,el));el=p;}return el===base?a:null;}
+function lTim(a,base){var el=base;if(!a)return null;for(var i=0;i<a.length&&el;i++)el=el.children[a[i]];return el||null;}
+function r1(v){return Math.round((v||0)*10)/10;}
+function luuNote(){clearTimeout(lHen);lHen=0;if(!lMo)return;var ds=[];
+ SURF.forEach(function(s){if(!s.S.length&&!s.N.length)return;var h=lPath(s.host,document.body);if(!h)return;
+  ds.push({h:h,x:s.ink.classList.contains('ext')?1:0,
+   S:s.S.map(function(o){var f=[];(o.p||[]).forEach(function(q){f.push(r1(q.x),r1(q.y));});return{p:f,d:o.d||'',c:o.c,w:o.w,o:o.o,k:o.k||'',tx:r1(o.tx),ty:r1(o.ty),a:o.a?lPath(o.a,s.host):null,ax:r1(o.ax),ay:r1(o.ay)};}),
+   N:s.N.filter(function(n){return(n.t||'').trim();}).map(function(n){return{x:r1(n.x),y:r1(n.y),t:n.t,c:n.c,f:n.f,a:n.a?lPath(n.a,s.host):null,ax:r1(n.ax),ay:r1(n.ay)};})});});
+ try{if(ds.length)localStorage.setItem(LK,JSON.stringify({t:Date.now(),ds:ds}));else localStorage.removeItem(LK);}catch(e){say('Máy hết chỗ lưu ghi chú · Thầy gửi lớp (U) hoặc tải bài (K) để giữ lại',3500);}}
+function henLuu(){if(!lMo)return;clearTimeout(lHen);lHen=setTimeout(luuNote,1200);}
+function moNote(){var o=null;try{o=JSON.parse(localStorage.getItem(LK)||'null');}catch(e){}
+ if(o&&Date.now()-o.t>14*864e5){try{localStorage.removeItem(LK);}catch(e){}o=null;}
+ var co=SURF.some(function(s){return s.S.length||s.N.length;});
+ if(o&&o.ds&&!co){if(DECK)ensure();var n=0;
+  o.ds.forEach(function(e){var h=lTim(e.h,document.body);if(!h)return;var s=mkSurf(h,!!e.x);
+   e.S.forEach(function(x){var q=[];for(var i=0;i+1<x.p.length;i+=2)q.push({x:x.p[i],y:x.p[i+1]});var st={p:q,c:x.c,w:x.w,o:x.o==null?1:x.o,tx:x.tx,ty:x.ty};if(x.d)st.d=x.d;if(x.k)st.k=x.k;var a=lTim(x.a,h);if(a){st.a=a;st.ax=x.ax;st.ay=x.ay;}s.S.push(st);n++;});
+   e.N.forEach(function(x){var nt={x:x.x,y:x.y,t:x.t,c:x.c,f:x.f};var a=lTim(x.a,h);if(a){nt.a=a;nt.ax=x.ax;nt.ay=x.ay;}s.N.push(nt);n++;});
+   render(s);try{relayout(s);}catch(_){}});
+  if(n)say('📝 Đã mở lại ghi chú Thầy viết lần trước · bấm U để gửi lớp',4000);}
+ lMo=true;}
+var _act=act;act=function(a){_act(a);henLuu();};
+var _doA=doA;doA=function(a,b){_doA(a,b);henLuu();};
+var _ce=commitEd;commitEd=function(){_ce();henLuu();};
+document.addEventListener('pointerup',function(){if(SURF.length)henLuu();},true);
+addEventListener('pagehide',function(){if(lHen)luuNote();});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&lHen)luuNote();});
+if(document.readyState==='complete')setTimeout(moNote,900);else addEventListener('load',function(){setTimeout(moNote,900);});
 window.GYPresent={say:say,root:function(){return root;},clear:function(s){if(!s||(!s.S.length&&!s.N.length))return;act({k:'c',S:s.S.slice(),N:s.N.slice(),s:s});s.S=[];s.N=[];render(s);},enter:enter,exit:exit,on:function(){return on;},surfaces:function(){return SURF;},S:function(){var s=curSurf();return s?s.S:[];},N:function(){var s=curSurf();return s?s.N:[];},cur:curSurf,deck:!!DECK};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
