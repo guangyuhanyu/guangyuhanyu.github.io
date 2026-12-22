@@ -141,7 +141,7 @@
     if(document.getElementById('le-pop'))return;
     const n=document.createElement('div');n.id='le-pop';n.setAttribute('role','dialog');n.setAttribute('aria-label','Lời chúc của Thầy');
     n.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(30,40,45,.55);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .35s';
-    n.innerHTML='<div style="position:relative;max-height:92vh;max-width:min(440px,92vw)"><img src="le/'+id+'.jpg?v=1" alt="Lời chúc mừng ngày lễ từ Guangyu Laoshi" style="display:block;max-height:86vh;max-width:100%;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)"><button type="button" aria-label="Đóng" style="position:absolute;top:-12px;right:-12px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#425961;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)">×</button></div>';
+    n.innerHTML='<div style="position:relative;max-height:92vh;max-width:min(440px,92vw)"><img src="le/'+id+'.jpg?v=2" alt="Lời chúc mừng ngày lễ từ Guangyu Laoshi" style="display:block;max-height:86vh;max-width:100%;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)"><button type="button" aria-label="Đóng" style="position:absolute;top:-12px;right:-12px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#425961;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)">×</button></div>';
     const dong=()=>{n.style.opacity='0';setTimeout(()=>n.remove(),300)};
     n.addEventListener('click',e=>{if(e.target===n||e.target.closest('button'))dong()});
     addEventListener('keydown',function k(e){if(e.key==='Escape'){dong();removeEventListener('keydown',k)}});
