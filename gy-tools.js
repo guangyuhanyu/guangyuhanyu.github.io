@@ -172,7 +172,7 @@ h+='<span class="sep"></span>';
 [6,9,13].forEach(function(d,i){h+='<button type="button" class="sz" data-s="'+i+'" title="Cỡ (7 8 9)"><i style="width:'+d+'px;height:'+d+'px"></i></button>';});
 h+='<button type="button" data-a="sm" title="Nhỏ dần ([)">‹</button><button type="button" data-a="sb" title="To dần (])">›</button><span class="sep"></span>';
 h+='<button type="button" data-a="undo" title="Hoàn tác (Z)">↶</button><button type="button" data-a="redo" title="Làm lại (⇧Z)">↷</button><button type="button" data-a="clear" title="Xóa hết (X ×2)">🗑</button><span class="sep"></span>';
-h+='<button type="button" data-a="npy" title="Pinyin chữ Thầy gõ (Y)">拼</button><button type="button" data-a="wb" title="Bảng trắng (W)">▭</button><button type="button" data-a="dl" title="Tải bài kèm ghi chú (K)">⬇</button><button type="button" data-a="send" title="Gửi ghi chú cho lớp (U)">📤</button><button type="button" data-a="on" title="Ôn nhanh đầu buổi: từ lớp hay sai (O)">📒</button><button type="button" data-a="dk" title="Điều khiển bằng điện thoại (J)">📱</button><button type="button" data-a="help" title="Phím tắt (?)">?</button><button type="button" data-a="hide" title="Ẩn thanh công cụ (M)">✕</button>';
+h+='<button type="button" data-a="npy" title="Pinyin chữ Thầy gõ (Y)">拼</button><button type="button" data-a="wb" title="Bảng trắng (W)">▭</button><button type="button" data-a="dl" title="Tải bài kèm ghi chú (K)">⬇</button><button type="button" data-a="send" title="Gửi ghi chú cho lớp (U)">📤</button><button type="button" data-a="on" title="Ôn nhanh đầu buổi: từ lớp hay sai (O)">📒</button><button type="button" data-a="bang" title="Khen cả lớp: 棒 tràn màn hình">棒</button><button type="button" data-a="doi" title="等一下 · chờ Thầy một chút (bấm lần nữa để tắt)">⏳</button><button type="button" data-a="dk" title="Điều khiển bằng điện thoại (J)">📱</button><button type="button" data-a="help" title="Phím tắt (?)">?</button><button type="button" data-a="hide" title="Ẩn thanh công cụ (M)">✕</button>';
 bar.innerHTML=h;document.body.appendChild(bar);
 var barOn=false;try{barOn=localStorage.getItem('gyp-bar')==='1';}catch(e){}
 function applyBar(){DE.classList.toggle('gyBarOn',barOn);try{localStorage.setItem('gyp-bar',barOn?'1':'0');}catch(e){}}
@@ -615,7 +615,7 @@ bar.addEventListener('click',function(e){
  if(b.hasAttribute('data-s')){setSize(+b.getAttribute('data-s'));return;}
  var a=b.getAttribute('data-a');
  if(a==='pres')togglePres();else if(a==='undo')undo();else if(a==='redo')redo();else if(a==='clear')clearAll();
- else if(a==='npy')toggleNotePy();else if(a==='wb')openBoard();else if(a==='sm')sizeBy(1/1.2);else if(a==='sb')sizeBy(1.2);else if(a==='dl')download();else if(a==='send')guiLop();else if(a==='dk')dienThoai();else if(a==='on')onNhanh();
+ else if(a==='npy')toggleNotePy();else if(a==='wb')openBoard();else if(a==='sm')sizeBy(1/1.2);else if(a==='sb')sizeBy(1.2);else if(a==='dl')download();else if(a==='send')guiLop();else if(a==='dk')dienThoai();else if(a==='on')onNhanh();else if(a==='bang')khen('bang');else if(a==='doi')khen('doi');
  else if(a==='help')help.classList.toggle('show');else if(a==='hide'){barOn=false;applyBar();}
 });
 bar.addEventListener('pointerdown',function(e){if(e.target.closest('.sw'))e.preventDefault();});
@@ -745,8 +745,11 @@ function watchFrame(f){if(f.__gyW)return;f.__gyW=1;f.addEventListener('load',fun
 try{new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(nd){if(nd.nodeType!==1)return;if(nd.tagName==='IFRAME')watchFrame(nd);else if(nd.querySelectorAll)[].forEach.call(nd.querySelectorAll('iframe'),watchFrame);});});}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 try{if(IFR&&PDOC&&PDOC.documentElement.classList.contains('gyP')){setTimeout(function(){enter(true);try{window.focus();}catch(e){}},60);}}catch(e){}
 function guiLop(){blurNote();if(window.GYGuiLop){window.GYGuiLop.mo();return;}say('Đang mở phần gửi lớp…');var sc=document.createElement('script');sc.src=GY_BASE+'gy-gui-lop.js?v=2';sc.onload=function(){if(window.GYGuiLop)window.GYGuiLop.mo();};sc.onerror=function(){say('Chưa tải được phần gửi lớp (mất mạng?)',2500);};document.head.appendChild(sc);}
-function napDk(cb){if(window.GYDk)return cb();var sc=document.createElement('script');sc.src=GY_BASE+'gy-dk.js?v=3';sc.onload=function(){if(window.GYDk)cb();};sc.onerror=function(){say('Chưa tải được phần điều khiển (mất mạng?)',2500);};document.head.appendChild(sc);}
+function napDk(cb){if(window.GYDk)return cb();var sc=document.createElement('script');sc.src=GY_BASE+'gy-dk.js?v=4';sc.onload=function(){if(window.GYDk)cb();};sc.onerror=function(){say('Chưa tải được phần điều khiển (mất mạng?)',2500);};document.head.appendChild(sc);}
 function dienThoai(){blurNote();napDk(function(){window.GYDk.mo();});}
+function khen(k){blurNote();napKhen(function(){if(k==='bang')window.GYKhen.bang();else{var on=window.GYKhen.doi();var b=bar.querySelector('[data-a="doi"]');if(b)b.classList.toggle('on',on);}});}
+function napKhen(cb){if(window.GYKhen)return cb();var sc=document.createElement('script');sc.src=GY_BASE+'gy-khen.js?v=1';sc.onload=function(){if(window.GYKhen)cb();};document.head.appendChild(sc);}
+window.gyNapKhen=napKhen;
 function onNhanh(){blurNote();if(window.GYOn)return window.GYOn.mo();var sc=document.createElement('script');sc.src=GY_BASE+'gy-on.js?v=1';sc.onload=function(){if(window.GYOn)window.GYOn.mo();};sc.onerror=function(){say('Chưa tải được phần Ôn nhanh (mất mạng?)',2500);};document.head.appendChild(sc);}
 try{var dk0=JSON.parse(localStorage.getItem('gy-dk')||'null');if(dk0&&dk0.r&&Date.now()-dk0.t<432e5&&!IFR)setTimeout(function(){napDk(function(){window.GYDk.tuNoi();});},1200);}catch(e){}
 /* ---------- (12/2026) tự lưu ghi chú trên máy: tắt trang / chuyển bài rồi mở lại vẫn còn, gửi lớp xong mới xoá ---------- */

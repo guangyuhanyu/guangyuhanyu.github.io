@@ -57,12 +57,33 @@ h2{font:700 16px Lora,Georgia,serif;color:var(--muc);margin:18px 2px 8px}
 .ngds{margin-top:8px;max-height:34vh}.ngds button span::before{content:"▶ ";color:var(--do)}.ngds button.on span::before{content:"🔊 "}
 .chan{margin-top:18px;text-align:center;font-size:11px;letter-spacing:.18em;color:#9aa6a9}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:rgba(36,56,63,.92);color:#fff;padding:9px 16px;border-radius:12px;font-size:13.5px;z-index:9}
+.mir{position:relative;margin:4px 0 6px;border-radius:14px;overflow:hidden;background:#1b2427;border:1px solid var(--vien);aspect-ratio:16/10;touch-action:none}
+.mir video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:0 0;background:#1b2427}
+.mirC{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#dfe7e9;font-size:13px;padding:14px;gap:4px;pointer-events:none}
+.mirC b{font:700 15px Lora,serif;color:#fff}
+.mir.co .mirC{display:none}
+.mir .tap{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #CF3D2F;background:rgba(207,61,47,.2);opacity:0;pointer-events:none;transition:opacity .5s}
+.mir .lz{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:rgba(230,40,40,.8);box-shadow:0 0 12px 4px rgba(230,40,40,.4);display:none;pointer-events:none}
+.mir .zm{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:99px;display:none}
+.cc4{grid-template-columns:repeat(4,1fr);margin-top:12px}.cc4 button{padding:9px 2px;font-size:12px;line-height:1.25}.cc4 button b{display:block;font-size:18px;font-weight:700;color:var(--muc)}
+.cc4 .bang b{color:#CF3D2F;font-family:"Songti SC",serif}.cc4 button.on{background:#e3edf0;border-color:#9fbac4}
+.ray{display:none}
+body.coMir #pad+.ghi{display:none}body.coMir .dk button{height:66px;font-size:18px}body.coMir .dk button span{display:none}
+@media (orientation:landscape) and (max-height:520px){
+  body{padding:6px calc(env(safe-area-inset-right) + 128px) 6px calc(env(safe-area-inset-left) + 8px)}
+  body.coMir .dau,body.coMir .chan,body.coMir #khung>*:not(.mir){display:none!important}
+  body.coMir .mir{height:calc(100dvh - 12px);aspect-ratio:auto;margin:0}
+  body.coMir .ray{display:flex;position:fixed;right:calc(env(safe-area-inset-right) + 8px);top:6px;bottom:6px;width:112px;flex-direction:column;gap:6px;justify-content:center}
+  .ray button{flex:1;max-height:62px;border:1px solid var(--vien);background:#fff;border-radius:14px;font:700 18px "Be Vietnam Pro";color:var(--muc)}
+  .ray .p{background:var(--do);color:#fff;border:0}.ray .bang{color:#CF3D2F;font-family:"Songti SC",serif}
+}
 </style>
 </head>
 <body>
 <div class="dau"><img src="../favicon-192.png" alt=""><div class="t"><small>光余汉语 · ĐIỀU KHIỂN</small><b id="ten">Bài giảng</b></div><span class="den" id="den"></span></div>
 <div id="khung"></div>
 <div class="chan">GUANGYU HANYU</div>
+<div class="ray"><button data-k="truoc">◀</button><button data-k="sau">▶</button><button class="p" id="rP" data-n="n-tiep">⏯</button><button data-n="n-toc" data-r="0.75">🐢</button><button data-k="bang" class="bang">棒</button><button data-k="doi">⏳</button></div>
 <script src="../quanly/vendor/supabase.js"></script>
 <script>
 const SB = 'https://tifzrefqfygavobfjysi.supabase.co', K = 'sb_publishable_PS5aOpMFzG8tC25KC5yFMg_XZFV1uli';
@@ -78,10 +99,13 @@ function veKhung() {
   if (!PHONG) { $('#khung').innerHTML = `<div class="trong" style="margin-top:20px"><b>Chưa có mã kết nối</b>Trên máy tính, mở bài giảng ở chế độ giáo viên → bấm 📱 (hoặc phím J) → quét mã QR bằng Camera.</div>`; return; }
   $('#khung').innerHTML = `
     <div class="tt" id="tt">Đang kết nối…</div>
+    <div class="mir" id="mir"><video id="vid" playsinline autoplay muted></video><div class="mirC"><b>📺 Màn hình gương</b>Trên Mac: bấm 📱 (phím J) → <b style="font:inherit;font-weight:700">Chia sẻ màn hình lên điện thoại</b> → Cho phép</div><i class="tap"></i><i class="lz"></i><span class="zm" id="zm"></span></div>
+    <p class="ghi" id="mirG">Chạm = bấm trên Mac · Giữ rồi kéo = bút laze · Chụm 2 ngón = phóng to</p>
     <div class="dk"><button class="truoc" data-k="truoc">‹ Trước<span>lùi lại</span></button><button data-k="sau">Sau ›<span>bước tiếp</span></button></div>
     <div class="pad" id="pad"><p>Giữ ngón tay ở đây để chỉ bút laze lên màn hình<br>Vuốt nhanh trái / phải = Sau / Trước</p><i></i></div>
     <p class="ghi">Khung này ứng với màn hình máy tính</p>
-    <div class="cc"><button data-k="dau">⤒ Về đầu</button><button data-k="xoa">🧽 Xoá ghi chú</button><button data-k="chieu" id="nChieu" hidden>🖥 Trình chiếu</button></div>
+    <div class="cc cc4"><button data-k="tg-py"><b>拼</b>Pinyin</button><button data-k="tg-ng"><b>Vi</b>Nghĩa</button><button data-k="tg-wb"><b>▭</b>Bảng trắng</button><button data-k="xoa"><b>🧽</b>Xoá nét</button>
+      <button data-k="bang" class="bang"><b>棒</b>Khen</button><button data-k="doi" id="nDoi"><b>⏳</b>等一下</button><button data-k="tg-on"><b>📒</b>Ôn nhanh</button><button data-k="dau"><b>⤒</b>Về đầu</button><button data-k="chieu" id="nChieu" hidden><b>🖥</b>Trình chiếu</button></div>
 
     <div id="ngK" hidden><h2>🎧 File nghe</h2><div class="ng">
       <div class="dp" id="ngTen">Chưa phát file nào<small>Chạm vào một file bên dưới để phát trên máy tính</small></div>
@@ -90,7 +114,7 @@ function veKhung() {
       <div class="ph"><button data-n="n-toc" data-r="0.75">Chậm 0.75×</button><button data-n="n-toc" data-r="1" class="on">Thường 1×</button><button data-n="n-tat">⏹ Tắt hết</button></div>
       <div class="ds ngds" id="ngDs"></div></div></div>
     <h2 id="tdDs">Danh sách</h2><div class="ds" id="ds"><div class="trong">Đang chờ máy tính…</div></div>`;
-  ganPad();
+  ganPad(); ganMir();
 }
 
 function veTrang(p) {
@@ -106,6 +130,8 @@ function veTrang(p) {
   document.querySelectorAll('#ds button').forEach(b => b.classList.toggle('on', +b.dataset.i === p.i));
   const on = document.querySelector('#ds button.on'); if (on && !veTrang.keo) on.scrollIntoView({ block: 'nearest' });
   veNghe(p.nghe);
+  CS = !!p.cs; if (CS && (!pc || /failed|closed|disconnected/.test(pc.connectionState || '')) && Date.now() - xinLuc > 4000) xinHinh(); if (!CS) tatHinh();
+  const rp = $('#rP'); if (rp && p.nghe) { rp.textContent = p.nghe.play ? '⏸' : '▶'; rp.dataset.n = p.nghe.play ? 'n-dung' : 'n-tiep'; }
 }
 
 function ganPad() {
@@ -144,11 +170,65 @@ document.addEventListener('click', e => {
   const v = e.target.closest('#ngV'); if (v && ngTd) { const r = v.getBoundingClientRect(); gui('n-den', { p: (e.clientX - r.left) / r.width }); }
 });
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-k]'); if (b) { gui(b.dataset.k); if (b.dataset.k === 'xoa') toast('Đã xoá ghi chú trên trang đang chiếu'); return; }
+  const b = e.target.closest('[data-k]'); if (b) { gui(b.dataset.k); if (b.dataset.k === 'bang') toast('棒！ Đã khen trên màn hình'); if (b.dataset.k === 'doi') { document.querySelectorAll('[data-k="doi"]').forEach(x => x.classList.toggle('on')); } if (b.dataset.k === 'xoa') toast('Đã xoá ghi chú trên trang đang chiếu'); return; }
   const d = e.target.closest('#ds [data-i]'); if (d) { gui('den', { i: +d.dataset.i }); document.querySelectorAll('#ds button').forEach(x => x.classList.toggle('on', x === d)); }
 });
 document.addEventListener('touchstart', e => { if (e.target.closest('#ds')) { veTrang.keo = true; clearTimeout(veTrang.kt); veTrang.kt = setTimeout(() => veTrang.keo = false, 2500); } }, { passive: true });
 
+
+/* ---------- màn hình gương (WebRTC) ---------- */
+let pc = null, CS = false, xinLuc = 0, rtcId = 0;
+const ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] };
+function xinHinh() { xinLuc = Date.now(); gui('g-xin'); }
+function tatHinh() { if (pc) { try { pc.close(); } catch (e) { } pc = null; } const v = $('#vid'); if (v) v.srcObject = null; const m = $('#mir'); if (m) m.classList.remove('co'); document.body.classList.remove('coMir'); const pd = $('#pad'); if (pd) pd.hidden = false; }
+async function nhanRtc(m) {
+  if (!m) return;
+  if (m.t === 'chua') { CS = false; tatHinh(); return; }
+  if (m.t === 'offer') {
+    if (pc) { try { pc.close(); } catch (e) { } }
+    rtcId = m.id; const my = pc = new RTCPeerConnection(ICE);
+    my.ontrack = ev => { const v = $('#vid'); if (!v) return; v.srcObject = ev.streams[0] || new MediaStream([ev.track]); v.play().catch(() => { }); };
+    my.onicecandidate = ev => { if (ev.candidate && kenh) kenh.send({ type: 'broadcast', event: 'rtc2', payload: { t: 'ice', c: ev.candidate.toJSON(), id: m.id } }); };
+    my.onconnectionstatechange = () => { if (/failed|disconnected/.test(my.connectionState) && my === pc && CS) setTimeout(() => { if (my === pc) xinHinh(); }, 1500); };
+    try { await my.setRemoteDescription({ type: 'offer', sdp: m.sdp }); const a = await my.createAnswer(); await my.setLocalDescription(a);
+      kenh.send({ type: 'broadcast', event: 'rtc2', payload: { t: 'answer', sdp: my.localDescription.sdp, id: m.id } }); } catch (e) { }
+    return;
+  }
+  if (m.t === 'ice' && pc && m.id === rtcId && m.c) pc.addIceCandidate(m.c).catch(() => { });
+}
+function ganMir() {
+  const mir = $('#mir'), v = $('#vid'); if (!mir) return;
+  v.addEventListener('loadedmetadata', () => { if (v.videoWidth) mir.style.aspectRatio = v.videoWidth + '/' + v.videoHeight; });
+  v.addEventListener('playing', () => { mir.classList.add('co'); document.body.classList.add('coMir'); const pd = $('#pad'); if (pd) pd.hidden = true; });
+  let z = 1, tx = 0, ty = 0, p0 = null, t0 = 0, x0 = 0, y0 = 0, lz = false, hen = 0, gui0 = 0;
+  const ap = () => { v.style.transform = `translate(${tx}px,${ty}px) scale(${z})`; const zm = $('#zm'); zm.style.display = z > 1.02 ? 'block' : 'none'; zm.textContent = '🔍 ' + z.toFixed(1) + '× · chạm 2 lần để thu nhỏ'; };
+  const tile = (cx, cy) => { const r = v.getBoundingClientRect(), vw = v.videoWidth || 16, vh = v.videoHeight || 10, s = Math.min(r.width / vw, r.height / vh), cw = vw * s, ch = vh * s, ox = r.left + (r.width - cw) / 2, oy = r.top + (r.height - ch) / 2; return { x: (cx - ox) / cw, y: (cy - oy) / ch }; };
+  const cham = (cx, cy) => { const t = tile(cx, cy); if (t.x < 0 || t.x > 1 || t.y < 0 || t.y > 1) return; gui('cham', { x: +t.x.toFixed(4), y: +t.y.toFixed(4) }); const r = mir.getBoundingClientRect(), i = mir.querySelector('.tap'); i.style.transition = 'none'; i.style.opacity = 1; i.style.left = (cx - r.left) + 'px'; i.style.top = (cy - r.top) + 'px'; requestAnimationFrame(() => { i.style.transition = 'opacity .6s'; i.style.opacity = 0; }); };
+  const laze = (cx, cy) => { const t = tile(cx, cy), r = mir.getBoundingClientRect(), d = mir.querySelector('.lz'); d.style.display = 'block'; d.style.left = (cx - r.left) + 'px'; d.style.top = (cy - r.top) + 'px'; const n = Date.now(); if (n - gui0 > 40) { gui0 = n; gui('lzc', { x: +t.x.toFixed(4), y: +t.y.toFixed(4) }); } };
+  let lanCham = 0;
+  mir.addEventListener('touchstart', e => {
+    if (!mir.classList.contains('co')) return; e.preventDefault();
+    if (e.touches.length === 2) { clearTimeout(hen); lz = false; const [a, b] = e.touches, r = mir.getBoundingClientRect(); p0 = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z, tx, ty, mx: (a.clientX + b.clientX) / 2 - r.left, my: (a.clientY + b.clientY) / 2 - r.top }; return; }
+    const t = e.touches[0]; t0 = Date.now(); x0 = t.clientX; y0 = t.clientY; lz = false; clearTimeout(hen); hen = setTimeout(() => { lz = true; laze(x0, y0); }, 380);
+  }, { passive: false });
+  mir.addEventListener('touchmove', e => {
+    if (!mir.classList.contains('co')) return; e.preventDefault();
+    if (e.touches.length === 2 && p0) { const [a, b] = e.touches, r = mir.getBoundingClientRect(); z = Math.max(1, Math.min(4, p0.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / p0.d)); const mx = (a.clientX + b.clientX) / 2 - r.left, my = (a.clientY + b.clientY) / 2 - r.top; tx = mx - (p0.mx - p0.tx) * z / p0.z; ty = my - (p0.my - p0.ty) * z / p0.z; tx = Math.min(0, Math.max(r.width - r.width * z, tx)); ty = Math.min(0, Math.max(r.height - r.height * z, ty)); ap(); return; }
+    const t = e.touches[0];
+    if (lz) return laze(t.clientX, t.clientY);
+    if (Math.hypot(t.clientX - x0, t.clientY - y0) > 12) { clearTimeout(hen); if (z > 1.02) { const r = mir.getBoundingClientRect(); tx = Math.min(0, Math.max(r.width - r.width * z, tx + t.clientX - x0)); ty = Math.min(0, Math.max(r.height - r.height * z, ty + t.clientY - y0)); x0 = t.clientX; y0 = t.clientY; ap(); t0 = 0; } }
+  }, { passive: false });
+  mir.addEventListener('touchend', e => {
+    if (!mir.classList.contains('co')) return; e.preventDefault(); clearTimeout(hen);
+    if (p0) { if (!e.touches.length) p0 = null; return; }
+    if (lz) { lz = false; mir.querySelector('.lz').style.display = 'none'; gui('lzx'); return; }
+    const t = e.changedTouches[0];
+    if (t0 && Date.now() - t0 < 350 && Math.hypot(t.clientX - x0, t.clientY - y0) < 12) {
+      const n = Date.now(); if (z > 1.02 && n - lanCham < 300) { z = 1; tx = ty = 0; ap(); lanCham = 0; return; } lanCham = n; cham(t.clientX, t.clientY);
+    }
+  }, { passive: false });
+  mir.addEventListener('click', e => { if (mir.classList.contains('co') && !('ontouchstart' in window)) cham(e.clientX, e.clientY); });
+}
 /* giữ màn hình điện thoại không tắt trong buổi học */
 let khoaMH = null;
 async function giuSang() { try { if ('wakeLock' in navigator && document.visibilityState === 'visible') khoaMH = await navigator.wakeLock.request('screen'); } catch (e) { } }
@@ -160,6 +240,7 @@ function ketNoi() {
   kenh = sb.channel('gydk-' + PHONG, { config: { broadcast: { self: false } } });
   kenh.on('broadcast', { event: 'trang' }, e => veTrang(e.payload || {}));
   kenh.on('broadcast', { event: 'nloi' }, e => toast((e.payload || {}).t || 'Chưa phát được'));
+  kenh.on('broadcast', { event: 'rtc' }, e => nhanRtc(e.payload || {}));
   kenh.on('broadcast', { event: 'ngat' }, () => { $('#den').className = 'den'; $('#tt').textContent = 'Máy tính đã ngắt kết nối. Quét lại mã QR mới nhé.'; });
   kenh.subscribe(st => {
     if (st === 'SUBSCRIBED') { $('#den').className = 'den cho'; $('#tt').textContent = 'Đang tìm máy tính…'; gui('hoi'); }

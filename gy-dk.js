@@ -49,9 +49,9 @@
   }
   function trangThai(ep) {
     if (!kenh || document.visibilityState !== 'visible') return;
-    var v = viTri(), ng = trangNghe(), sig = v.kieu + v.i + '|' + v.ds.length + '|' + (v.pt || 0) + '|' + location.pathname + '|' + ng.ds.length + ng.cur + ng.play + ng.t + ng.d + ng.r;
+    var v = viTri(), ng = trangNghe(), sig = v.kieu + v.i + '|' + v.ds.length + '|' + (v.pt || 0) + '|' + location.pathname + '|' + ng.ds.length + ng.cur + ng.play + ng.t + ng.d + ng.r + (LUONG ? 'cs' : '');
     if (!ep && sig === sigCu) return; sigCu = sig;
-    kenh.send({ type: 'broadcast', event: 'trang', payload: { ten: (document.title || '').replace(/\s*[·|–-]\s*Guangyu.*$/i, ''), kieu: v.kieu, i: v.i, ds: v.ds, n: v.ds.length, pt: v.pt, w: innerWidth, h: innerHeight, chieu: !!(P && P.on && P.on()), nghe: ng } });
+    kenh.send({ type: 'broadcast', event: 'trang', payload: { cs: !!LUONG, ten: (document.title || '').replace(/\s*[·|–-]\s*Guangyu.*$/i, ''), kieu: v.kieu, i: v.i, ds: v.ds, n: v.ds.length, pt: v.pt, w: innerWidth, h: innerHeight, chieu: !!(P && P.on && P.on()), nghe: ng } });
   }
 
 
@@ -83,6 +83,13 @@
       if (el.tagName === 'AUDIO') { if (!(el.currentSrc || el.src || el.querySelector('source'))) return; a.push({ el: el, ten: nhanNghe(el) }); }
       else { var m = /\/file\/d\/([\w-]{10,})/.exec(el.src); if (m) a.push({ el: el, id: m[1], ten: nhanNghe(el) }); }
     });
+    if (!a.length) {   // bài HSK: không có file, phát bằng nút 🔊 trong slide / mục đang xem
+      var vung = (slides().length > 1 ? slides().filter(function (x) { return x.classList.contains('active'); })[0] : null) || document;
+      [].forEach.call(vung.querySelectorAll('[data-seq],[data-lqplay],[data-all],button.au:not([data-slow])'), function (el) {
+        if (!el.offsetParent || a.length >= 12) return; var r = el.getBoundingClientRect(); if (vung === document && (r.bottom < 0 || r.top > innerHeight)) return;
+        a.push({ el: el, nut: true, ten: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) || 'Nghe' });
+      });
+    }
     return a.slice(0, 60);
   }
   function bam(el, ev) { if (el) el.dispatchEvent(new (window.PointerEvent || MouseEvent)(ev || 'pointerdown', { bubbles: true, cancelable: true })); }
@@ -106,11 +113,13 @@
   }
   function tatHet() { dsNghe().forEach(function (x) { if (x.el.tagName === 'AUDIO') try { x.el.pause(); } catch (e) { } }); if (CUR && CUR.el) try { CUR.el.pause(); } catch (e) { } try { MAY.pause(); } catch (e) { } try { speechSynthesis.cancel(); } catch (e) { } }
   function nghe(m) {
+    if (m.k === 'n-toc') { window.GY_SLOW = (+m.r || 1) < 1; try { localStorage.setItem('gy-slow', window.GY_SLOW ? '1' : '0'); } catch (e) { } if (window.gySlowSync) window.gySlowSync(); }
     var ds = dsNghe(), c = CUR && CUR.el;
     if (m.k === 'n-phat') {
       var x = ds[+m.i]; if (!x) return;
       tatHet();
       if (x.gyn == null) try { (x.el.closest('.drive') || x.el).scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
+      if (x.nut) { CUR = null; x.el.click(); return; }
       if (x.gyn != null) return phatGyn(x, +m.i);
       if (x.id) return phatMay('https://drive.usercontent.google.com/download?id=' + x.id + '&export=download&confirm=t', x.el, +m.i);
       CUR = { el: x.el, i: +m.i }; x.el.currentTime = 0;
@@ -128,7 +137,7 @@
     else if (m.k === 'n-tiep') c.play().catch(function () { guiLoi('Trình duyệt chặn tự phát · Thầy bấm 1 lần vào trang trên máy'); });
     else if (m.k === 'n-tua') { try { c.currentTime = Math.max(0, Math.min((c.duration || 1e9) - .2, c.currentTime + (+m.s || 0))); } catch (e) { } }
     else if (m.k === 'n-den') { if (isFinite(c.duration)) c.currentTime = Math.max(0, Math.min(1, +m.p || 0)) * c.duration; }
-    else if (m.k === 'n-toc') c.playbackRate = +m.r || 1;
+    else if (m.k === 'n-toc') { c.playbackRate = +m.r || 1; c.preservesPitch = true; }
     else if (m.k === 'n-tat') { tatHet(); }
   }
   function trangNghe() {
@@ -185,13 +194,83 @@
       case 'dau': den(0); if (slides().length < 2) scrollTo({ top: 0, behavior: 'smooth' }); break;
       case 'lz': laze(m.x, m.y); return;
       case 'lzx': laze(null); return;
+      case 'lzc': if (LUONG) { var q = viTriCham(+m.x, +m.y); laze(q[0] / innerWidth, q[1] / innerHeight); } return;
       case 'xoa': if (P && P.clear && P.cur) { P.clear(P.cur()); say('Đã xoá ghi chú (Z để lấy lại)', 1600); } break;
       case 'chieu': if (P && P.on) { P.on() ? P.exit() : P.enter(); } break;
       case 'hoi': trangThai(true); return;
+      case 'bang': napKhen(function () { window.GYKhen.bang(); }); return;
+      case 'doi': napKhen(function () { window.GYKhen.doi(); }); return;
+      case 'tg-py': if (!nutChu(/^(pinyin|phiên âm)/i)) guiLoi('Trang này không có nút Pinyin'); break;
+      case 'tg-ng': if (!nutChu(/^nghĩa/i)) guiLoi('Trang này không có nút Nghĩa'); break;
+      case 'tg-wb': phimK('w'); break;
+      case 'tg-on': phimK('o'); break;
+      case 'tg-dh': if (!nutChu(/đồng hồ|^\d{1,2}:\d{2}$/i)) guiLoi('Trang này không có đồng hồ'); break;
+      case 'cham': bamDiem(+m.x, +m.y); break;
+      case 'g-xin': guiOffer(); return;
     }
     setTimeout(function () { trangThai(); }, 120); setTimeout(function () { trangThai(); }, 700);
   }
 
+  function napKhen(cb) { if (window.GYKhen) return cb(); if (window.gyNapKhen) return window.gyNapKhen(cb); nap(GOC + 'gy-khen.js?v=1', function () { return !!window.GYKhen; }).then(cb, function () { }); }
+  function phimK(k) { var e = new KeyboardEvent('keydown', { key: k, code: 'Key' + k.toUpperCase(), bubbles: true, cancelable: true }); (document.body || document.documentElement).dispatchEvent(e); }
+  function nutChu(re) {
+    var ds = [].slice.call(document.querySelectorAll('button,a,[role=button]')).filter(function (b) { return b.offsetParent !== null && !b.closest('#gyDk,#gyp-bar,.gyBar') && re.test((b.textContent || '').replace(/\s+/g, ' ').trim()); });
+    if (!ds.length) return false; ds[0].click(); return true;
+  }
+  /* ---------- (12/2026) màn hình gương: chia sẻ màn hình máy lên điện thoại (WebRTC, tín hiệu qua kênh Realtime) ---------- */
+  var LUONG = null, PC = null, PCID = 0, ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] };
+  function guiRtc(o) { if (kenh) kenh.send({ type: 'broadcast', event: 'rtc', payload: o }); }
+  function dongPC() { if (PC) { try { PC.close(); } catch (e) { } PC = null; } }
+  function chiaSe() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) return veHop('Trình duyệt này chưa cho chia sẻ màn hình.');
+    navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: 12, max: 15 } }, audio: false }).then(function (s) {
+      LUONG = s; var tr = s.getVideoTracks()[0]; try { tr.contentHint = 'detail'; } catch (e) { }
+      tr.onended = function () { LUONG = null; dongPC(); guiRtc({ t: 'chua' }); veHop(); };
+      veHop(); guiOffer(); say('📺 Đang chia sẻ màn hình lên điện thoại', 2200);
+    }, function () { veHop('Chưa chia sẻ được màn hình (Thầy bấm Cho phép khi Safari hỏi nhé).'); });
+  }
+  function dungChiaSe() { if (LUONG) LUONG.getTracks().forEach(function (t) { t.stop(); }); LUONG = null; dongPC(); guiRtc({ t: 'chua' }); veHop(); }
+  function guiOffer() {
+    if (!kenh) return; if (!LUONG) return guiRtc({ t: 'chua' });
+    dongPC(); var id = ++PCID, pc = PC = new RTCPeerConnection(ICE);
+    LUONG.getTracks().forEach(function (t) { pc.addTrack(t, LUONG); });
+    pc.onicecandidate = function (e) { if (e.candidate && PC === pc) guiRtc({ t: 'ice', c: e.candidate.toJSON(), id: id }); };
+    pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () {
+      try { var sd = pc.getSenders()[0]; var pr = sd.getParameters(); pr.encodings = pr.encodings && pr.encodings.length ? pr.encodings : [{}]; pr.encodings[0].maxBitrate = 2500000; sd.setParameters(pr).catch(function () { }); } catch (e) { }
+      guiRtc({ t: 'offer', sdp: pc.localDescription.sdp, id: id });
+    }).catch(function () { });
+  }
+  function nhanRtc(m) {
+    if (!PC || !m || m.id !== PCID) return;
+    if (m.t === 'answer') PC.setRemoteDescription({ type: 'answer', sdp: m.sdp }).catch(function () { });
+    else if (m.t === 'ice' && m.c) PC.addIceCandidate(m.c).catch(function () { });
+  }
+  function viTriCham(x, y) {   // tỉ lệ trên hình chia sẻ → toạ độ trong trang
+    var tr = LUONG && LUONG.getVideoTracks()[0], st = tr && tr.getSettings ? tr.getSettings() : {}, W = st.width || 0, H = st.height || 1, ds = st.displaySurface;
+    var bw = Math.max(0, outerWidth - innerWidth), bh = Math.max(0, outerHeight - innerHeight), ar = W / H;
+    if (!ds) ds = Math.abs(ar - innerWidth / innerHeight) < .015 ? 'browser' : (Math.abs(ar - screen.width / screen.height) < .015 && Math.abs(ar - outerWidth / outerHeight) > .015 ? 'monitor' : 'window');
+    if (ds === 'browser') return [x * innerWidth, y * innerHeight];
+    if (ds === 'monitor') return [x * screen.width - (screenX || 0) - bw, y * screen.height - (screenY || 0) - bh];
+    return [x * outerWidth - bw, y * outerHeight - bh];
+  }
+  var gon = null;
+  function vongCham(cx, cy) {
+    if (!gon) { gon = document.createElement('div'); gon.style.cssText = 'position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #CF3D2F;background:rgba(207,61,47,.18);pointer-events:none;z-index:2147483300;opacity:0;transition:opacity .5s,transform .5s'; document.body.appendChild(gon); }
+    gon.style.transition = 'none'; gon.style.opacity = 1; gon.style.transform = 'translate(' + cx + 'px,' + cy + 'px) scale(.6)';
+    requestAnimationFrame(function () { gon.style.transition = 'opacity .6s,transform .6s'; gon.style.opacity = 0; gon.style.transform = 'translate(' + cx + 'px,' + cy + 'px) scale(1.3)'; });
+  }
+  function bamDiem(x, y) {
+    if (!LUONG) return guiLoi('Mac chưa chia sẻ màn hình');
+    var p = viTriCham(x, y), cx = p[0], cy = p[1];
+    if (cx < 0 || cy < 0 || cx > innerWidth || cy > innerHeight) return guiLoi('Chỗ vừa chạm nằm ngoài trang bài giảng');
+    var el = document.elementFromPoint(cx, cy); if (!el) return;
+    vongCham(cx, cy);
+    if (el.tagName === 'IFRAME') return guiLoi('Chỗ này là khung ngoài (Drive…) · cần bấm trên máy');
+    var o = { bubbles: true, cancelable: true, composed: true, clientX: cx, clientY: cy, screenX: cx, screenY: cy, view: window, button: 0, buttons: 1, pointerId: 1, pointerType: 'mouse', isPrimary: true };
+    ['pointerdown', 'mousedown', 'pointerup', 'mouseup'].forEach(function (t) { var ev = t.indexOf('pointer') === 0 && window.PointerEvent ? new PointerEvent(t, o) : new MouseEvent(t, o); el.dispatchEvent(ev); });
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) try { el.focus(); } catch (e) { }
+    if (typeof el.click === 'function') el.click(); else el.dispatchEvent(new MouseEvent('click', o));
+  }
   /* ---------- kết nối ---------- */
   async function batDau(r) {
     phong = r; ghiLuu();
@@ -200,6 +279,7 @@
     if (kenh) { try { sb.removeChannel(kenh); } catch (e) { } }
     kenh = sb.channel('gydk-' + phong, { config: { broadcast: { self: false } } });
     kenh.on('broadcast', { event: 'lenh' }, function (e) { lenh(e.payload || {}); });
+    kenh.on('broadcast', { event: 'rtc2' }, function (e) { nhanRtc(e.payload || {}); });
     kenh.subscribe(function (st) { if (st === 'SUBSCRIBED') { trangThai(true); veHop(); } else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') veHop('Chưa kết nối được máy chủ – kiểm tra mạng rồi thử lại.'); });
   }
   setInterval(function () { if (kenh) { trangThai(); if (phong && Date.now() - (dtCuoi || 0) < HAN) ghiLuu(); } }, 800);
@@ -224,7 +304,7 @@
     d.innerHTML = '<div class="h"><h3>📱 Điều khiển bằng điện thoại</h3><p>Mở Camera trên iPhone, quét mã để mở bảng điều khiển.</p>' +
       (qr ? '<div class="qr"><img alt="Mã QR" src="' + qr + '"></div>' : '') + '<div class="lk">' + esc(linkDt()) + '</div>' + tt +
       '<p>Nối 1 lần dùng cả buổi: mở bài khác trên máy này vẫn giữ kết nối (12 giờ).</p>' +
-      '<div class="n"><button data-moi>Đổi mã mới</button>' + (phong ? '<button data-ngat>Ngắt kết nối</button>' : '') + '<button class="c" data-x>Xong</button></div></div>';
+      (phong ? '<div class="n" style="margin-bottom:10px">' + (LUONG ? '<button data-cs-dung>⏹ Dừng chia sẻ màn hình</button>' : '<button class="c" data-cs>📺 Chia sẻ màn hình lên điện thoại</button>') + '</div>' : '') + '<div class="n"><button data-moi>Đổi mã mới</button>' + (phong ? '<button data-ngat>Ngắt kết nối</button>' : '') + '<button class="c" data-x>Xong</button></div></div>';
   }
   async function mo() {
     khoaAm();
@@ -233,6 +313,8 @@
       d.addEventListener('click', function (e) {
         if (e.target === d || e.target.hasAttribute('data-x')) return dong();
         if (e.target.hasAttribute('data-ngat')) return ngat();
+        if (e.target.hasAttribute('data-cs')) return chiaSe();
+        if (e.target.hasAttribute('data-cs-dung')) return dungChiaSe();
         if (e.target.hasAttribute('data-moi')) { noi = false; batDau(maMoi()).catch(function (x) { veHop('Chưa kết nối được: ' + x.message); }); veHop(); }
       }); }
     try {
