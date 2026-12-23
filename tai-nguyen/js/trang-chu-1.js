@@ -78,16 +78,22 @@ function wind(t){
 function ring(){bell.v+=12;papers.forEach(p=>p.v-=3)}
 const chimeEl=$('chimeWrap');
 chimeEl.addEventListener('pointerenter',()=>{boostT=1});chimeEl.addEventListener('pointerleave',()=>{boostT=0});
-/* tua rua: 22 sợi lụa dài, mỗi sợi uốn theo gió và theo nhịp lắc của chuông */
-const TS=[];(function(){const g=$('tassel');const N=22;for(let i=0;i<N;i++){const p=document.createElementNS('http://www.w3.org/2000/svg','path');
-  const m=(i-(N-1)/2)/((N-1)/2);p.setAttribute('fill','none');p.setAttribute('stroke-linecap','round');
-  p.setAttribute('stroke',i%4==1?'url(#silk2)':'url(#silk)');p.setAttribute('stroke-width',(0.75+Math.random()*.5).toFixed(2));
-  g.appendChild(p);TS.push({p,m,L:112+Math.random()*26-Math.abs(m)*14,ph:Math.random()*6.28,lag:0})}})();
-function drawTassel(){const sw=-bell.v*1.1, W=wind(T-.4);TS.forEach(s=>{
-  s.lag+=((sw+W*3)-s.lag)*0.06;
-  const x0=180+s.m*4.6,y0=283,L=s.L, flut=Math.sin(T*2.3+s.ph)*1.6, end=x0+s.m*9+s.lag+flut*1.4;
-  const c1x=x0+s.m*2+s.lag*.15, c2x=x0+s.m*6+s.lag*.6+flut;
-  s.p.setAttribute('d',`M${x0.toFixed(1)} ${y0}C${c1x.toFixed(1)} ${(y0+L*.35).toFixed(1)} ${c2x.toFixed(1)} ${(y0+L*.7).toFixed(1)} ${end.toFixed(1)} ${(y0+L).toFixed(1)}`)})}
+/* tua rua: thân lụa dày + ~120 sợi mảnh xòe như váy, mềm, uốn theo gió và nhịp lắc của chuông */
+const TS=[];(function(){const g=$('tsStr');const N=120;for(let i=0;i<N;i++){const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  const m=Math.max(-1,Math.min(1,(i-(N-1)/2)/((N-1)/2)+(Math.random()-.5)*.06));p.setAttribute('fill','none');p.setAttribute('stroke-linecap','round');
+  p.setAttribute('stroke',Math.random()<.28?'url(#silk2)':'url(#silk)');
+  p.setAttribute('stroke-width',(0.4+Math.random()*.6).toFixed(2));p.setAttribute('stroke-opacity',(0.7+Math.random()*.3).toFixed(2));
+  g.appendChild(p);TS.push({p,m,L:132+Math.random()*10-Math.pow(Math.abs(m),1.6)*12+(Math.random()<.08?-6:0),ph:Math.random()*6.28,k:.04+Math.random()*.03,lag:0})}})();
+const TSE=[{m:-.94,L:126,lag:0,k:.05},{m:.94,L:126,lag:0,k:.05}];
+function tsPath(s,flutA){const x0=180+s.m*7.2,y0=328,L=s.L,flut=flutA*Math.sin(T*1.8+(s.ph||0))*1.5,
+  end=x0+s.m*24+s.lag+flut*1.4,c1x=x0+s.m*3+s.lag*.1,c2x=x0+s.m*17+s.lag*.5+flut*.5;
+  return[x0,y0,c1x,y0+L*.3,c2x,y0+L*.62,end,y0+L]}
+function drawTassel(){const sw=-bell.v*1.1,W=wind(T-.4),tg=sw+W*3;
+  TS.forEach(s=>{s.lag+=(tg-s.lag)*s.k;const q=tsPath(s,1);s.p.setAttribute('d',`M${q[0].toFixed(1)} ${q[1]}C${q[2].toFixed(1)} ${q[3].toFixed(1)} ${q[4].toFixed(1)} ${q[5].toFixed(1)} ${q[6].toFixed(1)} ${q[7].toFixed(1)}`)});
+  TSE.forEach(s=>{s.lag+=(tg-s.lag)*s.k});const a=tsPath(TSE[0],0),b=tsPath(TSE[1],0),f=n=>n.toFixed(1);
+  const mx=(a[6]+b[6])/2,my=a[7]+6;
+  const body=`M${f(a[0]+1)} ${a[1]}C${f(a[2]+1)} ${f(a[3])} ${f(a[4]+1)} ${f(a[5])} ${f(a[6]+2)} ${f(a[7])}Q${f(mx)} ${f(my)} ${f(b[6]-2)} ${f(b[7])}C${f(b[4]-1)} ${f(b[5])} ${f(b[2]-1)} ${f(b[3])} ${f(b[0]-1)} ${b[1]}Z`;
+  $('tsBody').setAttribute('d',body);$('tsShade').setAttribute('d',body)}
 drawTassel();
 let last=performance.now();
 function frame(now){
