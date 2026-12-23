@@ -128,7 +128,7 @@ function veTrang(p) {
   const ds = p.ds || [], ky = JSON.stringify(ds);
   if (ky !== dsVe) { dsVe = ky; $('#ds').innerHTML = ds.length ? ds.map((t, i) => `<button data-i="${i}"><b>${i + 1}</b><span>${esc(t)}</span></button>`).join('') : `<div class="trong">Bài này không chia mục · dùng Trước/Sau để cuộn.</div>`; }
   document.querySelectorAll('#ds button').forEach(b => b.classList.toggle('on', +b.dataset.i === p.i));
-  const on = document.querySelector('#ds button.on'); if (on && !veTrang.keo) on.scrollIntoView({ block: 'nearest' });
+  const on = document.querySelector('#ds button.on'), ds = $('#ds'); if (on && !veTrang.keo && ds) { const top = on.offsetTop - ds.offsetTop, bot = top + on.offsetHeight; if (top < ds.scrollTop) ds.scrollTop = top; else if (bot > ds.scrollTop + ds.clientHeight) ds.scrollTop = bot - ds.clientHeight; }
   veNghe(p.nghe);
   CS = !!p.cs; if (CS && (!pc || /failed|closed|disconnected/.test(pc.connectionState || '')) && Date.now() - xinLuc > 4000) xinHinh(); if (!CS) tatHinh();
   const rp = $('#rP'); if (rp && p.nghe) { rp.textContent = p.nghe.play ? '⏸' : '▶'; rp.dataset.n = p.nghe.play ? 'n-dung' : 'n-tiep'; }

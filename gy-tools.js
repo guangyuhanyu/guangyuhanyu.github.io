@@ -158,7 +158,8 @@ help.innerHTML='<div class="bx"><h4>Phím tắt của Thầy <span style="font:5
 (DECK?'':'<tr><td><kbd>N</kbd> · <kbd>⇧</kbd><kbd>N</kbd></td><td>Sang phần sau · về phần trước (Từ vựng, Bài khóa…)</td><td></td><td></td></tr>')+
 '<tr><td><kbd>Z</kbd> · <kbd>⇧</kbd><kbd>Z</kbd></td><td>Hoàn tác · làm lại</td><td><kbd>X</kbd> ×2</td><td>Xóa hết ghi chú '+(DECK?'của slide đang xem':'của bài')+'</td></tr>'+
 '<tr><td><kbd>U</kbd></td><td>Gửi trang có ghi chú lên trang Lớp của tôi (gửi xong tự xoá ghi chú)</td><td><kbd>J</kbd></td><td>Điều khiển bài bằng điện thoại (quét mã QR)</td></tr>'+
-'<tr><td><kbd>O</kbd></td><td>Ôn nhanh đầu buổi: chiếu 10 từ lớp hay sai (từ Sổ từ cần ôn)</td><td></td><td></td></tr>'+
+'<tr><td><kbd>O</kbd></td><td>Ôn nhanh đầu buổi: chiếu 10 từ lớp hay sai (từ Sổ từ cần ôn)</td><td><kbd>C</kbd></td><td>Khen 棒 tràn màn hình</td></tr>'+
+'<tr><td><kbd>L</kbd></td><td>Bảng 等一下 chờ một chút (L / Esc để tắt)</td><td></td><td></td></tr>'+
 '<tr><td><kbd>K</kbd></td><td>Tải bài kèm ghi chú (lưu PDF)</td><td><kbd>M</kbd></td><td>Hiện / ẩn thanh công cụ</td></tr>'+
 '<tr><td><kbd>Esc</kbd></td><td>Đang toàn màn hình: thoát toàn màn hình (F vào lại; cất bút thì bấm V) · Khi không toàn màn hình: về con trỏ, bấm 2 lần liền để thôi chiếu</td><td><kbd>?</kbd></td><td>Mở / đóng bảng này</td></tr>'+
 '</table><div class="ft">'+own+'<br>Đang gõ trong ô chữ: <kbd>Enter</kbd> hoặc <kbd>Esc</kbd> là xong ô chữ, <kbd>Shift</kbd>+<kbd>Enter</kbd> xuống dòng. Ghi chú giữ đến khi đóng hoặc tải lại trang.</div></div>';
@@ -172,7 +173,7 @@ h+='<span class="sep"></span>';
 [6,9,13].forEach(function(d,i){h+='<button type="button" class="sz" data-s="'+i+'" title="Cỡ (7 8 9)"><i style="width:'+d+'px;height:'+d+'px"></i></button>';});
 h+='<button type="button" data-a="sm" title="Nhỏ dần ([)">‹</button><button type="button" data-a="sb" title="To dần (])">›</button><span class="sep"></span>';
 h+='<button type="button" data-a="undo" title="Hoàn tác (Z)">↶</button><button type="button" data-a="redo" title="Làm lại (⇧Z)">↷</button><button type="button" data-a="clear" title="Xóa hết (X ×2)">🗑</button><span class="sep"></span>';
-h+='<button type="button" data-a="npy" title="Pinyin chữ Thầy gõ (Y)">拼</button><button type="button" data-a="wb" title="Bảng trắng (W)">▭</button><button type="button" data-a="dl" title="Tải bài kèm ghi chú (K)">⬇</button><button type="button" data-a="send" title="Gửi ghi chú cho lớp (U)">📤</button><button type="button" data-a="on" title="Ôn nhanh đầu buổi: từ lớp hay sai (O)">📒</button><button type="button" data-a="bang" title="Khen cả lớp: 棒 tràn màn hình">棒</button><button type="button" data-a="doi" title="等一下 · chờ Thầy một chút (bấm lần nữa để tắt)">⏳</button><button type="button" data-a="dk" title="Điều khiển bằng điện thoại (J)">📱</button><button type="button" data-a="help" title="Phím tắt (?)">?</button><button type="button" data-a="hide" title="Ẩn thanh công cụ (M)">✕</button>';
+h+='<button type="button" data-a="npy" title="Pinyin chữ Thầy gõ (Y)">拼</button><button type="button" data-a="wb" title="Bảng trắng (W)">▭</button><button type="button" data-a="dl" title="Tải bài kèm ghi chú (K)">⬇</button><button type="button" data-a="send" title="Gửi ghi chú cho lớp (U)">📤</button><button type="button" data-a="on" title="Ôn nhanh đầu buổi: từ lớp hay sai (O)">📒</button><button type="button" data-a="bang" title="Khen cả lớp: 棒 tràn màn hình (C)">棒</button><button type="button" data-a="doi" title="等一下 · chờ một chút (L, bấm lần nữa để tắt)">⏳</button><button type="button" data-a="dk" title="Điều khiển bằng điện thoại (J)">📱</button><button type="button" data-a="help" title="Phím tắt (?)">?</button><button type="button" data-a="hide" title="Ẩn thanh công cụ (M)">✕</button>';
 bar.innerHTML=h;document.body.appendChild(bar);
 var barOn=false;try{barOn=localStorage.getItem('gyp-bar')==='1';}catch(e){}
 function applyBar(){DE.classList.toggle('gyBarOn',barOn);try{localStorage.setItem('gyp-bar',barOn?'1':'0');}catch(e){}}
@@ -697,6 +698,8 @@ addEventListener('keydown',function(e){
   case 'd':setTool('ok');state();break;
   case 's':setTool('no');state();break;
   case 'r':toggleLz();break;
+  case 'c':khen('bang');break;
+  case 'l':khen('doi');break;
   case 'y':toggleNotePy();break;
   case 'w':openBoard();break;
   case 'k':download();break;
@@ -748,7 +751,7 @@ function guiLop(){blurNote();if(window.GYGuiLop){window.GYGuiLop.mo();return;}sa
 function napDk(cb){if(window.GYDk)return cb();var sc=document.createElement('script');sc.src=GY_BASE+'gy-dk.js?v=4';sc.onload=function(){if(window.GYDk)cb();};sc.onerror=function(){say('Chưa tải được phần điều khiển (mất mạng?)',2500);};document.head.appendChild(sc);}
 function dienThoai(){blurNote();napDk(function(){window.GYDk.mo();});}
 function khen(k){blurNote();napKhen(function(){if(k==='bang')window.GYKhen.bang();else{var on=window.GYKhen.doi();var b=bar.querySelector('[data-a="doi"]');if(b)b.classList.toggle('on',on);}});}
-function napKhen(cb){if(window.GYKhen)return cb();var sc=document.createElement('script');sc.src=GY_BASE+'gy-khen.js?v=1';sc.onload=function(){if(window.GYKhen)cb();};document.head.appendChild(sc);}
+function napKhen(cb){if(window.GYKhen)return cb();var sc=document.createElement('script');sc.src=GY_BASE+'gy-khen.js?v=2';sc.onload=function(){if(window.GYKhen)cb();};document.head.appendChild(sc);}
 window.gyNapKhen=napKhen;
 function onNhanh(){blurNote();if(window.GYOn)return window.GYOn.mo();var sc=document.createElement('script');sc.src=GY_BASE+'gy-on.js?v=1';sc.onload=function(){if(window.GYOn)window.GYOn.mo();};sc.onerror=function(){say('Chưa tải được phần Ôn nhanh (mất mạng?)',2500);};document.head.appendChild(sc);}
 try{var dk0=JSON.parse(localStorage.getItem('gy-dk')||'null');if(dk0&&dk0.r&&Date.now()-dk0.t<432e5&&!IFR)setTimeout(function(){napDk(function(){window.GYDk.tuNoi();});},1200);}catch(e){}

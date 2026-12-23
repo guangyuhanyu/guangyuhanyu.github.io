@@ -211,7 +211,7 @@
     setTimeout(function () { trangThai(); }, 120); setTimeout(function () { trangThai(); }, 700);
   }
 
-  function napKhen(cb) { if (window.GYKhen) return cb(); if (window.gyNapKhen) return window.gyNapKhen(cb); nap(GOC + 'gy-khen.js?v=1', function () { return !!window.GYKhen; }).then(cb, function () { }); }
+  function napKhen(cb) { if (window.GYKhen) return cb(); if (window.gyNapKhen) return window.gyNapKhen(cb); nap(GOC + 'gy-khen.js?v=2', function () { return !!window.GYKhen; }).then(cb, function () { }); }
   function phimK(k) { var e = new KeyboardEvent('keydown', { key: k, code: 'Key' + k.toUpperCase(), bubbles: true, cancelable: true }); (document.body || document.documentElement).dispatchEvent(e); }
   function nutChu(re) {
     var ds = [].slice.call(document.querySelectorAll('button,a,[role=button]')).filter(function (b) { return b.offsetParent !== null && !b.closest('#gyDk,#gyp-bar,.gyBar') && re.test((b.textContent || '').replace(/\s+/g, ' ').trim()); });

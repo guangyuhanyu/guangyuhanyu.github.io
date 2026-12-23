@@ -73,11 +73,11 @@
       + '<g class="kim ph"><path d="M60 64V30" stroke="#CF3D2F" stroke-width="4" stroke-linecap="round"/></g>'
       + '<circle cx="60" cy="64" r="5" fill="#CF3D2F"/></g></svg>'
       + '<div class="zh">等一下</div><div class="py">děng yíxià</div><div class="vi">Chờ mình một chút nhé…</div><div class="ch"><i></i><i></i><i></i></div>'
-      + '<div class="tg">Bấm vào đây hoặc phím Esc để tắt</div></div>';
+      + '</div>';
     k.addEventListener('click', function () { doi(false); });
     document.body.appendChild(k); tieng('doi');
     return true;
   }
-  addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.getElementById('gyDoi')) { doi(false); } }, true);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.getElementById('gyDoi')) { e.preventDefault(); e.stopPropagation(); doi(false); } }, true);
   window.GYKhen = { bang: bang, doi: doi, dangDoi: function () { return !!document.getElementById('gyDoi'); } };
 })();
