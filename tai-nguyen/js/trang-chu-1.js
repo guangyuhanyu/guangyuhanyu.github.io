@@ -1,5 +1,5 @@
 
-const IMG={"hac": "tai-nguyen/anh/19305f462b.png", "ca": "tai-nguyen/anh/13adf5811b.png", "logo": "tai-nguyen/anh/95dcd94a0c.png", "logoToi": "tai-nguyen/anh/802bc0489b.png", "seal": "tai-nguyen/anh/d6c333388e.png", "hacSang": "tai-nguyen/anh/9dc8f056ff.png", "qr": "tai-nguyen/anh/a6cb66da2d.png", "sealW": "tai-nguyen/anh/680488cf60.png", "hacA": "tai-nguyen/anh/6c053b921c.png", "hacB": "tai-nguyen/anh/f53d9cffc6.png"};
+const IMG={"hac": "tai-nguyen/anh/19305f462b.png", "ca": "tai-nguyen/anh/13adf5811b.png", "logo": "tai-nguyen/anh/95dcd94a0c.png?v=2", "logoToi": "tai-nguyen/anh/802bc0489b.png", "seal": "tai-nguyen/anh/d6c333388e.png", "hacSang": "tai-nguyen/anh/9dc8f056ff.png", "qr": "tai-nguyen/anh/a6cb66da2d.png", "sealW": "tai-nguyen/anh/680488cf60.png", "hacA": "tai-nguyen/anh/6c053b921c.png", "hacB": "tai-nguyen/anh/f53d9cffc6.png"};
 /* ====== CẤU HÌNH – sửa link và nội dung ở đây ======
    ready:false → hiện "Sắp ra mắt", chưa bấm được. Đổi thành true khi bài đã đăng. */
 const SITE='https://guangyuhanyu.github.io/';

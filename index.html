@@ -246,8 +246,7 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
 </head><body><header class="bar"><div class="inner">
   <a href="#top" aria-label="Guangyu Hanyu – về đầu trang"><img data-img="logo" alt="Guangyu Hanyu"></a>
   <div class="right">
-    <nav class="nav" aria-label="Mục chính"><a data-link="nhapMon" href="#">Nhập môn</a><a data-link="onLuyen" href="#">Ôn luyện</a><a href="/vethay/">Về Thầy</a><a href="#cam-nhan">Cảm nhận</a><a href="#lien-he">Liên hệ</a><a class="lop-toi" data-lop-cua-toi href="/lop/">Lớp của tôi</a></nav>
-    <a class="ve-thay-dt" href="/vethay/">Về Thầy</a>
+    <nav class="nav" id="navMain" aria-label="Mục chính"><a data-link="nhapMon" href="#">Nhập môn</a><a data-link="onLuyen" href="#">Ôn luyện</a><a href="/vethay/">Về Thầy</a><a href="#cam-nhan">Cảm nhận</a><a href="#lien-he">Liên hệ</a><a class="lop-toi" data-lop-cua-toi href="/lop/">Lớp của tôi</a></nav>
     <a class="lop-toi lop-toi-dt" data-lop-cua-toi href="/lop/" aria-label="Lớp của tôi">Lớp tôi</a>
     <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Bật/tắt tiếng chuông" title="Tiếng chuông">
       <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
@@ -257,7 +256,8 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
       <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M9.5 4.8L12 6.5l2.5-1.7M9.5 19.2L12 17.5l2.5 1.7"/></svg>
       <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" opacity=".45"/><path d="M4 4l16 16"/></svg>
     </button>
-    <a class="cta" data-link="dangKy" href="#">Đăng ký học</a>
+    <a class="cta" data-link="dangKy" href="#">Đăng ký<span class="an-dt"> học</span></a>
+    <button class="menu-dt" id="menuDt" type="button" aria-expanded="false" aria-controls="navMain" aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </div></header>
 
@@ -394,7 +394,7 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
 </main>
 <footer><div class="inner"><img data-img="logoToi" alt="Guangyu Hanyu"><span>guangyuhanyu@gmail.com · Zalo 0358 840 411 · © Guangyu Hanyu</span></div></footer>
 
-<script src="tai-nguyen/js/trang-chu-1.js?v=3"></script>
+<script src="tai-nguyen/js/trang-chu-1.js?v=4"></script>
 <!-- ===== HIỆU ỨNG THEO MÙA (tuyết, hoa đào, lá xanh, lá vàng). Chỉ Thầy đổi được: chạm logo 5 lần ===== -->
 <style>
 /* bàn thấp sang cột phải, ngay dưới phong linh */
@@ -1287,6 +1287,27 @@ html.da-cuon .bar #snd,html.da-cuon .bar #fxbtn,html.da-cuon .ve-thay-dt{opacity
 <style>/* nút Đăng ký học: luôn đỏ chu sa cho nổi bật, mọi mùa */
 html .bar .cta,html[data-mua] .bar .cta{background:#CF3D2F!important;border-color:#CF3D2F!important;color:#fff!important;box-shadow:0 4px 14px -6px rgba(207,61,47,.7)}
 html .bar .cta:hover,html[data-mua] .bar .cta:hover{background:#B5342A!important;border-color:#B5342A!important}</style>
+<style>/* điện thoại: nút ☰ mở menu đầy đủ */
+.menu-dt{display:none;width:36px;height:36px;flex:0 0 auto;border-radius:50%;border:1px solid var(--vang-tram);background:rgba(255,255,255,.6);color:var(--mac-dam);padding:0;cursor:pointer;align-items:center;justify-content:center}
+.menu-dt svg{width:18px;height:18px}
+@media (max-width:760px){
+  .menu-dt{display:inline-flex}
+  .bar img{height:30px}
+  html.mo-menu .bar .nav{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);right:max(12px,env(safe-area-inset-right,0px));min-width:200px;padding:8px;background:rgba(251,247,236,.98);border:1px solid #D6C997;border-radius:16px;box-shadow:0 14px 40px -12px rgba(40,60,66,.35);z-index:40}
+  html.mo-menu .bar .nav a{padding:11px 14px;border-radius:10px;font-size:15px;color:#2B3F47!important}
+  html.mo-menu .bar .nav a:active{background:#EBE6D0}
+  html.mo-menu .bar .nav a.lop-toi{display:none}
+  html.mo-menu .menu-dt{background:#425961;color:#fff;border-color:#425961}
+}
+@media (max-width:440px){.an-dt{display:none}.bar img{height:27px}}
+@media (max-width:380px){.bar img{height:24px}.lop-toi-dt{padding:7px 9px!important}.cta{padding-inline:11px!important;font-size:13px!important}}
+</style>
+<script>(function(){var b=document.getElementById('menuDt'),n=document.getElementById('navMain'),h=document.documentElement;if(!b)return;
+function set(o){h.classList.toggle('mo-menu',o);b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(e){e.stopPropagation();set(!h.classList.contains('mo-menu'))});
+n.addEventListener('click',function(){setTimeout(function(){set(false)},50)});
+document.addEventListener('click',function(e){if(h.classList.contains('mo-menu')&&!n.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();</script>
 <script src="lop-cua-toi.js"></script>
 <style id="lh-khung">
 .zframe{position:relative;width:min(480px,100%);margin-left:auto;box-sizing:border-box;min-height:300px;
