@@ -11,7 +11,7 @@
   const TET_VN={2027:'2027-02-06',2028:'2028-01-26'};
   function lunarTet(d){const y=d.getFullYear();for(const k of [y,y+1]){const t=TET_VN[k];if(!t)continue;const n=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(t+'T00:00:00'))/864e5);if(n>=-8&&n<=15)return n>=0?[1,n+1]:[12,31+n]}return null}
   function lunar(d){const v=lunarTet(d);if(v)return v;try{const p=new Intl.DateTimeFormat('en-u-ca-chinese',{month:'numeric',day:'numeric'}).formatToParts(d);const m=parseInt(p.find(x=>x.type==='month').value,10),dd=parseInt(p.find(x=>x.type==='day').value,10);return(m>0&&dd>0)?[m,dd]:null}catch(e){return null}}
-  const autoSeason=()=>{const now=NOW(),l=lunar(now);if(l&&((l[0]===12&&l[1]>=23)||(l[0]===1&&l[1]<=10)))return'tet';const m=now.getMonth()+1;return m<=3?'xuan':m<=6?'ha':m<=9?'thu':'dong'};
+  const autoSeason=()=>{const now=NOW(),l=lunar(now);if(l&&((l[0]===12&&l[1]>=23)||(l[0]===1&&l[1]<=10)))return'tet';const m=now.getMonth()+1;return m<=3?'xuan':m<=7?'ha':m<=11?'thu':'dong'};
   const valid=s=>s&&NAMES[s];
   let setting='auto',season='dong',parts=[],raf=0,last=0;
   const cv=document.getElementById('mua-fx'),cx=cv.getContext('2d'),tint=document.getElementById('mua-tint');
