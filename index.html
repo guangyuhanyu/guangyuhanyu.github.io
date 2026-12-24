@@ -16,6 +16,7 @@
 <meta name="description" content="Tiếng Trung cùng Guangyu Laoshi – Nhập môn, Giao tiếp và HSK 3.0, học online qua Zoom.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,400&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E5%BF%83%E5%A3%B0%E6%84%9F%E8%B0%A2%E8%BF%9B%E6%AD%A5%E5%BF%AB%E4%B9%90%E6%94%B6%E8%8E%B7%E5%9D%9A%E6%8C%81&display=swap">
 <style>
 /* Layout: hero = text left, wind chime right (bell → Nhập môn, two paper strips → course lists that open below);
    then a rope of hanging feedback tags; then contact with Zalo QR. One deliberate cổ phong look, fixed palette. */
@@ -155,15 +156,19 @@ a.item:hover{border-color:var(--vang-tram);transform:translateY(-2px)}
 .rope{position:relative;height:250px;margin-top:10px}
 .rope svg.line{position:absolute;left:0;right:0;top:0;width:100%;height:60px}
 .tags{position:absolute;inset:0;display:flex;justify-content:space-around;padding:0 3%}
-.tag{position:relative;margin-top:var(--y,30px);width:118px;height:176px;border:0;padding:0;background:none;cursor:pointer;transform-origin:50% 0;will-change:transform}
+.tag{position:relative;margin-top:var(--y,30px);width:112px;height:164px;border:0;padding:0;background:none;cursor:pointer;transform-origin:50% 0;will-change:transform;backface-visibility:hidden;-webkit-tap-highlight-color:transparent}
 .tag::before{content:"";position:absolute;left:50%;top:-22px;width:1.5px;height:24px;background:var(--go)}
-.tag .t{position:absolute;inset:0;border-radius:16px;background:var(--c,#F6EEDD);box-shadow:0 6px 14px rgba(66,89,97,.16);display:flex;flex-direction:column;align-items:center;padding:20px 10px 12px;gap:8px}
-.tag .t::before{content:"";position:absolute;top:7px;width:7px;height:7px;border-radius:50%;background:var(--giay-nga);box-shadow:inset 0 0 0 1px var(--vang-tram)}
-.tag .t .v{writing-mode:vertical-rl;font:700 20px var(--f-han);color:var(--nau-son);letter-spacing:.2em}
-.tag .t b{margin-top:auto;font:700 13.5px var(--f-head);color:var(--mac-dam);text-align:center;line-height:1.25}
-.tag .t span{font-size:11.5px;color:var(--lam-hac)}
-.tag[aria-expanded="true"] .t{box-shadow:0 0 0 2px var(--chu-sa),0 8px 18px rgba(207,61,47,.2)}
-@media (max-width:700px){.rope{height:auto}.tags{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 10px;padding:30px 0 0}.tag{width:auto;height:150px;margin-top:0}.rope svg.line{display:none}.tag::before{display:none}}
+.tag .t{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:linear-gradient(168deg,rgba(255,255,255,.55),rgba(255,255,255,0) 46%),var(--c,#F4ECDC);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 8px 18px rgba(66,89,97,.13),0 2px 4px rgba(66,89,97,.08);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px 9px 13px;gap:3px}
+.tag .t::before{content:"";position:absolute;top:8px;left:50%;margin-left:-3.5px;width:7px;height:7px;border-radius:50%;background:var(--giay-nga);box-shadow:inset 0 0 0 1px var(--vang-tram);z-index:2}
+.tag .t::after{content:"";position:absolute;inset:5px;border:1px solid rgba(174,165,107,.42);border-radius:10px;pointer-events:none}
+.tag .t .v{position:absolute;inset:6px 0 34px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font:400 50px/1 "Ma Shan Zheng",var(--f-han);letter-spacing:.02em;white-space:nowrap;color:var(--nau-son);opacity:.15;pointer-events:none;animation:cnTho 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes cnTho{0%,100%{opacity:.11}50%{opacity:.19}}
+.tag .t b,.tag .t span:not(.v){position:relative;z-index:1;max-width:100%;overflow:hidden;text-align:center;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;text-wrap:balance}
+.tag .t b{font:700 13.5px/1.3 var(--f-head);color:var(--nau-son);text-shadow:0 0 6px var(--c,#F4ECDC),0 0 2px var(--c,#F4ECDC)}
+.tag .t span:not(.v){font-size:11px;line-height:1.3;color:var(--lam-hac)}
+.tag[aria-expanded="true"] .t{box-shadow:0 0 0 1.5px var(--chu-sa),0 10px 20px rgba(207,61,47,.18)}
+@media (prefers-reduced-motion:reduce){.tag .t .v{animation:none}}
+@media (max-width:700px){.rope{height:auto}.tags{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,96px));justify-content:center;gap:22px 14px;padding:26px 0 0}.tag{width:auto;height:140px;margin-top:0}.rope svg.line{display:none}.tag::before{display:none}.tag .t{padding:14px 7px 10px}.tag .t .v{font-size:40px;inset:6px 0 40px}.tag .t b{font-size:12.5px;line-height:1.25}.tag .t span:not(.v){font-size:10px;line-height:1.25}}
 .letter{max-width:640px;margin:18px auto 0;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
 .letter.open{grid-template-rows:1fr}
 .letter>div{overflow:hidden}
@@ -395,7 +400,7 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
 </main>
 <footer><div class="inner"><img data-img="logoToi" alt="Guangyu Hanyu"><span>guangyuhanyu@gmail.com · Zalo 0358 840 411 · © Guangyu Hanyu</span></div></footer>
 
-<script src="tai-nguyen/js/trang-chu-1.js?v=4"></script>
+<script src="tai-nguyen/js/trang-chu-1.js?v=5"></script>
 <!-- ===== HIỆU ỨNG THEO MÙA (tuyết, hoa đào, lá xanh, lá vàng). Chỉ Thầy đổi được: chạm logo 5 lần ===== -->
 <style>
 /* bàn thấp sang cột phải, ngay dưới phong linh */

@@ -102,12 +102,12 @@ function frame(now){
     const a=-bell.k*bell.th-bell.c*bell.v+W*16; bell.v+=a*h; bell.th+=bell.v*h; bell.a=a;
     papers.forEach(p=>{const w=wind(T-.35-p.ph*.12)*(1+boost*1.3);const pa=-p.k*p.th-p.c*p.v+w*9*(.85+.3*Math.sin(T*.5+p.ph));p.v+=pa*h;p.th+=p.v*h});
     {const ta=-3.2*twig.th-.9*twig.v+W*.6;twig.v+=ta*h;twig.th+=twig.v*h}
-    tagBodies.forEach(b=>{const w=wind(T*.9-b.off);const ta=-b.k*b.th-b.c*b.v+w*24;b.v+=ta*h;b.th+=b.v*h});
+    tagBodies.forEach(b=>{const w=wind(T*.75-b.off)+.35*Math.sin(T*.8+b.off*1.7);const ta=-b.k*b.th-b.c*b.v+w*30;b.v+=ta*h;b.th+=b.v*h});
   }
   $('sway').style.transform=`rotate(${bell.th.toFixed(3)}deg)`;drawTassel();
   papers.forEach(p=>{p.el.style.transform=`rotate(${p.th.toFixed(3)}deg)`;p.btn.style.transform=`rotate(${(-p.v*.35).toFixed(3)}deg) skewX(${(-p.v*.12).toFixed(3)}deg)`});
   $('art').querySelectorAll('svg.branch').forEach(b=>{b.style.transform=`rotate(${(twig.th*.35).toFixed(3)}deg)`});
-  tagBodies.forEach(b=>{b.el.style.transform=`rotate(${b.th.toFixed(3)}deg) skewX(${(-b.v*.05).toFixed(3)}deg)`});
+  tagBodies.forEach(b=>{const y=Math.sin(T*.9+b.off*1.3)*2.6+Math.sin(T*.37+b.off)*1.4;b.el.style.transform=`translate3d(0,${y.toFixed(2)}px,0) rotate(${b.th.toFixed(3)}deg)`});
   requestAnimationFrame(frame);
 }
 if(!RM)requestAnimationFrame(frame);
@@ -135,7 +135,7 @@ document.querySelectorAll('.paper').forEach(p=>p.addEventListener('click',()=>{
 }));
 
 /* ---- dây treo cảm nhận ---- */
-const COLORS=['#F6EEDD','#E2EAE0','#EFE2CF','#DCE6EA','#F1E6E0','#E8EDE0'];
+const COLORS=['#F4ECDC','#E2EBE4','#F3E3DE','#E1E8EC','#EEE6D2','#E9E4EC'];
 const HAN=['心声','感谢','进步','快乐','收获','坚持'];
 const tags=$('tags');
 function renderFeedback(list){
@@ -149,7 +149,7 @@ if(!list.length){
   tags.innerHTML=list.map((c,i)=>{const x=(i+.5)/n, y=Math.round(8+Math.sin(Math.PI*x)*34);
     return `<button class="tag" type="button" aria-expanded="false" data-i="${i}" style="--y:${y+14}px;--d:${-i*0.9}s;--c:${COLORS[i%COLORS.length]}"><span class="t"><span class="v">${HAN[i%HAN.length]}</span><b>${esc(c.ten||'Ẩn danh')}</b><span>${esc(c.lop||'')}</span></span></button>`}).join('');
   $('rope').style.height='';$('rope').querySelector('svg').style.display='';tags.style.position='';
-  tagBodies=[...tags.querySelectorAll('.tag')].map((el,i)=>({el,th:0,v:0,k:11+(i%3)*2,c:1.3,off:i*.7}));
+  tagBodies=[...tags.querySelectorAll('.tag')].map((el,i)=>({el,th:0,v:0,k:9+(i%3)*1.5,c:1.9,off:i*.7}));
   let cur=null;
   tags.onclick=e=>{const b=e.target.closest('.tag');if(!b)return;const i=+b.dataset.i;
     const tb=tagBodies.find(x=>x.el===b);if(tb)tb.v+=22;chime(i);
