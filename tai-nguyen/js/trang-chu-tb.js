@@ -75,6 +75,7 @@
     if (!cfg) return;
     var h = homNay();
     var st = document.createElement('style'); st.textContent = css + '#mua-board .bd-html a{color:#8E2C22;text-decoration:underline}#mua-board .bd-html ul,#mua-board .bd-html ol{margin:4px 0;padding-left:1.3em}#mua-board .bd-html p,#mua-board .bd-html div{margin:0}'; document.head.appendChild(st);
+    if (cfg.nhac) { window.GY_NHAC = cfg.nhac; if (window.gyNhacLai) window.gyNhacLai(); }
     var tb = cfg.thong_bao;
     if (tb && tb.bat !== false && tb.html && (!tb.tu || tb.tu <= h) && (!tb.den || tb.den >= h)) { window.GY_TB = { html: locHTML(tb.html), den: tb.den || '' }; if (/Ma Shan Zheng/.test(tb.html)) { var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap'; document.head.appendChild(lk); } if (window.gyVeThongBao) window.gyVeThongBao(); }
     veBanner((cfg.banner || []).filter(function (b) { return dangChay(b, h) && b.chu; }));

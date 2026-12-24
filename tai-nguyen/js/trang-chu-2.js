@@ -255,7 +255,7 @@
   function musicFor(a,key,vol,fallback){
     const go=buf=>{if(amb!==a)return;const s=a.c.createBufferSource();s.buffer=buf;s.loop=true;const g=a.c.createGain();g.gain.value=vol;s.connect(g);g.connect(a.m);s.start();a.nodes.push(s,g)};
     if(MUS[key]){go(MUS[key]);return}
-    fetch('nhac/'+key+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>a.c.decodeAudioData(ab,ok,no))).then(buf=>{MUS[key]=buf;go(buf)}).catch(()=>{if(amb===a)try{fallback()}catch(e){}});
+    fetch(/^https?:/.test(key)?key:'nhac/'+key+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>a.c.decodeAudioData(ab,ok,no))).then(buf=>{MUS[key]=buf;go(buf)}).catch(()=>{if(amb===a)try{fallback()}catch(e){}});
   }
   /* nốt nhị hồ: đàn dây kéo, rung nhẹ, vào chậm, tắt dài */
   function erhu(c,out,t,f,dur){
@@ -268,8 +268,9 @@
     [o,o2,lf].forEach(x=>{x.start(t);x.stop(t+dur+.1)});
   }
   function ambStop(){if(!amb)return;const a=amb;amb=null;a.timers.forEach(clearTimeout);try{a.m.gain.setTargetAtTime(0,a.c.currentTime,.25)}catch(e){}setTimeout(()=>{a.nodes.forEach(n=>{try{n.stop&&n.stop()}catch(e){}try{n.disconnect()}catch(e){}})},1200)}
+  window.gyNhacLai=function(){try{if(ambOn)ambStart()}catch(e){}};
   function ambStart(){
-    ambStop();if(!AMB_BAT||!ambOn||season==='tat'||AMB_CHI.indexOf(season)<0)return;
+    ambStop();const NH=(window.GY_NHAC||{})[season];if(!AMB_BAT||!ambOn||season==='tat'||(NH?NH.bat===false:AMB_CHI.indexOf(season)<0))return;
     const c=acx();if(!c)return;
     const m=c.createGain();m.gain.value=0;m.connect(c.destination);
     const a={c,m,nodes:[m],timers:[],lvl:.9};amb=a;
@@ -277,7 +278,8 @@
     const src=(buf,type,f,q,gv)=>{const s=c.createBufferSource();s.buffer=buf;s.loop=true;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||.7;const g=c.createGain();g.gain.value=gv;s.connect(fl);fl.connect(g);g.connect(m);s.start();a.nodes.push(s,fl,g);return g};
     const lfo=(g,rate,depth)=>{const o=c.createOscillator(),d=c.createGain();o.frequency.value=rate;d.gain.value=depth;o.connect(d);d.connect(g.gain);o.start();a.nodes.push(o,d)};
     const loop=(fn,lo,hi)=>{const go=()=>{if(amb!==a)return;if(!document.hidden)try{fn(c.currentTime)}catch(e){}a.timers.push(setTimeout(go,R(lo,hi)))};a.timers.push(setTimeout(go,R(400,900)))};
-    if(season==='xuan'){musicFor(a,'xuan',MUS_VOL.xuan,()=>{src(W,'highpass',2400,.5,.045);src(W,'bandpass',1000,.6,.03);loop(t=>tone(c,m,t,'sine',R(1500,2800),.05,.002,.07),350,1100)})}
+    if(NH){musicFor(a,NH.url||season,NH.vol!=null?NH.vol:(MUS_VOL[season]||.2),()=>{})}
+    else if(season==='xuan'){musicFor(a,'xuan',MUS_VOL.xuan,()=>{src(W,'highpass',2400,.5,.045);src(W,'bandpass',1000,.6,.03);loop(t=>tone(c,m,t,'sine',R(1500,2800),.05,.002,.07),350,1100)})}
     else if(season==='ha'){musicFor(a,'ha',MUS_VOL.ha,()=>{const g=src(W,'bandpass',4700,9,.02);lfo(g,29,.02);const s=src(B,'lowpass',420,.5,.05);lfo(s,.12,.025);lfo(g,.18,.012)})}
     else if(season==='thu'){musicFor(a,'thu',MUS_VOL.thu,()=>{
       /* thu: gió ấm trầm + lá khô xào xạc từng đợt + thỉnh thoảng một nốt nhị hồ xa (khác hẳn mùa đông lạnh, trong) */
