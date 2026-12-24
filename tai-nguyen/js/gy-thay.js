@@ -34,16 +34,19 @@
 
   /* ---------- Thầy đăng nhập? (phiên của web quản lý) ---------- */
   function phien() { try { var s = JSON.parse(localStorage.getItem('gyq_auth') || 'null'); return s && s.refresh_token ? s : null; } catch (x) { return null; } }
+  /* Lấy token qua thư viện Supabase dùng chung khoá 'gyq_auth' (có khoá liên tab) — KHÔNG tự gọi refresh_token,
+     vì làm mới ngoài thư viện sẽ đụng với web quản lý đang mở và làm Thầy bị đăng xuất. */
+  var SBC = null;
+  function napSB() {
+    if (window.supabase && window.supabase.createClient) return Promise.resolve();
+    return new Promise(function (ok, loi) { var t = document.createElement('script'); t.src = 'https://guangyuhanyu.github.io/quanly/vendor/supabase.js'; t.onload = ok; t.onerror = loi; document.head.appendChild(t); });
+  }
   function token() {
-    var s = phien(); if (!s) return Promise.resolve(null);
-    if (s.access_token && s.expires_at && s.expires_at * 1000 > Date.now() + 60000) return Promise.resolve(s.access_token);
-    return fetch(SB + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: { apikey: K, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: s.refresh_token }) })
-      .then(function (r) { return r.ok ? r.json() : null; }).then(function (n) {
-        if (!n || !n.access_token) return null;
-        if (!n.expires_at && n.expires_in) n.expires_at = Math.floor(Date.now() / 1000) + n.expires_in;
-        try { localStorage.setItem('gyq_auth', JSON.stringify(n)); } catch (x) { }
-        return n.access_token;
-      }).catch(function () { return null; });
+    if (!phien()) return Promise.resolve(null);
+    return napSB().then(function () {
+      if (!SBC) SBC = window.supabase.createClient(SB, K, { auth: { persistSession: true, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'gyq_auth' } });
+      return SBC.auth.getSession();
+    }).then(function (r) { var ss = r && r.data && r.data.session; return ss ? ss.access_token : null; }).catch(function () { return null; });
   }
   function rest(method, path, body, extra) {
     return token().then(function (tk) {
