@@ -84,6 +84,6 @@
   }
   try {
     fetch(URL, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: '{}' })
-      .then(function (r) { return r.ok ? r.json() : null; }).then(chay).catch(function () { });
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (c) { if (c && c.le) window.GY_LE = c.le; window.GY_LE_SAN = true; chay(c); }).catch(function () { window.GY_LE_SAN = true; });
   } catch (er) { }
 })();

@@ -136,12 +136,15 @@
   function anhLe(){const d=NOW(),k=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(LE_DL[k])return LE_DL[k];
     const l=lunar(d);if(l&&LE_AL[l[0]+'/'+l[1]])return LE_AL[l[0]+'/'+l[1]];
     const m=lunar(new Date(d.getTime()+864e5));if(m&&m[0]===1&&m[1]===1)return'03-giao-thua';return null}
-  function moAnhLe(ep){
-    const id=anhLe();if(!id)return;const key='gy_le_pop_'+ymd(NOW());if(!ep&&LS(key))return;LS(key,'1');
+  /* Thầy bật/tắt, đổi ảnh từng thiệp lễ ở web quản lý (Trang chủ → Thiệp chúc lễ tự động): window.GY_LE */
+  function leCfg(id){const c=(window.GY_LE||{})[id];return c||{}}
+  function moAnhLe(ep,lan){
+    if(!ep&&!window.GY_LE_SAN&&(lan||0)<12){setTimeout(()=>moAnhLe(ep,(lan||0)+1),300);return}
+    const id=anhLe();if(!id||leCfg(id).bat===false)return;const key='gy_le_pop_'+ymd(NOW());if(!ep&&LS(key))return;LS(key,'1');
     if(document.getElementById('le-pop'))return;
     const n=document.createElement('div');n.id='le-pop';n.setAttribute('role','dialog');n.setAttribute('aria-label','Lời chúc của Thầy');
     n.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(30,40,45,.55);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .35s';
-    n.innerHTML='<div style="position:relative;max-height:92vh;max-width:min(440px,92vw)"><img src="le/'+id+'.jpg?v=4" alt="Lời chúc mừng ngày lễ từ Guangyu Laoshi" style="display:block;max-height:86vh;max-width:100%;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)"><button type="button" aria-label="Đóng" style="position:absolute;top:-12px;right:-12px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#425961;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)">×</button></div>';
+    n.innerHTML='<div style="position:relative;max-height:92vh;max-width:min(440px,92vw)"><img src="'+(leCfg(id).anh||('le/'+id+'.jpg?v=4'))+'" alt="Lời chúc mừng ngày lễ từ Guangyu Laoshi" style="display:block;max-height:86vh;max-width:100%;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)"><button type="button" aria-label="Đóng" style="position:absolute;top:-12px;right:-12px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#425961;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)">×</button></div>';
     const dong=()=>{n.style.opacity='0';setTimeout(()=>n.remove(),300)};
     n.addEventListener('click',e=>{if(e.target===n||e.target.closest('button'))dong()});
     addEventListener('keydown',function k(e){if(e.key==='Escape'){dong();removeEventListener('keydown',k)}});
@@ -189,7 +192,7 @@
       strip.textContent='';const inn=document.createElement('div');inn.className='in';
       const p=document.createElement('div');p.className='ln';const t=document.createElement('span');t.className='mtag';t.textContent='祝';const b=document.createElement('b');b.textContent=gr[0];const i=document.createElement('i');i.textContent=gr[1];p.append(t,b,i,document.createTextNode('· '+gr[2]+' '+gr[3]));inn.appendChild(p);
       const x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','Đóng lời chúc');x.textContent='×';x.onclick=()=>{LS('gy_strip_x',gkey);strip.hidden=true};
-      strip.append(inn,x);strip.hidden=false;if(anhLe()){inn.style.cursor='pointer';inn.title='Xem thiệp chúc mừng';inn.onclick=()=>moAnhLe(true)}
+      strip.append(inn,x);strip.hidden=false;if(anhLe()&&leCfg(anhLe()).bat!==false){inn.style.cursor='pointer';inn.title='Xem thiệp chúc mừng';inn.onclick=()=>moAnhLe(true)}
     }
     let n=notice&&notice.text?notice:null;
     if(window.GY_TB&&window.GY_TB.html)n={html:window.GY_TB.html,text:'',until:window.GY_TB.den||''};
