@@ -53,10 +53,30 @@
     ghi('gy_le_pop_' + homNay(), '1'); var cu = document.getElementById('le-pop'); if (cu) cu.remove();
     var img = new Image(); img.onload = function () { var c2 = document.getElementById('le-pop'); if (c2) c2.remove(); document.body.appendChild(n); }; img.src = t.anh;
   }
+  /* khung Thông báo: chỉ giữ thẻ định dạng an toàn (đậm, nghiêng, gạch, màu, font, cỡ, link, danh sách) */
+  function locHTML(html) {
+    var box = document.createElement('div'); box.innerHTML = html;
+    var OK = { B: 1, STRONG: 1, I: 1, EM: 1, U: 1, S: 1, STRIKE: 1, A: 1, SPAN: 1, BR: 1, DIV: 1, P: 1, UL: 1, OL: 1, LI: 1, FONT: 1, SMALL: 1, BIG: 1 };
+    var CSS = /^(color|font-family|font-size|font-weight|font-style|text-decoration(-line)?|background-color|text-align)$/;
+    (function di(n) { [].slice.call(n.childNodes).forEach(function (c) {
+      if (c.nodeType === 3) return;
+      if (c.nodeType !== 1 || !OK[c.tagName]) { if (c.nodeType === 1 && !/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED)$/.test(c.tagName)) { di(c); while (c.firstChild) n.insertBefore(c.firstChild, c); } c.remove(); return; }
+      var giu = {};
+      if (c.tagName === 'A') { var h = c.getAttribute('href') || ''; if (/^(https?:|mailto:|tel:|#|\/)/i.test(h)) giu.href = h; giu.target = '_blank'; giu.rel = 'noopener'; }
+      if (c.tagName === 'FONT') { if (c.getAttribute('color')) giu.color = c.getAttribute('color'); if (c.getAttribute('face')) giu.face = c.getAttribute('face'); if (c.getAttribute('size')) giu.size = c.getAttribute('size'); }
+      var st = c.getAttribute('style') || '', ok = st.split(';').filter(function (x) { var k = (x.split(':')[0] || '').trim().toLowerCase(); return CSS.test(k) && !/url\(|expression/i.test(x); }).join(';');
+      [].slice.call(c.attributes).forEach(function (a) { c.removeAttribute(a.name); });
+      for (var k in giu) c.setAttribute(k, giu[k]); if (ok) c.setAttribute('style', ok);
+      di(c);
+    }); })(box);
+    return box.innerHTML;
+  }
   function chay(cfg) {
     if (!cfg) return;
     var h = homNay();
-    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var st = document.createElement('style'); st.textContent = css + '#mua-board .bd-html a{color:#8E2C22;text-decoration:underline}#mua-board .bd-html ul,#mua-board .bd-html ol{margin:4px 0;padding-left:1.3em}#mua-board .bd-html p,#mua-board .bd-html div{margin:0}'; document.head.appendChild(st);
+    var tb = cfg.thong_bao;
+    if (tb && tb.bat !== false && tb.html && (!tb.tu || tb.tu <= h) && (!tb.den || tb.den >= h)) { window.GY_TB = { html: locHTML(tb.html), den: tb.den || '' }; if (window.gyVeThongBao) window.gyVeThongBao(); }
     veBanner((cfg.banner || []).filter(function (b) { return dangChay(b, h) && b.chu; }));
     var th = (cfg.thiep || []).filter(function (t) { return dangChay(t, h) && t.anh; });
     if (th.length) setTimeout(function () { veThiep(th[0]); }, 900);

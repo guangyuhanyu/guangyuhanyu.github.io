@@ -180,6 +180,7 @@
   }
   addEventListener('resize',()=>{clearTimeout(fitBoard._t);fitBoard._t=setTimeout(fitBoard,120)});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBoard);
+  window.gyVeThongBao=function(){try{renderStrip()}catch(e){}};
   function renderStrip(){
     const gr=greeting();
     const gkey=gr?gr[0]+ymd(NOW()):'';
@@ -191,6 +192,7 @@
       strip.append(inn,x);strip.hidden=false;if(anhLe()){inn.style.cursor='pointer';inn.title='Xem thiệp chúc mừng';inn.onclick=()=>moAnhLe(true)}
     }
     let n=notice&&notice.text?notice:null;
+    if(window.GY_TB&&window.GY_TB.html)n={html:window.GY_TB.html,text:'',until:window.GY_TB.den||''};
     if(n&&n.until&&ymd(NOW())>n.until)n=null;
     const nkey=n?n.text+'|'+(n.until||''):'';
     if(!n){board.hidden=true;return}
@@ -208,14 +210,15 @@
     const tx=document.createElement('div');tx.className='tx';
     const tt=document.createElement('div');tt.className='tt';tt.textContent='Thông báo';
     const bd=document.createElement('div');bd.className='bd';
-    const man=/\*\*[^*]+\*\*/.test(n.text);
+    if(n.html){bd.classList.add('bd-html');bd.innerHTML=n.html}
+    else{const man=/\*\*[^*]+\*\*/.test(n.text);
     n.text.replace(/\r/g,'').split('\n').forEach(L=>{
       const li=/^\s*[-•·]\s+/.test(L);const t=li?L.replace(/^\s*[-•·]\s+/,''):L.trim();
       const ln=document.createElement('div');ln.className='ln';
       if(!t){ln.className='ln sp';bd.appendChild(ln);return}
       if(li)ln.className='ln li';
       richText(ln,t,man);bd.appendChild(ln);
-    });
+    });}
     tx.append(tt,bd);
     board.append(tx);board.hidden=false;board._pp=[G.p[3]*KL,G.p[1]*KR];fitBoard();
   }
