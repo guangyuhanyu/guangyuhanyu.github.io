@@ -63,6 +63,7 @@
       if (c.nodeType !== 1 || !OK[c.tagName]) { if (c.nodeType === 1 && !/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED)$/.test(c.tagName)) { di(c); while (c.firstChild) n.insertBefore(c.firstChild, c); } c.remove(); return; }
       var giu = {};
       if (c.tagName === 'A') { var h = c.getAttribute('href') || ''; if (/^(https?:|mailto:|tel:|#|\/)/i.test(h)) giu.href = h; giu.target = '_blank'; giu.rel = 'noopener'; }
+      if ((c.tagName === 'TD' || c.tagName === 'TH') && /^\d+$/.test(c.getAttribute('colspan') || '')) giu.colspan = c.getAttribute('colspan');
       if (c.tagName === 'IMG') { var sr = c.getAttribute('src') || ''; if (!/^https:\/\/(tifzrefqfygavobfjysi\.supabase\.co|guangyuhanyu\.github\.io)\//i.test(sr)) { c.remove(); return; } giu.src = sr; giu.alt = c.getAttribute('alt') || ''; giu.loading = 'lazy'; }
       if (c.tagName === 'FONT') { if (c.getAttribute('color')) giu.color = c.getAttribute('color'); if (c.getAttribute('face')) giu.face = c.getAttribute('face'); if (c.getAttribute('size')) giu.size = c.getAttribute('size'); }
       var st = c.getAttribute('style') || '', ok = st.split(';').filter(function (x) { var k = (x.split(':')[0] || '').trim().toLowerCase(); return CSS.test(k) && !/url\(|expression/i.test(x); }).join(';');
