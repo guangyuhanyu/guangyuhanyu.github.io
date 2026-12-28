@@ -56,13 +56,14 @@
   /* khung Thông báo: chỉ giữ thẻ định dạng an toàn (đậm, nghiêng, gạch, màu, font, cỡ, link, danh sách) */
   function locHTML(html) {
     var box = document.createElement('div'); box.innerHTML = html;
-    var OK = { B: 1, STRONG: 1, I: 1, EM: 1, U: 1, S: 1, STRIKE: 1, A: 1, SPAN: 1, BR: 1, DIV: 1, P: 1, UL: 1, OL: 1, LI: 1, FONT: 1, SMALL: 1, BIG: 1 };
+    var OK = { B: 1, STRONG: 1, I: 1, EM: 1, U: 1, S: 1, STRIKE: 1, A: 1, SPAN: 1, BR: 1, DIV: 1, P: 1, UL: 1, OL: 1, LI: 1, FONT: 1, SMALL: 1, BIG: 1, IMG: 1, H4: 1, TABLE: 1, THEAD: 1, TBODY: 1, TR: 1, TH: 1, TD: 1 };
     var CSS = /^(color|font-family|font-size|font-weight|font-style|text-decoration(-line)?|background-color|text-align)$/;
     (function di(n) { [].slice.call(n.childNodes).forEach(function (c) {
       if (c.nodeType === 3) return;
       if (c.nodeType !== 1 || !OK[c.tagName]) { if (c.nodeType === 1 && !/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED)$/.test(c.tagName)) { di(c); while (c.firstChild) n.insertBefore(c.firstChild, c); } c.remove(); return; }
       var giu = {};
       if (c.tagName === 'A') { var h = c.getAttribute('href') || ''; if (/^(https?:|mailto:|tel:|#|\/)/i.test(h)) giu.href = h; giu.target = '_blank'; giu.rel = 'noopener'; }
+      if (c.tagName === 'IMG') { var sr = c.getAttribute('src') || ''; if (!/^https:\/\/(tifzrefqfygavobfjysi\.supabase\.co|guangyuhanyu\.github\.io)\//i.test(sr)) { c.remove(); return; } giu.src = sr; giu.alt = c.getAttribute('alt') || ''; giu.loading = 'lazy'; }
       if (c.tagName === 'FONT') { if (c.getAttribute('color')) giu.color = c.getAttribute('color'); if (c.getAttribute('face')) giu.face = c.getAttribute('face'); if (c.getAttribute('size')) giu.size = c.getAttribute('size'); }
       var st = c.getAttribute('style') || '', ok = st.split(';').filter(function (x) { var k = (x.split(':')[0] || '').trim().toLowerCase(); return CSS.test(k) && !/url\(|expression/i.test(x); }).join(';');
       [].slice.call(c.attributes).forEach(function (a) { c.removeAttribute(a.name); });
