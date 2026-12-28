@@ -365,6 +365,7 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
 <div class="wave" aria-hidden="true"><div class="lay" style="--t:60s"><svg viewBox="0 0 2880 110" preserveAspectRatio="none"><path d="M0 55 C220.0 33 220.0 33 360.0 55 S500.0 77 720 55 C940.0 33 940.0 33 1080.0 55 S1220.0 77 1440 55 C1660.0 33 1660.0 33 1800.0 55 S1940.0 77 2160 55 C2380.0 33 2380.0 33 2520.0 55 S2660.0 77 2880 55 V110 H0Z" fill="#AEC1C6" fill-opacity="0.35"/></svg></div><div class="lay" style="--t:42s"><svg viewBox="0 0 2880 110" preserveAspectRatio="none"><path d="M0 69 C150.0 53 150.0 53 360.0 69 S570.0 85 720 69 C870.0 53 870.0 53 1080.0 69 S1290.0 85 1440 69 C1590.0 53 1590.0 53 1800.0 69 S2010.0 85 2160 69 C2310.0 53 2310.0 53 2520.0 69 S2730.0 85 2880 69 V110 H0Z" fill="#8FACC3" fill-opacity="0.28"/></svg></div><div class="lay" style="--t:30s"><svg viewBox="0 0 2880 110" preserveAspectRatio="none"><path d="M0 83 C200.0 71 200.0 71 360.0 83 S520.0 95 720 83 C920.0 71 920.0 71 1080.0 83 S1240.0 95 1440 83 C1640.0 71 1640.0 71 1800.0 83 S1960.0 95 2160 83 C2360.0 71 2360.0 71 2520.0 83 S2680.0 95 2880 83 V110 H0Z" fill="#E9EFEC" fill-opacity="1"/></svg></div></div>
 
 <section class="sec" id="cam-nhan"><div class="inner">
+  <div id="bang-tin" hidden></div>
   <div class="head">
     <span class="eyebrow">Cảm nhận · 学员心声</span>
     <h2>Lời nhắn từ học viên</h2>
@@ -376,7 +377,6 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
   </div>
   <div class="letter" id="letter"><div><div class="paperbox" id="letterBox"></div></div></div>
   <div class="fb-cta"><button class="ghost" id="more" type="button" style="background:transparent;cursor:pointer">Xem lời nhắn khác</button><a class="ghost" data-link="camNhan" href="#">Gửi cảm nhận của bạn</a></div>
-  <div id="bang-tin" hidden></div>
 </div></section>
 
 <div style="background:var(--fb-bg)"><div class="wave" aria-hidden="true"><div class="lay" style="--t:55s"><svg viewBox="0 0 2880 110" preserveAspectRatio="none"><path d="M0 55 C210.0 35 210.0 35 360.0 55 S510.0 75 720 55 C930.0 35 930.0 35 1080.0 55 S1230.0 75 1440 55 C1650.0 35 1650.0 35 1800.0 55 S1950.0 75 2160 55 C2370.0 35 2370.0 35 2520.0 55 S2670.0 75 2880 55 V110 H0Z" fill="#AEC1C6" fill-opacity="0.55"/></svg></div><div class="lay" style="--t:40s"><svg viewBox="0 0 2880 110" preserveAspectRatio="none"><path d="M0 69 C160.0 53 160.0 53 360.0 69 S560.0 85 720 69 C880.0 53 880.0 53 1080.0 69 S1280.0 85 1440 69 C1600.0 53 1600.0 53 1800.0 69 S2000.0 85 2160 69 C2320.0 53 2320.0 53 2520.0 69 S2720.0 85 2880 69 V110 H0Z" fill="#5D6F73" fill-opacity="0.6"/></svg></div><div class="lay" style="--t:28s"><svg viewBox="0 0 2880 110" preserveAspectRatio="none"><path d="M0 83 C190.0 71 190.0 71 360.0 83 S530.0 95 720 83 C910.0 71 910.0 71 1080.0 83 S1250.0 95 1440 83 C1630.0 71 1630.0 71 1800.0 83 S1970.0 95 2160 83 C2350.0 71 2350.0 71 2520.0 83 S2690.0 95 2880 83 V110 H0Z" fill="#425961" fill-opacity="1"/></svg></div></div></div>
@@ -824,7 +824,7 @@ html[data-mua="xuan"] svg.gar{display:block}
 <script src="tai-nguyen/js/trang-chu-pl.js?v=1"></script>
 <style>
 /* ===== Bảng tin 公告 (tai-nguyen/js/bang-tin.js) – nằm trong #cam-nhan nên đổi màu theo mùa cùng Lời nhắn ===== */
-#bang-tin{padding:40px 0 4px}
+#bang-tin{padding:0 0 40px}
 #bang-tin .bt-luoi{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;margin-top:18px;align-items:stretch}
 #bang-tin .bt-luoi.mot{grid-template-columns:minmax(0,760px);justify-content:center}
 #bang-tin .bt-the{background:var(--giay-nga);border:1px solid var(--vang-nhat);border-radius:18px;padding:18px 20px;box-shadow:0 6px 18px rgba(66,89,97,.08);text-align:left}
@@ -854,8 +854,8 @@ html[data-mua="xuan"] svg.gar{display:block}
 #btHop .lon{display:block;max-height:86vh;max-width:92vw;border-radius:14px;cursor:zoom-out}
 #btHop .x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:#F9F3E3;color:#5E1F0B;font-size:22px;line-height:34px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:2}
 #btHop .k:has(.lon) .x{top:-12px;right:-12px}
-#btHop .mo{color:var(--xam-xanh);font-size:13px;margin:-4px 0 12px}
-#btHop .than{font-size:15px;line-height:1.7}
+#btHop h3{padding-right:34px}#btHop .mo{color:var(--xam-xanh);font-size:13px;margin:-4px 0 12px}
+#btHop .than{font-size:15px;line-height:1.7}#btHop .than a{color:#8E2C22;text-decoration:underline}#btHop .than ul,#btHop .than ol{margin:4px 0;padding-left:1.3em}#btHop .than img{max-width:100%;border-radius:10px}
 /* hiệu ứng rơi nhẹ trong ô ngày, đổi theo mùa (html[data-mua]) */
 .tin .ngay{position:relative;overflow:hidden;--r1:"❄";--r2:"❅"}
 .tin .ngay b,.tin .ngay small{position:relative;z-index:1}
@@ -871,8 +871,8 @@ html[data-mua="trungthu"] .tin .ngay{--r1:"✦";--r2:"✧"}
 @media (prefers-reduced-motion:reduce){.tin .ngay::before,.tin .ngay::after{animation:none;display:none}}
 @media (max-width:900px){#bang-tin .bt-luoi{grid-template-columns:1fr}#bang-tin .chu .anh{width:min(320px,100%);margin:0 auto}}
 </style>
-<script src="tai-nguyen/js/trang-chu-tb.js?v=6"></script>
-<script src="tai-nguyen/js/bang-tin.js?v=1"></script>
+<script src="tai-nguyen/js/trang-chu-tb.js?v=7"></script>
+<script src="tai-nguyen/js/bang-tin.js?v=3"></script>
 <script src="tai-nguyen/js/thong-ke.js?v=1" defer></script>
 <script src="tai-nguyen/js/lien-he.js?v=1" defer></script>
 <style id="h-style">

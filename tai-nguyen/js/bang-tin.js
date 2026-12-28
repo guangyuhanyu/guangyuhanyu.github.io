@@ -37,7 +37,7 @@
         + (tuan.length > 1 ? '<div class="tuan" aria-label="Các tuần trước">' + tuan.map(function (id, i) { return '<button type="button" class="' + (i ? '' : 'on') + '" data-ch="' + id + '"><img src="chu-han/nho-chu-han-' + id + '.jpg?v=' + V + '" alt=""></button>'; }).join('') + '</div>' : '')
         + '<p class="ghi">Chạm ảnh để xem cả ảnh và phần “Bạn có biết?”</p></div>' : '')
       + '</div>';
-    var knot = document.querySelector('#cam-nhan .head .knot'); if (knot) goc.querySelector('.knot').innerHTML = knot.innerHTML;
+    var chepNut = function () { var k = document.querySelector('#cam-nhan > .inner > .head .knot'), d = goc.querySelector('.knot'); if (k && d && k.innerHTML.trim() && !d.innerHTML.trim()) d.innerHTML = k.innerHTML; }; chepNut(); setTimeout(chepNut, 400); setTimeout(chepNut, 1500);
     goc.onclick = function (ev) {
       var t = ev.target, a;
       if ((a = t.closest('[data-ch]'))) { goc.querySelector('#btAnh').src = 'chu-han/chu-han-' + a.dataset.ch + '.jpg?v=' + V; goc.querySelectorAll('[data-ch]').forEach(function (x) { x.classList.toggle('on', x === a); }); return; }
@@ -48,7 +48,7 @@
     function chiTiet(id) {
       var x = tin.filter(function (t) { return String(t.id) === id; })[0]; if (!x) return;
       moHop('<h3>' + e(x.tieu_de) + '</h3><p class="mo">' + (x.ngay ? x.ngay.split('-').reverse().join('/') : '') + (x.nhan ? ' · ' + e(x.nhan) : '') + '</p>'
-        + '<div class="than">' + e(x.noi_dung || x.tom_tat || '').replace(/\n/g, '<br>') + '</div>');
+        + '<div class="than">' + (x.noi_dung_html && window.gyLocHTML ? window.gyLocHTML(x.noi_dung_html) : e(x.noi_dung || x.tom_tat || '').replace(/\n/g, '<br>')) + '</div>');
     }
     var h = document.getElementById('btHop');
     h.onclick = function (ev) {
