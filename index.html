@@ -833,12 +833,12 @@ html[data-mua="xuan"] svg.gar{display:block}
 .tin{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;border-top:1px dashed var(--vang-nhat);text-decoration:none;color:inherit}
 .tin:first-of-type{border-top:0}
 .tin.ghim{background:linear-gradient(90deg,rgba(207,61,47,.06),transparent);border-radius:10px;padding-left:6px;margin-left:-6px}
-.tin .ngay{background:var(--mac-dam);color:#fff;border-radius:10px;text-align:center;padding:6px 0;line-height:1.1;height:max-content}
+.tin .ngay{background:var(--m,var(--mac-dam));color:#fff;border-radius:10px;text-align:center;padding:6px 0;line-height:1.1;height:max-content}
 .tin .ngay b{display:block;font:700 22px var(--f-head)}.tin .ngay small{font-size:11px;letter-spacing:.06em;color:var(--vang-nhat)}
-.tin b.tt{display:block;font:700 15.5px var(--f-body);color:var(--mac-dam)}
+.tin b.tt{display:block;font:700 15.5px var(--f-body);color:var(--m,var(--mac-dam))}.tin{border-left:3px solid transparent;transition:background .2s}.tin:hover{background:color-mix(in srgb,var(--m,#425961) 6%,transparent);border-radius:10px}
 .tin p{margin:2px 0 0;font-size:14px;color:var(--xam-xanh)}
 .tin .nhan{display:inline-block;font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:99px;margin-right:6px;vertical-align:2px}
-.tin .nhan.moi{background:var(--chu-sa);color:#fff}.tin .nhan.hsk{background:var(--kem);color:var(--nau-son)}.tin .nhan.ghim{background:#FCE4DF;color:#8E2C22;text-transform:none;letter-spacing:0}
+.tin .nhan.moi{background:var(--chu-sa);color:#fff}.tin .nhan.hsk{background:color-mix(in srgb,var(--m,#5E1F0B) 13%,#fff);color:var(--m,var(--nau-son))}.tin .nhan.ghim{background:#FCE4DF;color:#8E2C22;text-transform:none;letter-spacing:0}
 #bang-tin .chu h3{justify-content:center}
 #bang-tin .chu .anh{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 29%;border-radius:12px;box-shadow:0 6px 18px rgba(66,89,97,.18);cursor:zoom-in;background:var(--kem)}
 #bang-tin .chu .tuan{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -853,7 +853,7 @@ html[data-mua="xuan"] svg.gar{display:block}
 #btHop .k::before{content:"";position:absolute;top:14px;right:52px;width:110px;height:54px;background:url(tai-nguyen/anh/bt-may.webp) center/contain no-repeat;opacity:.75;pointer-events:none}
 #btHop .k::after{content:"";position:absolute;right:10px;bottom:22px;width:120px;height:140px;background:url(tai-nguyen/anh/bt-ca.webp) center/contain no-repeat;opacity:.18;pointer-events:none}
 #btHop .k>.nd{position:relative;z-index:1}
-#btHop .k h3{font-size:22px;padding-right:130px;padding-bottom:10px;margin-bottom:6px;border-bottom:3px double rgba(142,44,34,.35)}
+#btHop .k h3{font-size:22px;padding-right:130px;padding-bottom:10px;margin-bottom:6px;color:var(--m,var(--nau-son));border-bottom:3px double color-mix(in srgb,var(--m,#8E2C22) 45%,transparent)}#btHop .than b,#btHop .than strong{color:var(--m,var(--nau-son))!important}#btHop .than th{background:color-mix(in srgb,var(--m,#5E1F0B) 12%,#fff)!important;color:var(--m,#5E1F0B)!important}
 #btHop .k:has(.lon){background:none;padding:0;box-shadow:none;overflow:visible;border:0}
 #btHop .k:has(.lon)::before,#btHop .k:has(.lon)::after{display:none}
 #btHop .lon{display:block;max-height:86vh;max-width:92vw;border-radius:14px;cursor:zoom-out}
@@ -877,7 +877,7 @@ html[data-mua="trungthu"] .tin .ngay{--r1:"✦";--r2:"✧"}
 @media (max-width:900px){#bang-tin .bt-luoi{grid-template-columns:1fr}#bang-tin .chu .anh{width:min(320px,100%);margin:0 auto}}
 </style>
 <script src="tai-nguyen/js/trang-chu-tb.js?v=9"></script>
-<script src="tai-nguyen/js/bang-tin.js?v=4"></script>
+<script src="tai-nguyen/js/bang-tin.js?v=5"></script>
 <script src="tai-nguyen/js/thong-ke.js?v=1" defer></script>
 <script src="tai-nguyen/js/lien-he.js?v=1" defer></script>
 <style id="h-style">

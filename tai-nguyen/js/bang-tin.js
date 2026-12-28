@@ -11,10 +11,12 @@
     return ds.filter(function (t) { return t && t.bat !== false && t.tieu_de; })
       .sort(function (a, b) { return (b.ghim ? 1 : 0) - (a.ghim ? 1 : 0) || String(b.ngay || '').localeCompare(String(a.ngay || '')); });
   }
-  function dongTin(t) {
+  var MAU = ['#425961', '#7F2015', '#2B3F5C', '#2E5B4F', '#5B3D2A', '#4A3956', '#4D5636', '#8A6A12'];
+  function mauTin(t, i) { return /^#[0-9a-f]{6}$/i.test(t.mau || '') ? t.mau : MAU[i % MAU.length]; }
+  function dongTin(t, i) {
     var n = t.ngay || '', moi = n && cachNgay(n, homNay()) <= 7;
     var nhan = (t.ghim ? '<span class="nhan ghim">📌 Ghim</span>' : '') + (moi ? '<span class="nhan moi">Mới</span>' : '') + (t.nhan ? '<span class="nhan hsk">' + e(t.nhan) + '</span>' : '');
-    return '<a class="tin' + (t.ghim ? ' ghim' : '') + '" href="' + (t.link ? e(t.link) : '#') + '"' + (t.link ? ' target="_blank" rel="noopener"' : ' data-tin="' + e(t.id) + '"') + '>'
+    return '<a class="tin' + (t.ghim ? ' ghim' : '') + '" style="--m:' + mauTin(t, i || 0) + '" href="' + (t.link ? e(t.link) : '#') + '"' + (t.link ? ' target="_blank" rel="noopener"' : ' data-tin="' + e(t.id) + '"') + '>'
       + '<span class="ngay"><b>' + (n ? n.slice(8, 10) : '–') + '</b><small>TH ' + (n ? Number(n.slice(5, 7)) : '') + '</small></span>'
       + '<span>' + nhan + '<b class="tt">' + e(t.tieu_de) + '</b>' + (t.tom_tat ? '<p>' + e(t.tom_tat) + '</p>' : '') + '</span></a>';
   }
@@ -31,7 +33,7 @@
     goc.hidden = false;
     goc.innerHTML = '<div class="head"><span class="eyebrow">Bảng tin · 公告</span><h2>Tin tức &amp; chữ Hán mỗi tuần</h2><div class="knot" data-svg="knot"></div></div>'
       + '<div class="bt-luoi' + (tin.length && tuan.length ? '' : ' mot') + '">'
-      + (tin.length ? '<div class="bt-the"><h3>📰 Tin tức Hán ngữ <span class="han">汉语资讯</span></h3>' + hien.map(dongTin).join('')
+      + (tin.length ? '<div class="bt-the"><h3>📰 Tin tức Hán ngữ <span class="han">汉语资讯</span></h3>' + hien.map(function (x) { return dongTin(x, tin.indexOf(x)); }).join('')
         + (tin.length > hien.length ? '<button class="xem" type="button" data-tat-ca>Xem tất cả tin (' + tin.length + ') →</button>' : '') + '</div>' : '')
       + (tuan.length ? '<div class="bt-the chu"><h3>字 Chữ Hán tuần này</h3><img class="anh" id="btAnh" src="chu-han/chu-han-' + tuan[0] + '.jpg?v=' + V + '" alt="Chữ Hán tuần này" data-to>'
         + (tuan.length > 1 ? '<div class="tuan" aria-label="Các tuần trước">' + tuan.map(function (id, i) { return '<button type="button" class="' + (i ? '' : 'on') + '" data-ch="' + id + '"><img src="chu-han/nho-chu-han-' + id + '.jpg?v=' + V + '" alt=""></button>'; }).join('') + '</div>' : '')
@@ -41,13 +43,13 @@
     goc.onclick = function (ev) {
       var t = ev.target, a;
       if ((a = t.closest('[data-ch]'))) { goc.querySelector('#btAnh').src = 'chu-han/chu-han-' + a.dataset.ch + '.jpg?v=' + V; goc.querySelectorAll('[data-ch]').forEach(function (x) { x.classList.toggle('on', x === a); }); return; }
-      if (t.closest('[data-to]')) { moHop('<img class="lon" src="' + t.src + '" alt="">'); return; }
-      if (t.closest('[data-tat-ca]')) { moHop('<h3>📰 Tất cả tin</h3>' + tin.map(dongTin).join('')); return; }
+      if (t.closest('[data-to]')) { document.querySelector('#btHop .k').style.removeProperty('--m'); moHop('<img class="lon" src="' + t.src + '" alt="">'); return; }
+      if (t.closest('[data-tat-ca]')) { document.querySelector('#btHop .k').style.removeProperty('--m'); moHop('<h3>📰 Tất cả tin</h3>' + tin.map(dongTin).join('')); return; }
       if ((a = t.closest('[data-tin]'))) { ev.preventDefault(); chiTiet(a.dataset.tin); }
     };
     function chiTiet(id) {
       var x = tin.filter(function (t) { return String(t.id) === id; })[0]; if (!x) return;
-      moHop('<h3>' + e(x.tieu_de) + '</h3><p class="mo">' + (x.ngay ? x.ngay.split('-').reverse().join('/') : '') + (x.nhan ? ' · ' + e(x.nhan) : '') + '</p>'
+      var i = tin.indexOf(x); document.querySelector('#btHop .k').style.setProperty('--m', mauTin(x, i)); moHop('<h3>' + e(x.tieu_de) + '</h3><p class="mo">' + (x.ngay ? x.ngay.split('-').reverse().join('/') : '') + (x.nhan ? ' · ' + e(x.nhan) : '') + '</p>'
         + '<div class="than">' + (x.noi_dung_html && window.gyLocHTML ? window.gyLocHTML(x.noi_dung_html) : e(x.noi_dung || x.tom_tat || '').replace(/\n/g, '<br>')) + '</div>');
     }
     var h = document.getElementById('btHop');
