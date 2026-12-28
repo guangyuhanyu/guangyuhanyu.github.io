@@ -84,6 +84,6 @@
   }
   try {
     fetch(URL, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: '{}' })
-      .then(function (r) { return r.ok ? r.json() : null; }).then(function (c) { if (c && c.le) window.GY_LE = c.le; window.GY_LE_SAN = true; chay(c); }).catch(function () { window.GY_LE_SAN = true; });
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (c) { if (c && c.le) window.GY_LE = c.le; window.GY_LE_SAN = true; window.GY_TC = c || {}; try { dispatchEvent(new CustomEvent('gy-tc', { detail: window.GY_TC })); } catch (er) { } chay(c); }).catch(function () { window.GY_LE_SAN = true; });
   } catch (er) { }
 })();
