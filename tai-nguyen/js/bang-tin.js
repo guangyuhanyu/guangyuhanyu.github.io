@@ -12,7 +12,7 @@
       .sort(function (a, b) { return (b.ghim ? 1 : 0) - (a.ghim ? 1 : 0) || String(b.ngay || '').localeCompare(String(a.ngay || '')); });
   }
   var MAU = ['#425961', '#7F2015', '#2B3F5C', '#2E5B4F', '#5B3D2A', '#4A3956', '#4D5636', '#8A6A12'];
-  function mauTin(t, i) { return /^#[0-9a-f]{6}$/i.test(t.mau || '') ? t.mau : MAU[i % MAU.length]; }
+  function mauTin() { return '#425961'; }
   function dongTin(t, i) {
     var n = t.ngay || '', moi = n && cachNgay(n, homNay()) <= 7;
     var nhan = (t.ghim ? '<span class="nhan ghim">📌 Ghim</span>' : '') + (moi ? '<span class="nhan moi">Mới</span>' : '') + (t.nhan ? '<span class="nhan hsk">' + e(t.nhan) + '</span>' : '');
