@@ -7,7 +7,7 @@
 (function () {
   if (window.__gyChanTrang) return; window.__gyChanTrang = 1;
   var SDT = '0358 840 411', SDT_SO = '0358840411', MAIL = 'guangyuhanyu@gmail.com';
-  var ZALO = 'https://zalo.me/' + SDT_SO;
+  var ZALO = 'https://zalo.me/' + SDT_SO, QR_ZALO = 'https://zaloapp.com/qr/p/vs0t8h8mbf45'; /* mã QR danh thiếp Zalo của Thầy */
   var css = '' +
     'footer.gyf{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#fff!important}' +
     'footer.gyf span{font-size:13.5px;font-weight:500;letter-spacing:.015em;text-shadow:0 1px 2px rgba(0,0,0,.3);-webkit-font-smoothing:antialiased}' +
@@ -64,12 +64,12 @@
     return o;
   }
   function moZalo() {
-    var o = hop('<h3>Nhắn Zalo cho Thầy</h3><p class="p">Quét mã bằng Zalo hoặc camera điện thoại</p>' +
+    var o = hop('<h3>Zalo của Thầy</h3><p class="p">Quét mã bằng Zalo để kết bạn với Thầy</p>' +
       '<div class="qr" aria-label="Mã QR Zalo"></div><div class="v">' + SDT + '</div>' +
       '<div class="n"><a class="c" href="' + ZALO + '" target="_blank" rel="noopener">Mở Zalo</a><button type="button" data-chep>Sao chép số</button></div>');
     o.querySelector('[data-chep]').onclick = function () { chep(SDT_SO, o); };
     napQR().then(function () {
-      var q = window.qrcode(0, 'M'); q.addData(ZALO); q.make();
+      var q = window.qrcode(0, 'M'); q.addData(QR_ZALO); q.make();
       var box = o.querySelector('.qr'); if (!box) return;
       box.innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true }) + '<span class="z">Zalo</span>';
     }).catch(function () { var box = o.querySelector('.qr'); if (box) box.outerHTML = ''; });
