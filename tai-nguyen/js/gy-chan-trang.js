@@ -9,7 +9,7 @@
   var SDT = '0358 840 411', SDT_SO = '0358840411', MAIL = 'guangyuhanyu@gmail.com';
   var ZALO = 'https://zalo.me/' + SDT_SO, QR_ZALO = 'https://zaloapp.com/qr/p/vs0t8h8mbf45'; /* mã QR danh thiếp Zalo của Thầy */
   var css = '' +
-    'footer.gyf{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#fff!important}' +
+    'footer.gyf{position:relative;z-index:2;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#fff!important}' +
     'footer.gyf span{font-size:13.5px;font-weight:500;letter-spacing:.015em;text-shadow:0 1px 2px rgba(0,0,0,.3);-webkit-font-smoothing:antialiased}' +
     '@media print{footer.gyf{color:#333!important}footer.gyf span{text-shadow:none}}' +
     '[data-gy-zalo],[data-gy-mail]{all:unset;cursor:pointer;color:inherit;font:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;border-radius:4px}' +
