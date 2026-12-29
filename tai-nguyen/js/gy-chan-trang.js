@@ -37,8 +37,13 @@
     '#gyCT .n .c{background:#0068ff;border-color:#0068ff;color:#fff}' +
     '#gyCT .n .d{background:#425961;color:#fff}' +
     '#gyCT .ok{min-height:20px;margin-top:8px;font-size:13px;color:#2f6e2b}';
-  var st = document.createElement('style'); st.id = 'gy-chan-trang-css'; st.textContent = css;
-  (document.head || document.documentElement).appendChild(st);
+  var st = null;
+  function datCSS() {
+    if (document.getElementById('gy-chan-trang-css')) return;
+    st = document.createElement('style'); st.id = 'gy-chan-trang-css'; st.textContent = css;
+    (document.head || document.documentElement).appendChild(st);
+  }
+  datCSS();
 
 
   /* biểu tượng thay cho chữ "Zalo" / email */
@@ -50,6 +55,42 @@
     [].forEach.call(document.querySelectorAll('[data-gy-mail]:not([data-ic])'), function (b) { b.setAttribute('data-ic', '1'); b.setAttribute('aria-label', 'Email ' + MAIL); b.innerHTML = IC_MAIL + '<span>' + MAIL + '</span>'; });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gan); else gan();
+
+
+  /* ---------- chân trang cho trang bài (q1–q6, h1–h4): tự gắn nếu trang chưa có ---------- */
+  var MAU_BO = {
+    q1: { toi: '28,66,86' }, q2: { toi: '10,64,79' }, q3: { toi: '111,37,55' }, q4: { toi: '35,79,69' }, q5: { toi: '67,54,104' }, q6: { toi: '94,60,12' },
+    h1: { soft: '#FCE6DD', line: '#F3C3B4', d: '#C4533E' }, h2: { soft: '#E2EEEA', line: '#B9D3CB', d: '#2F6B60' },
+    h3: { soft: '#EDF1F7', line: '#A3BBDB', d: '#2C3E60' }, h4: { soft: '#FCEEF2', line: '#EDC3CF', d: '#8E4E63' }
+  };
+  function ganChanTrangBai() {
+    var seg = location.pathname.split('/').filter(Boolean), bo = (seg[0] || '').toLowerCase(), trang = seg[seg.length - 1] || '';
+    if (!MAU_BO[bo] || !/\.html$/i.test(trang) || /^index\.html$/i.test(trang) || seg.length < 2) return;
+    if (!document.body || document.getElementById('gy-data') || document.getElementById('gy-payload')) return;   /* màn hình nhập mã */
+    if (document.querySelector('footer.gyf, footer.gyf-bai')) return;
+    if (/\bemb\b/.test(document.documentElement.className)) return;                                           /* trang nhúng trong khung */
+    var m = MAU_BO[bo], logo = m.toi ? 'logo-ngang-trang.png' : 'logo-ngang-k2-sang.png';
+    var f = document.createElement('footer'); f.className = 'gyf-bai' + (m.toi ? ' toi' : ' sang');
+    f.style.setProperty('--gyb-rgb', m.toi || '0,0,0'); if (!m.toi) { f.style.setProperty('--gyb-soft', m.soft); f.style.setProperty('--gyb-line', m.line); f.style.setProperty('--gyb-d', m.d); }
+    f.innerHTML = '<div class="gyf-in"><a href="https://guangyuhanyu.github.io/' + bo + '/" title="Về danh sách bài"><img src="https://guangyuhanyu.github.io/tai-nguyen/anh/' + logo + '" alt="Guangyu Hanyu" width="131" height="44"></a>' +
+      '<span><button type="button" data-gy-mail>guangyuhanyu@gmail.com</button> · <button type="button" data-gy-zalo>Zalo 0358 840 411</button> · © Guangyu Hanyu</span></div>';
+    document.body.appendChild(f); gan();
+  }
+  css += 'footer.gyf-bai{position:relative;z-index:2;clear:both;flex:0 0 100%;width:100%;box-sizing:border-box;margin:36px 0 0;font:500 14px/1.5 "Be Vietnam Pro",system-ui,sans-serif}' +
+    'footer.gyf-bai .gyf-in{max-width:1180px;margin:0 auto;padding:30px 24px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}' +
+    'footer.gyf-bai img{height:44px;width:auto;display:block}' +
+    'footer.gyf-bai.toi{color:#fff;background:linear-gradient(180deg,rgba(var(--gyb-rgb),0) 0%,rgba(var(--gyb-rgb),.82) 34%,rgba(var(--gyb-rgb),.94) 100%)}' +
+    'footer.gyf-bai.toi span{text-shadow:0 1px 2px rgba(0,0,0,.3)}' +
+    'footer.gyf-bai.sang{color:var(--gyb-d);border-top:1px solid var(--gyb-line);background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--gyb-soft) 42%,var(--gyb-soft) 100%)}' +
+    'body.present footer.gyf-bai,html.gy-trinh-chieu footer.gyf-bai{display:none}' +
+    '@media(max-width:560px){footer.gyf-bai .gyf-in{justify-content:center;text-align:center;padding:24px 14px 16px}footer.gyf-bai span{font-size:12.5px}}' +
+    '@media print{footer.gyf-bai{display:none}}';
+  if (st) st.textContent = css;
+  function canh() { try { datCSS(); batBam(); gan(); ganChanTrangBai(); } catch (x) { } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', canh); else canh();
+  /* trang bài khoá được viết lại cả trang sau khi giải mã → kiểm tra lại vài lần */
+  var lan = 0, hen = setInterval(function () { canh(); if (++lan > 60) clearInterval(hen); }, 1500);
+  window.__gyChanTrangInit = canh;
 
   var qrLib = null;
   function napQR() {
@@ -95,8 +136,12 @@
       '<div class="n"><a class="d" href="mailto:' + MAIL + '">Soạn email</a><button type="button" data-chep>Sao chép</button></div>');
     o.querySelector('[data-chep]').onclick = function () { chep(MAIL, o); };
   }
-  document.addEventListener('click', function (e) {
-    var z = e.target.closest && e.target.closest('[data-gy-zalo]'), m = e.target.closest && e.target.closest('[data-gy-mail]');
-    if (z) { e.preventDefault(); moZalo(); } else if (m) { e.preventDefault(); moMail(); }
-  });
+  function batBam() {
+    if (document.__gyCTbam) return; document.__gyCTbam = 1;
+    document.addEventListener('click', function (e) {
+      var z = e.target.closest && e.target.closest('[data-gy-zalo]'), m = e.target.closest && e.target.closest('[data-gy-mail]');
+      if (z) { e.preventDefault(); moZalo(); } else if (m) { e.preventDefault(); moMail(); }
+    });
+  }
+  batBam();
 })();
