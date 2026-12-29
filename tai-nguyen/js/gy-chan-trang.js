@@ -1,0 +1,84 @@
+/* =========================================================
+   Guangyu Hanyu · Chân trang dùng chung (q1–q6, h1–h4)
+   · Bấm số Zalo  → hộp có mã QR Zalo + số điện thoại + nút Mở Zalo / Sao chép
+   · Bấm email    → hộp có địa chỉ email + nút Soạn email / Sao chép
+   Gắn vào phần tử có data-gy-zalo / data-gy-mail.
+   ========================================================= */
+(function () {
+  if (window.__gyChanTrang) return; window.__gyChanTrang = 1;
+  var SDT = '0358 840 411', SDT_SO = '0358840411', MAIL = 'guangyuhanyu@gmail.com';
+  var ZALO = 'https://zalo.me/' + SDT_SO;
+  var css = '' +
+    '[data-gy-zalo],[data-gy-mail]{all:unset;cursor:pointer;color:inherit;font:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;border-radius:4px}' +
+    '[data-gy-zalo]:hover,[data-gy-mail]:hover{text-decoration-style:solid}' +
+    '[data-gy-zalo]:focus-visible,[data-gy-mail]:focus-visible{outline:2px solid currentColor;outline-offset:2px}' +
+    '#gyCT{position:fixed;inset:0;z-index:2147480700;background:rgba(20,32,38,.45);display:flex;align-items:center;justify-content:center;padding:16px;animation:gyCTi .15s ease}' +
+    '@keyframes gyCTi{from{opacity:0}to{opacity:1}}' +
+    '#gyCT .h{position:relative;width:min(340px,100%);background:#FBF8F2;border-radius:20px;padding:24px 22px 20px;text-align:center;box-shadow:0 16px 44px rgba(0,0,0,.28);font:15px/1.5 "Be Vietnam Pro",system-ui,-apple-system,sans-serif;color:#24383f}' +
+    '#gyCT .h::before{content:"";position:absolute;inset:7px;border-radius:15px;border:1px solid rgba(200,163,58,.5);pointer-events:none}' +
+    '#gyCT .x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#6b7b80;font-size:20px;cursor:pointer;z-index:1}' +
+    '#gyCT .x:hover{background:#eee8da}' +
+    '#gyCT h3{margin:0 0 2px;font:700 19px "Lora",Georgia,serif;color:#425961}' +
+    '#gyCT .p{margin:0 0 14px;color:#6b7b80;font-size:13.5px}' +
+    '#gyCT .qr{width:210px;height:210px;margin:0 auto 12px;padding:10px;background:#fff;border-radius:14px;border:1.5px solid #e2d3ae;position:relative;box-sizing:border-box}' +
+    '#gyCT .qr img,#gyCT .qr svg{width:100%;height:100%;display:block;image-rendering:pixelated}' +
+    '#gyCT .qr .z{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:10px;background:#0068ff;color:#fff;font:800 13px/40px "Be Vietnam Pro",sans-serif;box-shadow:0 0 0 4px #fff}' +
+    '#gyCT .v{font:700 22px/1.3 "Be Vietnam Pro",sans-serif;color:#5E1F0B;letter-spacing:.02em;margin:2px 0 14px;word-break:break-all;-webkit-user-select:all;user-select:all}' +
+    '#gyCT .v.m{font-size:17px}' +
+    '#gyCT .n{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}' +
+    '#gyCT .n a,#gyCT .n button{flex:1 1 120px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid #425961;background:#fff;color:#425961;font:600 14px "Be Vietnam Pro",sans-serif;text-decoration:none;cursor:pointer}' +
+    '#gyCT .n .c{background:#0068ff;border-color:#0068ff;color:#fff}' +
+    '#gyCT .n .d{background:#425961;color:#fff}' +
+    '#gyCT .ok{min-height:20px;margin-top:8px;font-size:13px;color:#2f6e2b}';
+  var st = document.createElement('style'); st.id = 'gy-chan-trang-css'; st.textContent = css;
+  (document.head || document.documentElement).appendChild(st);
+
+  var qrLib = null;
+  function napQR() {
+    if (window.qrcode) return Promise.resolve();
+    if (qrLib) return qrLib;
+    qrLib = new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = 'https://guangyuhanyu.github.io/vendor/qrcode.js';
+      s.onload = ok; s.onerror = no; document.head.appendChild(s);
+    });
+    return qrLib;
+  }
+  function dong() { var o = document.getElementById('gyCT'); if (o) o.remove(); document.removeEventListener('keydown', phim); }
+  function phim(e) { if (e.key === 'Escape') dong(); }
+  function chep(t, o) {
+    var xong = function () { var k = o.querySelector('.ok'); if (k) k.textContent = 'Đã sao chép ✓'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(xong, function () { cu(t); xong(); });
+    else { cu(t); xong(); }
+  }
+  function cu(t) { var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) { } a.remove(); }
+  function hop(html) {
+    dong();
+    var o = document.createElement('div'); o.id = 'gyCT'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
+    o.innerHTML = '<div class="h"><button type="button" class="x" aria-label="Đóng">✕</button>' + html + '<div class="ok" aria-live="polite"></div></div>';
+    o.addEventListener('click', function (e) { if (e.target === o || e.target.closest('.x')) dong(); });
+    document.body.appendChild(o); document.addEventListener('keydown', phim);
+    var b = o.querySelector('.x'); if (b) b.focus();
+    return o;
+  }
+  function moZalo() {
+    var o = hop('<h3>Nhắn Zalo cho Thầy</h3><p class="p">Quét mã bằng Zalo hoặc camera điện thoại</p>' +
+      '<div class="qr" aria-label="Mã QR Zalo"></div><div class="v">' + SDT + '</div>' +
+      '<div class="n"><a class="c" href="' + ZALO + '" target="_blank" rel="noopener">Mở Zalo</a><button type="button" data-chep>Sao chép số</button></div>');
+    o.querySelector('[data-chep]').onclick = function () { chep(SDT_SO, o); };
+    napQR().then(function () {
+      var q = window.qrcode(0, 'M'); q.addData(ZALO); q.make();
+      var box = o.querySelector('.qr'); if (!box) return;
+      box.innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true }) + '<span class="z">Zalo</span>';
+    }).catch(function () { var box = o.querySelector('.qr'); if (box) box.outerHTML = ''; });
+  }
+  function moMail() {
+    var o = hop('<h3>Gửi email cho Thầy</h3><p class="p">Anh/chị/bạn có thể gửi câu hỏi, bài tập hoặc góp ý qua địa chỉ này</p>' +
+      '<div class="v m">' + MAIL + '</div>' +
+      '<div class="n"><a class="d" href="mailto:' + MAIL + '">Soạn email</a><button type="button" data-chep>Sao chép</button></div>');
+    o.querySelector('[data-chep]').onclick = function () { chep(MAIL, o); };
+  }
+  document.addEventListener('click', function (e) {
+    var z = e.target.closest && e.target.closest('[data-gy-zalo]'), m = e.target.closest && e.target.closest('[data-gy-mail]');
+    if (z) { e.preventDefault(); moZalo(); } else if (m) { e.preventDefault(); moMail(); }
+  });
+})();
