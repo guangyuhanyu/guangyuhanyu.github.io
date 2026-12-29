@@ -21,11 +21,11 @@ var CSS=[
 '.gyInkL svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}',
 '.gyNotes{position:absolute;left:0;top:0;width:100%;height:100%}',
 '.gyNote{position:absolute;pointer-events:none}',
-'html:not(.gyAct) .gyNote,html.gyT-tx .gyNote{pointer-events:auto;cursor:move;touch-action:none}html .gyNote.ed{cursor:text}','html:not(.gyAct) .gyNote:hover .gyNt,html:not(.gyAct) .gyNote.py:hover .gyNr,html.gyT-tx .gyNote:hover .gyNt,html.gyT-tx .gyNote.py:hover .gyNr{outline:1px dashed rgba(73,113,126,.5);outline-offset:2px}','.gyNote.drag{opacity:.85}.gyNote.drag .gyNt,.gyNote.drag .gyNr{box-shadow:0 0 0 2px #2a5d76!important}','.gyNote.ed{visibility:hidden}','.gyNh .mv{display:none!important}','.gyStp{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}',
+'html:not(.gyAct) .gyNote,html.gyT-tx .gyNote{pointer-events:auto;cursor:move;touch-action:none}html .gyNote.ed{cursor:text}','html:not(.gyAct) .gyNote:hover .gyNt,html:not(.gyAct) .gyNote.gyPy:hover .gyNr,html.gyT-tx .gyNote:hover .gyNt,html.gyT-tx .gyNote.gyPy:hover .gyNr{outline:1px dashed rgba(73,113,126,.5);outline-offset:2px}','.gyNote.drag{opacity:.85}.gyNote.drag .gyNt,.gyNote.drag .gyNr{box-shadow:0 0 0 2px #2a5d76!important}','.gyNote.ed{visibility:hidden}','.gyNh .mv{display:none!important}','.gyStp{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}',
 '.gyNt,.gyNr{font-family:\"LXGW WenKai\",\"Kaiti SC\",\"STKaiti\",\"KaiTi\",\"楷体\",\"Noto Serif SC\",\"Songti SC\",serif;font-weight:400;white-space:pre;padding:0 2px;border-radius:4px}',
 '.gyNt{line-height:1.3;outline:none}',
 '.gyNr{display:none;line-height:1.15}.gyNr .gyL{display:block;white-space:nowrap}.gyNr .gyR{display:inline-flex!important;flex-direction:column!important;align-items:center;vertical-align:bottom;margin:0 .04em}.gyNr .gyR i{display:block!important;visibility:visible!important;font:400 .46em/1.25 "Be Vietnam Pro",Andika,system-ui,sans-serif!important;font-style:normal!important;letter-spacing:0;opacity:.95;white-space:nowrap}.gyNr .gyR b{display:block;font-weight:400}.gyNr .gyC{vertical-align:bottom}',
-'.gyNote.py:not(.ed) .gyNt{display:none}.gyNote.py:not(.ed) .gyNr{display:block}',
+'.gyNote.gyPy:not(.ed) .gyNt{display:none}.gyNote.gyPy:not(.ed) .gyNr{display:block}',
 '#gyEd{position:fixed;z-index:2147482400;display:none;min-width:.6em;min-height:1.3em;line-height:1.3;padding:0 2px;white-space:pre;outline:1.5px dashed rgba(207,61,47,.7);outline-offset:3px;background:rgba(255,253,248,.55);font-family:\"LXGW WenKai\",\"Kaiti SC\",\"STKaiti\",\"KaiTi\",\"楷体\",\"Noto Serif SC\",\"Songti SC\",serif;font-weight:400;cursor:text;-webkit-user-select:text;user-select:text;caret-color:#CF3D2F}',
 '.gyNh{position:absolute;left:-4px;top:-30px;display:flex;gap:4px;padding:2px 4px 10px 4px;visibility:hidden;transition:visibility 0s .5s}',
 'html.gyT-tx .gyNote:hover .gyNh,html:not(.gyAct) .gyNote:hover .gyNh{visibility:visible;transition-delay:0s}.gyNote.ed .gyNh{visibility:hidden!important}',
@@ -387,7 +387,7 @@ function setMode(m){imeMode=m;try{localStorage.setItem('gy-ime-mode',m);}catch(e
 function pickC(i){var c=icands[i];if(!c)return;GYIME.learn(c.w);insT(c.w);ib=ib.slice(c.used).replace(/^'+/,'');icp=0;updIme();}
 function doneNote(){commitEd();escT=0;}
 function focusEd(){if(!EDN)return;edTs=Date.now();edX=window.scrollX;edY=window.scrollY;try{gyEd.focus({preventScroll:true});}catch(_){gyEd.focus();}try{var r=document.createRange();r.selectNodeContents(gyEd);r.collapse(false);var sl=getSelection();sl.removeAllRanges();sl.addRange(r);}catch(_){}}
-function placeEd(){if(!EDN)return;var n=EDN.n,w=n.el,z=zOf(EDN.s),t=w.querySelector('.gyNt');w.classList.add('ed');w.classList.remove('py');
+function placeEd(){if(!EDN)return;var n=EDN.n,w=n.el,z=zOf(EDN.s),t=w.querySelector('.gyNt');w.classList.add('ed');w.classList.remove('gyPy');
  var r=t.getBoundingClientRect();gyEd.style.fontSize=(n.f*z)+'px';gyEd.style.color=n.c;gyEd.style.left=r.left+'px';gyEd.style.top=r.top+'px';gyEd.style.padding='0 '+(2*z)+'px';}
 function openEd(n,s,isNew){if(EDN)commitEd();selNote(null);loadIme();EDN={n:n,s:s,isNew:!!isNew};gyEd.textContent=n.t||'';gyEd.style.display='block';placeEd();ib='';updIme();focusEd();setTimeout(focusEd,0);posMode();}
 function commitEd(){if(!EDN)return;var E=EDN;EDN=null;ib='';updIme();imeM.style.display='none';
@@ -522,8 +522,8 @@ function toPy(text){
  return out;
 }
 function esc(x){return x.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
-function rubyNote(n){var w=n.el;if(!w)return;var rb=w.querySelector('.gyNr');if(!NPY||!PYD){w.classList.remove('py');return;}
- rb.innerHTML=(n.t||'').split('\n').map(function(line){return '<span class="gyL">'+(toPy(line).map(function(o){return o.p?'<span class="gyR"><i>'+o.p+'</i><b>'+esc(o.c)+'</b></span>':'<span class="gyC">'+(o.c===' '?'&nbsp;':esc(o.c))+'</span>';}).join('')||'&nbsp;')+'</span>';}).join('');w.classList.add('py');}
+function rubyNote(n){var w=n.el;if(!w)return;var rb=w.querySelector('.gyNr');if(!NPY||!PYD){w.classList.remove('gyPy');return;}
+ rb.innerHTML=(n.t||'').split('\n').map(function(line){return '<span class="gyL">'+(toPy(line).map(function(o){return o.p?'<span class="gyR"><i>'+o.p+'</i><b>'+esc(o.c)+'</b></span>':'<span class="gyC">'+(o.c===' '?'&nbsp;':esc(o.c))+'</span>';}).join('')||'&nbsp;')+'</span>';}).join('');w.classList.add('gyPy');}
 function allNotes(){var a=[];SURF.forEach(function(s){a=a.concat(s.N);});return a;}
 function toggleNotePy(){
  if(NPY){NPY=false;allNotes().forEach(rubyNote);say('Ẩn pinyin trên chữ Thầy gõ');return;}
