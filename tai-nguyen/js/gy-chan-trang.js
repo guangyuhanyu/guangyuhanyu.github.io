@@ -17,7 +17,7 @@
     '[data-gy-zalo][data-ic],[data-gy-mail][data-ic]{display:inline-flex!important;align-items:center;gap:6px;text-decoration:none!important;vertical-align:middle}' +
     '[data-ic]>span{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}' +
     '[data-ic]:hover>span{text-decoration-style:solid}' +
-    '.gy-ic{width:1.7em;height:1.7em;flex:none;display:block;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.18)}' +
+    '.gy-ic{width:1.6em;height:1.6em;flex:none;display:block;background:none;box-shadow:none}' +
     '[data-gy-zalo]:focus-visible,[data-gy-mail]:focus-visible{outline:2px solid currentColor;outline-offset:2px}' +
     '#gyCT{position:fixed;inset:0;z-index:2147480700;background:rgba(20,32,38,.45);display:flex;align-items:center;justify-content:center;padding:16px;animation:gyCTi .15s ease}' +
     '@keyframes gyCTi{from{opacity:0}to{opacity:1}}' +
@@ -42,8 +42,8 @@
 
 
   /* biểu tượng thay cho chữ "Zalo" / email */
-  var IC_ZALO = '<svg class="gy-ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0068FF"/><text x="12" y="15.2" text-anchor="middle" font-family="Be Vietnam Pro,Arial,sans-serif" font-size="7.4" font-weight="800" fill="#fff">Zalo</text></svg>';
-  var IC_MAIL = '<svg class="gy-ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#CF3D2F"/><path d="M5.5 7.5h13v9h-13z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.8 7.9 12 12.6l6.2-4.7" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  var IC_ZALO = '<svg class="gy-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.2h14a2.8 2.8 0 0 1 2.8 2.8v8.4a2.8 2.8 0 0 1-2.8 2.8h-7.2l-4.6 3.4v-3.4H5a2.8 2.8 0 0 1-2.8-2.8V7A2.8 2.8 0 0 1 5 4.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><text x="12" y="13.6" text-anchor="middle" font-family="Be Vietnam Pro,Arial,sans-serif" font-size="6.4" font-weight="800" fill="currentColor">Zalo</text></svg>';
+  var IC_MAIL = '<svg class="gy-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.8 7 12 13l8.2-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>';
   window.GY_IC = { zalo: IC_ZALO, mail: IC_MAIL };
   function gan() {
     [].forEach.call(document.querySelectorAll('[data-gy-zalo]:not([data-ic])'), function (b) { b.setAttribute('data-ic', '1'); b.setAttribute('aria-label', 'Zalo ' + SDT); b.innerHTML = IC_ZALO + '<span>' + SDT + '</span>'; });
