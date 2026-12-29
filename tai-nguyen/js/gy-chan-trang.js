@@ -131,7 +131,8 @@
     '#gyChao .c3 small{color:#7a888b;font-size:12px}' +
     '#gyChao.trong{flex:1 0 100%;width:100%;background:none;border:0;border-bottom:1px dashed rgba(0,0,0,.14);border-radius:0;padding:0 0 10px;margin:0 0 12px}' +
     '@media(max-width:560px){#gyChao{padding:10px 12px}#gyChao.trong{padding:0 0 10px}#gyChao .c1{font-size:18px}}' +
-    '@media print{#gyChao{display:none}}';
+    '@media print{#gyChao{display:none}}' +
+    '.gyXemO a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}.gyXemO .gyXemT{display:inline-block;text-decoration:none;font-weight:600;font-size:.9em;padding:2px 10px;border-radius:999px;background:var(--gyc-d,#5E1F0B);color:#fff;margin-left:4px}.gyXemO small{opacity:.7;font-size:.85em}';
   var MAU_CHU = { q1: '#1C4256', q2: '#0A404F', q3: '#6F2537', q4: '#234F45', q5: '#433668', q6: '#5E3C0C', h1: '#C4533E', h2: '#2F6B60', h3: '#2C3E60', h4: '#8E4E63' };
   function chaoHV() {
     var seg = location.pathname.split('/').filter(Boolean), bo = (seg[0] || '').toLowerCase();
@@ -140,6 +141,7 @@
       ngoai = document.getElementById('member');
     if (!trong && !ngoai) return;
     var el = document.getElementById('gyChao');
+    document.documentElement.style.setProperty('--gyc-d', MAU_CHU[bo]);
     if (!el) { el = document.createElement('div'); el.id = 'gyChao'; el.setAttribute('aria-live', 'polite'); el.style.setProperty('--gyc-d', MAU_CHU[bo]); }
     if (trong) {
       el.className = 'trong';
@@ -147,6 +149,7 @@
       if (trong.firstChild !== el) trong.insertBefore(el, trong.firstChild);
       if (!trong.__gyQS && window.MutationObserver) { trong.__gyQS = 1; new MutationObserver(function () { if (el.parentNode !== trong) trong.insertBefore(el, trong.firstChild); }).observe(trong, { childList: true }); }
     } else if (el.nextElementSibling !== ngoai) ngoai.parentNode.insertBefore(el, ngoai);
+    if (ngoai && !ngoai.__gyQS && window.MutationObserver) { ngoai.__gyQS = 1; new MutationObserver(function () { if (ngoai.querySelector('.gyXemO:empty')) chaoHV(); }).observe(ngoai, { childList: true }); }
     var ten = ''; try { var s = window.GY && GY.session && GY.session(); if (s && s.name) ten = String(s.name).trim(); } catch (e) { }
     var h = new Date().getHours(), b = BUOI[4];
     for (var i = 0; i < BUOI.length; i++) if ((h >= BUOI[i][0] && h < BUOI[i][1]) || (i === 4 && h < 5)) { b = BUOI[i]; break; }
@@ -154,7 +157,12 @@
     var vi = b[4] + (ten && i !== 4 ? ', ' + esc(ten) : '') + (i === 4 ? '' : '!');
     if (i === 4) { zh = b[2] + (ten ? '，' + esc(ten) : '') + '，早点儿休息吧！'; }
     var html = '<div class="c1">' + zh + '</div><div class="c2"><i>' + b[3] + (i === 4 ? ', zǎo diǎnr xiūxi ba' : '') + '</i> · ' + vi + '</div>';
-    var x = docXem()[bo];
+    var x = docXem()[bo], o = document.querySelector('.gyXemO');
+    if (o) {   /* h1–h4: bài đang xem hiện ngay trong dòng "Xin chào …" */
+      var oh = x && x.u ? ' · Lần trước bạn đang xem: <a href="' + esc(x.u) + '">' + esc(x.t) + '</a> <a class="gyXemT" href="' + esc(x.u) + '">Xem tiếp →</a> <small>(' + luc(x.ts) + ')</small>' : '';
+      if (o.__h !== oh) { o.innerHTML = oh; o.__h = oh; }
+      x = null;
+    }
     if (x && x.u) html += '<div class="c3"><span>📖 Buổi trước bạn đang xem:</span><a href="' + esc(x.u) + '">' + esc(x.t) + '</a><a class="tiep" href="' + esc(x.u) + '">Xem tiếp →</a><small>' + luc(x.ts) + '</small></div>';
     if (el.__h !== html) { el.innerHTML = html; el.__h = html; }
   }
