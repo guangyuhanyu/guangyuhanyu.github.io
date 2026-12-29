@@ -63,18 +63,43 @@
     h1: { soft: '#FCE6DD', line: '#F3C3B4', d: '#C4533E' }, h2: { soft: '#E2EEEA', line: '#B9D3CB', d: '#2F6B60' },
     h3: { soft: '#EDF1F7', line: '#A3BBDB', d: '#2C3E60' }, h4: { soft: '#FCEEF2', line: '#EDC3CF', d: '#8E4E63' }
   };
+  function taoChanTrang(bo, d) {
+    var m = MAU_BO[bo], logo = m.toi ? 'logo-ngang-trang.png' : 'logo-ngang-k2-sang.png';
+    var f = d.createElement('footer'); f.className = 'gyf-bai' + (m.toi ? ' toi' : ' sang');
+    f.style.setProperty('--gyb-rgb', m.toi || '0,0,0'); if (!m.toi) { f.style.setProperty('--gyb-soft', m.soft); f.style.setProperty('--gyb-line', m.line); f.style.setProperty('--gyb-d', m.d); }
+    f.innerHTML = '<div class="gyf-in"><a href="https://guangyuhanyu.github.io/' + bo + '/" title="Về danh sách bài"><img src="https://guangyuhanyu.github.io/tai-nguyen/anh/' + logo + '" alt="Guangyu Hanyu" width="131" height="44"></a>' +
+      '<span><button type="button" data-gy-mail>guangyuhanyu@gmail.com</button> · <button type="button" data-gy-zalo>Zalo 0358 840 411</button> · © Guangyu Hanyu</span></div>';
+    return f;
+  }
+  function anCu(d) {   /* ẩn dòng "Liên hệ Zalo … (Thầy Vy)" kiểu cũ khi đã có chân trang mới */
+    [].forEach.call(d.querySelectorAll('footer:not(.gyf):not(.gyf-bai)'), function (f) { if (/Liên hệ Zalo/.test(f.textContent) && f.textContent.length < 80) f.style.display = 'none'; });
+    [].forEach.call(d.querySelectorAll('p,div,span'), function (e) { if (e.children.length < 2 && /^Liên hệ Zalo\s*[\d\s]+\(Thầy Vy\)$/.test((e.textContent || '').trim())) e.style.display = 'none'; });
+  }
+  function ganKhung() {   /* khung "Học từ vựng" / "Ôn từ vựng" mở trong trang bài: dùng chân trang giống bên ngoài */
+    var seg = location.pathname.split('/').filter(Boolean), bo = (seg[0] || '').toLowerCase();
+    if (!MAU_BO[bo]) return;
+    [].forEach.call(document.querySelectorAll('.gy-ov iframe, .fov iframe, .bai-xem iframe'), function (fr) {
+      if (!fr.__gyL) { fr.__gyL = 1; fr.addEventListener('load', function () { setTimeout(ganKhung, 30); }); }
+      var d; try { d = fr.contentDocument; } catch (e) { return; }
+      if (!d || !d.body || d.readyState === 'loading' || d.querySelector('footer.gyf-bai')) return;
+      if (!d.querySelector('h1,h2,.lesson,main') || d.body.scrollHeight < 300) return;
+      var st = d.createElement('style'); st.textContent = css; (d.head || d.documentElement).appendChild(st);
+      var ft = taoChanTrang(bo, d); ft.querySelector('a').target = '_top'; d.body.appendChild(ft); anCu(d);
+      [].forEach.call(d.querySelectorAll('[data-gy-zalo]:not([data-ic])'), function (b) { b.setAttribute('data-ic', '1'); b.innerHTML = IC_ZALO + '<span>' + SDT + '</span>'; });
+      [].forEach.call(d.querySelectorAll('[data-gy-mail]:not([data-ic])'), function (b) { b.setAttribute('data-ic', '1'); b.innerHTML = IC_MAIL + '<span>' + MAIL + '</span>'; });
+      d.addEventListener('click', function (e) {
+        var z = e.target.closest && e.target.closest('[data-gy-zalo]'), m = e.target.closest && e.target.closest('[data-gy-mail]');
+        if (z) { e.preventDefault(); moZalo(); } else if (m) { e.preventDefault(); moMail(); }
+      });
+    });
+  }
   function ganChanTrangBai() {
     var seg = location.pathname.split('/').filter(Boolean), bo = (seg[0] || '').toLowerCase(), trang = seg[seg.length - 1] || '';
     if (!MAU_BO[bo] || !/\.html$/i.test(trang) || /^index\.html$/i.test(trang) || seg.length < 2) return;
     if (!document.body || document.getElementById('gy-data') || document.getElementById('gy-payload')) return;   /* màn hình nhập mã */
     if (document.querySelector('footer.gyf, footer.gyf-bai')) return;
     if (/\bemb\b/.test(document.documentElement.className)) return;                                           /* trang nhúng trong khung */
-    var m = MAU_BO[bo], logo = m.toi ? 'logo-ngang-trang.png' : 'logo-ngang-k2-sang.png';
-    var f = document.createElement('footer'); f.className = 'gyf-bai' + (m.toi ? ' toi' : ' sang');
-    f.style.setProperty('--gyb-rgb', m.toi || '0,0,0'); if (!m.toi) { f.style.setProperty('--gyb-soft', m.soft); f.style.setProperty('--gyb-line', m.line); f.style.setProperty('--gyb-d', m.d); }
-    f.innerHTML = '<div class="gyf-in"><a href="https://guangyuhanyu.github.io/' + bo + '/" title="Về danh sách bài"><img src="https://guangyuhanyu.github.io/tai-nguyen/anh/' + logo + '" alt="Guangyu Hanyu" width="131" height="44"></a>' +
-      '<span><button type="button" data-gy-mail>guangyuhanyu@gmail.com</button> · <button type="button" data-gy-zalo>Zalo 0358 840 411</button> · © Guangyu Hanyu</span></div>';
-    document.body.appendChild(f); gan();
+    document.body.appendChild(taoChanTrang(bo, document)); gan(); anCu(document);
   }
   css += 'footer.gyf-bai{position:relative;z-index:2;clear:both;flex:0 0 100%;width:100%;box-sizing:border-box;margin:36px 0 0;font:500 14px/1.5 "Be Vietnam Pro",system-ui,sans-serif}' +
     'footer.gyf-bai .gyf-in{max-width:1180px;margin:0 auto;padding:30px 24px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}' +
@@ -234,11 +259,12 @@
     addEventListener('scroll', snSpy, { passive: true }); snSpy();
   }
   if (st) st.textContent = css;
-  function canh() { try { datCSS(); batBam(); gan(); ganChanTrangBai(); } catch (x) { } try { ghiBai(); chaoHV(); } catch (x) { } try { mucLucHV(); } catch (x) { } }
+  function canh() { try { datCSS(); batBam(); gan(); ganChanTrangBai(); } catch (x) { } try { ghiBai(); chaoHV(); } catch (x) { } try { mucLucHV(); } catch (x) { } try { ganKhung(); if (document.querySelector('footer.gyf-bai')) anCu(document); } catch (x) { } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', canh); else canh();
   /* trang bài khoá được viết lại cả trang sau khi giải mã → kiểm tra lại vài lần */
   var lan = 0, hen = setInterval(function () { canh(); if (++lan > 60) clearInterval(hen); }, 1500);
   window.__gyChanTrangInit = canh;
+  try { new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length) { try { ganKhung(); } catch (x) { } break; } }).observe(document.documentElement, { childList: true, subtree: true }); } catch (x) { }
   window.addEventListener('pageshow', canh); document.addEventListener('visibilitychange', function () { if (!document.hidden) canh(); });
 
   var qrLib = null;
