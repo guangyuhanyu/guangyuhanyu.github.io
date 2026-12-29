@@ -6,7 +6,7 @@
    Chỉ máy đã đăng nhập web quản lý (localStorage 'gyq_auth', cùng trang guangyuhanyu.github.io) mới thấy nút ✏️.
    ========================================================= */
 /* chân trang (Zalo, email) cho mọi trang bài */
-(function(){try{if(window.__gyChanTrangInit){window.__gyChanTrangInit();return;}if(document.getElementById('gy-chan-trang-js'))return;var s=document.createElement('script');s.id='gy-chan-trang-js';s.src='https://guangyuhanyu.github.io/tai-nguyen/js/gy-chan-trang.js?v=7';s.defer=true;(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+(function(){try{if(window.__gyChanTrangInit){window.__gyChanTrangInit();return;}if(document.getElementById('gy-chan-trang-js'))return;var s=document.createElement('script');s.id='gy-chan-trang-js';s.src='https://guangyuhanyu.github.io/tai-nguyen/js/gy-chan-trang.js?v=8';s.defer=true;(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 (function () {
   if (document.getElementById('code') && document.getElementById('go')) return;          // màn hình nhập mã (bài chưa mở khoá)
   if (document.getElementById('gy-thay-goc')) return;                                      // đã chạy trên trang này
