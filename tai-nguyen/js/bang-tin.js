@@ -9,7 +9,7 @@
   function cachNgay(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 864e5); }
   function sapXep(ds) {
     return ds.filter(function (t) { return t && t.bat !== false && t.tieu_de; })
-      .sort(function (a, b) { return (b.ghim ? 1 : 0) - (a.ghim ? 1 : 0) || String(b.ngay || '').localeCompare(String(a.ngay || '')); });
+      .map(function (t, i) { return [t, i]; }).sort(function (a, b) { return (b[0].ghim ? 1 : 0) - (a[0].ghim ? 1 : 0) || a[1] - b[1]; }).map(function (x) { return x[0]; });
   }
   var MAU = ['#425961', '#7F2015', '#2B3F5C', '#2E5B4F', '#5B3D2A', '#4A3956', '#4D5636', '#8A6A12'];
   function mauTin() { return '#425961'; }
