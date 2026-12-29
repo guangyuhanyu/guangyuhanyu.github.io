@@ -85,12 +85,86 @@
     'body.present footer.gyf-bai,html.gy-trinh-chieu footer.gyf-bai{display:none}' +
     '@media(max-width:560px){footer.gyf-bai .gyf-in{justify-content:center;text-align:center;padding:24px 14px 16px}footer.gyf-bai span{font-size:12.5px}}' +
     '@media print{footer.gyf-bai{display:none}}';
+  /* ---------- lời chào theo buổi + "buổi trước bạn đang xem" (trang chủ q1–q6, h1–h4) ---------- */
+  var KHOA_XEM = 'gy-xem';
+  function docXem() { try { return JSON.parse(localStorage.getItem(KHOA_XEM) || '{}') || {}; } catch (e) { return {}; } }
+  function tenBai(trang) {
+    var t = (document.title || '').replace(/\s*[–—-]\s*Tiếng Trung cùng Guangyu Laoshi\s*$/, '').replace(/\s*·\s*Guangyu Hanyu\s*$/, '').trim();
+    var m = trang.match(/Bai[-_]?(\d+)/i);
+    t = t.replace(/^第\s*(\d+)\s*课\s*[：:·]?\s*/, 'Bài $1 · ').replace(/\s*·\s*$/, '');
+    if (m && !/Bài\s*\d+/.test(t)) t = 'Bài ' + m[1] + (t ? ' · ' + t : '');
+    return t || trang.replace(/\.html$/i, '');
+  }
+  function ghiBai() {   /* trang bài đã mở khoá: nhớ lại bài đang xem của bộ sách này */
+    var seg = location.pathname.split('/').filter(Boolean), bo = (seg[0] || '').toLowerCase(), trang = seg[seg.length - 1] || '';
+    if (!MAU_BO[bo] || !/\.html$/i.test(trang) || /^index\.html$/i.test(trang) || seg.length < 2) return;
+    if (!document.body || document.getElementById('gy-data') || document.getElementById('gy-payload')) return;
+    if (/\bemb\b/.test(document.documentElement.className) || window.top !== window) return;
+    var u = location.pathname + location.search.replace(/[?&]gv=[01]/, '').replace(/^&/, '?');
+    var x = docXem(), cu = x[bo];
+    if (cu && cu.u === u && Date.now() - cu.ts < 6e4) return;
+    x[bo] = { u: u, t: tenBai(trang), ts: Date.now() };
+    try { localStorage.setItem(KHOA_XEM, JSON.stringify(x)); } catch (e) { }
+  }
+  var BUOI = [
+    [5, 11, '早上好', 'zǎoshang hǎo', 'Chào buổi sáng'],
+    [11, 13, '中午好', 'zhōngwǔ hǎo', 'Chào buổi trưa'],
+    [13, 18, '下午好', 'xiàwǔ hǎo', 'Chào buổi chiều'],
+    [18, 23, '晚上好', 'wǎnshang hǎo', 'Chào buổi tối'],
+    [23, 29, '夜深了', 'yè shēn le', 'Khuya rồi, nhớ nghỉ ngơi sớm nhé']
+  ];
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function luc(ts) {
+    var d = Math.floor((Date.now() - ts) / 864e5), n = new Date(ts);
+    var g = ('0' + n.getHours()).slice(-2) + ':' + ('0' + n.getMinutes()).slice(-2);
+    var homNay = new Date(); homNay.setHours(0, 0, 0, 0);
+    if (ts >= homNay.getTime()) return 'hôm nay lúc ' + g;
+    if (ts >= homNay.getTime() - 864e5) return 'hôm qua lúc ' + g;
+    return n.getDate() + '/' + (n.getMonth() + 1) + ' lúc ' + g;
+  }
+  css += '#gyChao{box-sizing:border-box;margin:0 0 12px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.08);color:#2b3a40;font:500 14px/1.5 "Be Vietnam Pro",system-ui,sans-serif;text-align:left}' +
+    '#gyChao .c1{font:600 20px/1.35 "Noto Serif SC","Lora",serif;color:var(--gyc-d,#5E1F0B)}' +
+    '#gyChao .c2{font-size:13px;color:#5d6f73;margin-top:1px}#gyChao .c2 i{font-style:normal;color:var(--gyc-d,#49717E);opacity:.85}' +
+    '#gyChao .c3{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.14);display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}' +
+    '#gyChao .c3 a{color:var(--gyc-d,#5E1F0B);font-weight:700;text-decoration:underline;text-underline-offset:3px}' +
+    '#gyChao .c3 .tiep{text-decoration:none;font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px;background:var(--gyc-d,#5E1F0B);color:#fff}' +
+    '#gyChao .c3 small{color:#7a888b;font-size:12px}' +
+    '#gyChao.trong{flex:1 0 100%;width:100%;background:none;border:0;border-bottom:1px dashed rgba(0,0,0,.14);border-radius:0;padding:0 0 10px;margin:0 0 12px}' +
+    '@media(max-width:560px){#gyChao{padding:10px 12px}#gyChao.trong{padding:0 0 10px}#gyChao .c1{font-size:18px}}' +
+    '@media print{#gyChao{display:none}}';
+  var MAU_CHU = { q1: '#1C4256', q2: '#0A404F', q3: '#6F2537', q4: '#234F45', q5: '#433668', q6: '#5E3C0C', h1: '#C4533E', h2: '#2F6B60', h3: '#2C3E60', h4: '#8E4E63' };
+  function chaoHV() {
+    var seg = location.pathname.split('/').filter(Boolean), bo = (seg[0] || '').toLowerCase();
+    if (!MAU_BO[bo] || (seg.length > 1 && !/^index\.html$/i.test(seg[seg.length - 1]))) return;
+    var trong = document.getElementById('mbox') || document.getElementById('acc') || document.getElementById('mbar'),
+      ngoai = document.getElementById('member');
+    if (!trong && !ngoai) return;
+    var el = document.getElementById('gyChao');
+    if (!el) { el = document.createElement('div'); el.id = 'gyChao'; el.setAttribute('aria-live', 'polite'); el.style.setProperty('--gyc-d', MAU_CHU[bo]); }
+    if (trong) {
+      el.className = 'trong';
+      if (trong.id === 'mbar') trong.style.flexWrap = 'wrap';
+      if (trong.firstChild !== el) trong.insertBefore(el, trong.firstChild);
+      if (!trong.__gyQS && window.MutationObserver) { trong.__gyQS = 1; new MutationObserver(function () { if (el.parentNode !== trong) trong.insertBefore(el, trong.firstChild); }).observe(trong, { childList: true }); }
+    } else if (el.nextElementSibling !== ngoai) ngoai.parentNode.insertBefore(el, ngoai);
+    var ten = ''; try { var s = window.GY && GY.session && GY.session(); if (s && s.name) ten = String(s.name).trim(); } catch (e) { }
+    var h = new Date().getHours(), b = BUOI[4];
+    for (var i = 0; i < BUOI.length; i++) if ((h >= BUOI[i][0] && h < BUOI[i][1]) || (i === 4 && h < 5)) { b = BUOI[i]; break; }
+    var zh = b[2] + (ten ? '，' + esc(ten) : '') + '！';
+    var vi = b[4] + (ten && i !== 4 ? ', ' + esc(ten) : '') + (i === 4 ? '' : '!');
+    if (i === 4) { zh = b[2] + (ten ? '，' + esc(ten) : '') + '，早点儿休息吧！'; }
+    var html = '<div class="c1">' + zh + '</div><div class="c2"><i>' + b[3] + (i === 4 ? ', zǎo diǎnr xiūxi ba' : '') + '</i> · ' + vi + '</div>';
+    var x = docXem()[bo];
+    if (x && x.u) html += '<div class="c3"><span>📖 Buổi trước bạn đang xem:</span><a href="' + esc(x.u) + '">' + esc(x.t) + '</a><a class="tiep" href="' + esc(x.u) + '">Xem tiếp →</a><small>' + luc(x.ts) + '</small></div>';
+    if (el.__h !== html) { el.innerHTML = html; el.__h = html; }
+  }
   if (st) st.textContent = css;
-  function canh() { try { datCSS(); batBam(); gan(); ganChanTrangBai(); } catch (x) { } }
+  function canh() { try { datCSS(); batBam(); gan(); ganChanTrangBai(); } catch (x) { } try { ghiBai(); chaoHV(); } catch (x) { } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', canh); else canh();
   /* trang bài khoá được viết lại cả trang sau khi giải mã → kiểm tra lại vài lần */
   var lan = 0, hen = setInterval(function () { canh(); if (++lan > 60) clearInterval(hen); }, 1500);
   window.__gyChanTrangInit = canh;
+  window.addEventListener('pageshow', canh); document.addEventListener('visibilitychange', function () { if (!document.hidden) canh(); });
 
   var qrLib = null;
   function napQR() {
