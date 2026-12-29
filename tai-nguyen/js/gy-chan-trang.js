@@ -14,6 +14,10 @@
     '@media print{footer.gyf{color:#333!important}footer.gyf span{text-shadow:none}}' +
     '[data-gy-zalo],[data-gy-mail]{all:unset;cursor:pointer;color:inherit;font:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;border-radius:4px}' +
     '[data-gy-zalo]:hover,[data-gy-mail]:hover{text-decoration-style:solid}' +
+    '[data-gy-zalo][data-ic],[data-gy-mail][data-ic]{display:inline-flex!important;align-items:center;gap:6px;text-decoration:none!important;vertical-align:middle}' +
+    '[data-ic]>span{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}' +
+    '[data-ic]:hover>span{text-decoration-style:solid}' +
+    '.gy-ic{width:1.7em;height:1.7em;flex:none;display:block;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.18)}' +
     '[data-gy-zalo]:focus-visible,[data-gy-mail]:focus-visible{outline:2px solid currentColor;outline-offset:2px}' +
     '#gyCT{position:fixed;inset:0;z-index:2147480700;background:rgba(20,32,38,.45);display:flex;align-items:center;justify-content:center;padding:16px;animation:gyCTi .15s ease}' +
     '@keyframes gyCTi{from{opacity:0}to{opacity:1}}' +
@@ -35,6 +39,17 @@
     '#gyCT .ok{min-height:20px;margin-top:8px;font-size:13px;color:#2f6e2b}';
   var st = document.createElement('style'); st.id = 'gy-chan-trang-css'; st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
+
+
+  /* biểu tượng thay cho chữ "Zalo" / email */
+  var IC_ZALO = '<svg class="gy-ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0068FF"/><text x="12" y="15.2" text-anchor="middle" font-family="Be Vietnam Pro,Arial,sans-serif" font-size="7.4" font-weight="800" fill="#fff">Zalo</text></svg>';
+  var IC_MAIL = '<svg class="gy-ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#CF3D2F"/><path d="M5.5 7.5h13v9h-13z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.8 7.9 12 12.6l6.2-4.7" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  window.GY_IC = { zalo: IC_ZALO, mail: IC_MAIL };
+  function gan() {
+    [].forEach.call(document.querySelectorAll('[data-gy-zalo]:not([data-ic])'), function (b) { b.setAttribute('data-ic', '1'); b.setAttribute('aria-label', 'Zalo ' + SDT); b.innerHTML = IC_ZALO + '<span>' + SDT + '</span>'; });
+    [].forEach.call(document.querySelectorAll('[data-gy-mail]:not([data-ic])'), function (b) { b.setAttribute('data-ic', '1'); b.setAttribute('aria-label', 'Email ' + MAIL); b.innerHTML = IC_MAIL + '<span>' + MAIL + '</span>'; });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gan); else gan();
 
   var qrLib = null;
   function napQR() {
