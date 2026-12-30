@@ -259,7 +259,7 @@
     addEventListener('scroll', snSpy, { passive: true }); snSpy();
   }
   /* Quyển 5: làm mờ bớt ảnh nền cho đỡ rối mắt */
-  if (/^\/q5\//i.test(location.pathname)) css += 'body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(244,241,250,.5);-webkit-backdrop-filter:blur(3px) saturate(.7);backdrop-filter:blur(3px) saturate(.7)}';
+  if (/^\/q5\//i.test(location.pathname)) css += 'body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(244,241,250,.32);-webkit-backdrop-filter:blur(1.5px) saturate(.8);backdrop-filter:blur(1.5px) saturate(.8)}';
   if (st) st.textContent = css;
   function canh() { try { datCSS(); batBam(); gan(); ganChanTrangBai(); } catch (x) { } try { ghiBai(); chaoHV(); } catch (x) { } try { mucLucHV(); } catch (x) { } try { ganKhung(); if (document.querySelector('footer.gyf-bai')) anCu(document); } catch (x) { } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', canh); else canh();
