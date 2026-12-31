@@ -195,14 +195,35 @@ function taiCSV(){if(CONFIG.camNhanCSV){dbg(['Đang tải link Google Sheet…']
     'Bị ẩn vì riêng tư: '+hidden,'Sẽ hiện lên trang: '+list.length]);
   if(list.length)useList(list);
 }).catch(e=>{dbg(['Không tải được link Google Sheet.','Lỗi: '+(e&&e.message||e),'Hãy kiểm tra: tab đã "Công bố lên web" dạng .csv chưa, và trang có đang mở trên guangyuhanyu.github.io không.'])})}}
-/* (12/2026) Cài đặt trang chủ trong web quản lý: ẩn/hiện cấp độ + lời nhắn đã duyệt */
-function apCapDo(cd){if(!cd)return;['gt','hsk'].forEach(k=>{const L=CONFIG[k];if(!L||!L.items)return;
-  L.items=L.items.filter(it=>{const v=cd[k+':'+it.no];if(v==='an')return false;if(v==='sap')it.ready=false;else if(v==='hien')it.ready=true;return true})});
+/* (12/2026) Cài đặt trang chủ Thầy chỉnh trong web quản lý (mục Trang chủ) – đọc 1 lần, dùng chung cho các file trang-chu-*.js */
+window.GY_TC=window.GY_TC||fetch('https://tifzrefqfygavobfjysi.supabase.co/rest/v1/rpc/trang_chu_cong_khai',{method:'POST',headers:{apikey:'sb_publishable_PS5aOpMFzG8tC25KC5yFMg_XZFV1uli','Content-Type':'application/json'},body:'{}',cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+function apCapDo(d){
+  if(d.ds_cap_do){['gt','hsk'].forEach(k=>{const ds=d.ds_cap_do[k];if(!Array.isArray(ds)||!CONFIG[k])return;
+    CONFIG[k].items=ds.filter(it=>it&&it.trang_thai!=='an'&&(it.title||it.no)).map(it=>({no:it.no||'',title:it.title||'',han:it.han||'',href:it.href||'#',ready:it.trang_thai!=='sap',feat:!!it.feat}))});}
+  else if(d.cap_do){const cd=d.cap_do;['gt','hsk'].forEach(k=>{const L=CONFIG[k];if(!L||!L.items)return;
+    L.items=L.items.filter(it=>{const v=cd[k+':'+it.no];if(v==='an')return false;if(v==='sap')it.ready=false;else if(v==='hien')it.ready=true;return true})});}
   if(openList)renderList(openList)}
-fetch('https://tifzrefqfygavobfjysi.supabase.co/rest/v1/rpc/trang_chu_cong_khai',{method:'POST',headers:{apikey:'sb_publishable_PS5aOpMFzG8tC25KC5yFMg_XZFV1uli','Content-Type':'application/json'},body:'{}',cache:'no-store'})
- .then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{d=d||{};apCapDo(d.cap_do);
-   if(d.cam_nhan_nguon==='web'){const ds=(d.cam_nhan||[]).filter(x=>x&&x.noiDung);useList(ds)}else taiCSV()})
- .catch(()=>taiCSV());
+function apDauTrang(dt){if(!dt)return;const q=document.querySelector('.hero .quote-han'),l=document.querySelector('.hero .lead'),g=document.querySelectorAll('.hero .guide span');
+  if(dt.cau_han&&q)q.textContent=dt.cau_han;if(dt.gioi_thieu&&l)l.textContent=dt.gioi_thieu;
+  (dt.huong_dan||[]).forEach((t,i)=>{if(t&&g[i]){const n=g[i].querySelector('i');g[i].textContent=t;if(n)g[i].prepend(n)}})}
+function apMenu(m){if(!m)return;const nav=$('navMain');if(!nav)return;
+  const MAP={nhapmon:'a[data-link="nhapMon"]',onluyen:'a[data-link="onLuyen"]',vethay:'a[href="/vethay/"]',camnhan:'a[href="#cam-nhan"]',lienhe:'a[href="#lien-he"]',loptoi:'a.lop-toi'};
+  Object.keys(MAP).forEach(k=>{const x=(m.muc||{})[k];if(!x)return;nav.querySelectorAll(MAP[k]).forEach(a=>{if(x.chu)a.textContent=x.chu;a.style.display=x.an?'none':''});
+    if(k==='loptoi'){const dt=document.querySelector('.lop-toi-dt');if(dt)dt.style.display=x.an?'none':''}});
+  nav.querySelectorAll('a.gy-them').forEach(a=>a.remove());
+  (m.them||[]).forEach(x=>{if(!x||!x.chu||!x.link)return;const a=document.createElement('a');a.className='gy-them';a.href=x.link;a.textContent=x.chu;if(/^https?:/.test(x.link)&&!/guangyuhanyu\.github\.io/.test(x.link)){a.target='_blank';a.rel='noopener'}const lt=nav.querySelector('a.lop-toi');nav.insertBefore(a,lt)});
+  const cta=document.querySelector('header .cta');if(cta&&m.nut_dang_ky){cta.textContent=m.nut_dang_ky}}
+function apDangKy(k){if(!k)return;const s=$('lien-he');if(!s)return;const h=s.querySelector('h2'),p=s.querySelector('h2+p'),ul=s.querySelector('ul.gift'),b=s.querySelector('a.btn-red');
+  if(k.tieu_de&&h)h.textContent=k.tieu_de;if(k.mo_ta&&p)p.textContent=k.mo_ta;
+  if(Array.isArray(k.qua)&&ul){const q=k.qua.filter(Boolean);ul.innerHTML='';q.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});ul.style.display=q.length?'':'none'}
+  if(k.nut&&b)b.textContent=k.nut}
+/* áp ngay bản đã lưu trên máy (tránh chữ nhấp nháy), rồi cập nhật khi tải xong */
+try{const c=JSON.parse(localStorage.getItem('gy_tc_ch')||'null');if(c){apCapDo(c);apDauTrang(c.dau_trang);apMenu(c.menu);apDangKy(c.dang_ky)}}catch(e){}
+GY_TC.then(d=>{if(!d){taiCSV();return}
+  try{localStorage.setItem('gy_tc_ch',JSON.stringify({ds_cap_do:d.ds_cap_do,cap_do:d.cap_do,dau_trang:d.dau_trang,menu:d.menu,dang_ky:d.dang_ky}))}catch(e){}
+  try{apCapDo(d)}catch(e){}try{apDauTrang(d.dau_trang)}catch(e){}try{apMenu(d.menu)}catch(e){}try{apDangKy(d.dang_ky)}catch(e){}
+  if(+d.so_the>0)CONFIG.soThe=Math.min(12,+d.so_the);
+  if(d.cam_nhan_nguon==='web'){useList((d.cam_nhan||[]).filter(x=>x&&x.noiDung))}else taiCSV()});
 
 function copyTxt(t,el,ok){return async()=>{const m=$('msgZ');try{await navigator.clipboard.writeText(t);m.textContent=ok}catch(e){const r=document.createRange();r.selectNodeContents($(el));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Đã chọn sẵn, nhấn Cmd+C để sao chép.'}}}
 if($('copyM'))$('copyM').addEventListener('click',copyTxt('guangyuhanyu@gmail.com','mail','Đã sao chép email.'));

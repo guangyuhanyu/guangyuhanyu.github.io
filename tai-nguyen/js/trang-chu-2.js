@@ -336,7 +336,7 @@
   function syncUI(){pick=pick||setting;g.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.s===pick))}
   const nt=document.getElementById('mua-nt'),nu=document.getElementById('mua-nu');
   const ncc=document.getElementById('mua-cc');const cc=()=>{ncc.textContent=nt.value.length+' / 240 ký tự'};nt.addEventListener('input',cc);cc();
-  function open(){pick=setting;syncUI();st.textContent='';nt.value=(notice&&notice.text)||'';nu.value=(notice&&notice.until)||'';box.classList.add('on')}
+  function open(){location.href='/quanly/#/trang-chu'} /* (12/2026) bảng cũ đã chuyển vào web quản lý → mục Trang chủ */
   document.getElementById('mua-x').onclick=()=>box.classList.remove('on');
   g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=b.dataset.s;syncUI();apply(pick);st.style.color='#5D6F73';st.textContent='Đang xem thử: '+NAMES[pick]+'. Bấm Lưu để học viên cũng thấy.'});
   sv.onclick=async()=>{
@@ -404,9 +404,12 @@
   const q=new URLSearchParams(location.search).get('mua');
   const cached=LS('gy_mua');
   apply(valid(q)?q:(valid(cached)?cached:'auto'));
+ /* (12/2026) mùa & thông báo cũ Thầy chỉnh trong web quản lý (mục Trang chủ) – ưu tiên hơn Apps Script */
+ (window.GY_TC||Promise.resolve(null)).then(tc=>{if(!tc)return;if(!valid(q)&&valid(tc.mua)){LS('gy_mua',tc.mua);if(tc.mua!==setting)apply(tc.mua)}
+   if(tc.tb_cu_tat&&notice){notice=null;LS('gy_notice','null');try{renderStrip()}catch(e){}}});
   {
     const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),5000);
-    fetch(API+'?mua=1',{signal:ctl.signal}).then(r=>r.json()).then(d=>{clearTimeout(to);if(!(d&&d.ok))return;
+    fetch(API+'?mua=1',{signal:ctl.signal}).then(r=>r.json()).then(d=>(window.GY_TC||Promise.resolve(null)).then(tc=>{if(d&&tc){if(valid(tc.mua))d.season=tc.mua;if(tc.tb_cu_tat)d.notice=null}return d})).then(d=>{clearTimeout(to);if(!(d&&d.ok))return;
       if(!valid(q)&&valid(d.season)){LS('gy_mua',d.season);if(d.season!==setting)apply(d.season)}
       if('notice' in d){notice=(d.notice&&d.notice.text)?d.notice:null;LS('gy_notice',JSON.stringify(notice));renderStrip()}
     }).catch(()=>{});
