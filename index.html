@@ -1810,8 +1810,8 @@ html.gy-tat-fx .xtl .gio{display:none}
       /* các chùm đào dọc theo chữ: nở bung từ trái sang phải, đung đưa vài giây, rụng xuống rồi nở lại từ đầu (vòng NOV giây) */
       const by=G.day,o1=t=>o(t)||G;let n=0;
       const bong=(x,y,c,q,t)=>{n++;return`<g transform="translate(${f1(x)} ${f1(y)})"><g class="nb" data-t="${f1(t)}"><g transform="rotate(${q})"><g class="lt" style="--d:${2.3+n%5*.3}s;--dd:${-n*.8}s"><image href="${A}hoa-dao.webp" x="${f1(-c/2)}" y="${f1(-c/2)}" width="${f1(c)}" height="${f1(c)}"/></g></g></g></g>`};
-      const la=(c,q,lat)=>`<g transform="rotate(${q}) scale(${lat} 1)"><image href="${A}la-nu.webp" x="${f1(-c*.046)}" y="${f1(-c*.685)}" width="${f1(c*130/216)}" height="${f1(c)}"/></g>`;
-      const cum=(x,y,t,l,b)=>`<g transform="translate(${f1(x)} ${f1(y)})"><g class="cd" style="--d:${3.2+n%3*.5}s;--dd:${-n*.7}s">${l.map(a=>la(...a)).join('')}${b.map((a,i)=>bong(a[0],a[1],a[2],a[3],t+i*.22)).join('')}</g></g>`;
+      const la=(c,q,lat,t)=>`<g transform="rotate(${q}) scale(${lat} 1)"><g class="nb la" data-t="${f1(t)}"><image href="${A}la-nu.webp" x="${f1(-c*.046)}" y="${f1(-c*.685)}" width="${f1(c*130/216)}" height="${f1(c)}"/></g></g>`;
+      const cum=(x,y,t,l,b)=>`<g transform="translate(${f1(x)} ${f1(y)})"><g class="cd" style="--d:${3.2+n%3*.5}s;--dd:${-n*.7}s">${l.map(a=>la(...a,t)).join('')}${b.map((a,i)=>bong(a[0],a[1],a[2],a[3],t+i*.22)).join('')}</g></g>`;
       const N1=o1(/n/),U=o1(/u(?=\s|$)/),L=o1(/L/),S=o1(/s/);
       h=cum(G.x+13,by-62,.2,[[48,-4,1]],[[-20,4,34,10],[-2,-13,32,50],[4,12,30,95],[-34,-12,20,30],[-24,24,17,70]])
        +cum(N1.x+N1.w*.55,by-51,.8,[],[[-5,-2,20,20],[8,-7,14,60]])
@@ -1832,7 +1832,7 @@ html.gy-tat-fx .xtl .gio{display:none}
   })}
   const NOV=12.5;
   function noHoa(e){e.querySelectorAll('.xtl .nb').forEach((b,i)=>{const t=+b.dataset.t,k=x=>x/NOV,an={opacity:0,transform:'translate(0px,0px) scale(.05) rotate(-70deg)'},mo={opacity:1,transform:'translate(0px,0px) scale(1) rotate(0deg)'},r=10.2+i*7%10*.09;
-    const a=b.animate([{offset:0,...an},{offset:k(t),...an,easing:'cubic-bezier(.2,.7,.3,1)'},{offset:k(t+.75),opacity:1,transform:'translate(0px,0px) scale(1.16) rotate(8deg)',easing:'ease-in-out'},{offset:k(t+1.15),...mo},{offset:k(r),...mo,easing:'ease-in'},{offset:k(r+1.3),opacity:0,transform:`translate(${i%2?9:-7}px,${30+i%3*7}px) scale(.8) rotate(${i%2?70:-60}deg)`},{offset:k(r+1.31),...an},{offset:1,...an}],{duration:NOV*1000,iterations:Infinity});
+    const a=b.animate([{offset:0,...an},{offset:k(t),...an,easing:'cubic-bezier(.2,.7,.3,1)'},{offset:k(t+.75),opacity:1,transform:'translate(0px,0px) scale(1.16) rotate(8deg)',easing:'ease-in-out'},{offset:k(t+1.15),...mo},{offset:k(r),...mo,easing:'ease-in'},{offset:k(r+1.3),opacity:0,transform:b.classList.contains('la')?'translate(0px,0px) scale(.5) rotate(-25deg)':`translate(${i%2?9:-7}px,${30+i%3*7}px) scale(.8) rotate(${i%2?70:-60}deg)`},{offset:k(r+1.31),...an},{offset:1,...an}],{duration:NOV*1000,iterations:Infinity});
     a.currentTime=performance.now()-NO0})}
   const chay=(e,k,dai)=>{e.getAnimations().forEach(x=>x.cancel());if(TINH){return}const a=e.animate(k,{duration:dai,iterations:Infinity});a.currentTime=document.timeline.currentTime%dai};
   function khung(){const rope=$('#rope');if(!rope)return;let sv=rope.querySelector('svg.xsea');
