@@ -1,5 +1,5 @@
 /* Guangyu Hanyu – Bố cục trang trí do Thầy tự chỉnh (kéo, phóng, xoay, ẩn, lật, thay ảnh, chọn chuyển động)
-   Dữ liệu: BC[mùa][may|dt][món] = {x,y,s,r,o,l,an,img,cd,tg,mg,lap,giu}. Trang chủ chỉ ÁP DỤNG; phần chỉnh nằm ở cuối file (gyChinh.mo()). */
+   Dữ liệu: BC[mùa][may|dt][món] = {x,y,s,r,o,l,an,img,cd,tg,mg,lap,giu,z}. z = lớp: >0 nằm trên, <0 nằm dưới (sau chữ), 0 như cũ. Trang chủ chỉ ÁP DỤNG; phần chỉnh nằm ở cuối file (gyChinh.mo()). */
 (function () {
   var D = document.documentElement, NS = 'http://www.w3.org/2000/svg', KHO = 'gy_bo_cuc_thu';
   var $ = function (s, g) { return (g || document).querySelector(s); }, $$ = function (s, g) { return [].slice.call((g || document).querySelectorAll(s)); };
@@ -33,16 +33,16 @@
       var k = lop + '|' + t; dem[k] = (dem[k] || 0) + 1; ds.push({ key: k + '|' + dem[k], nhom: k, ten: TEN[t] || 'Hình trang trí', vung: vung, kieu: 'svg', el: el });
     }
     function duyet(lop, vung, g) {
-      [].forEach.call(g.children, function (c) {
-        if (c.classList && c.classList.contains('gybc-w')) c = ruot(c);
+      [].slice.call(g.children).forEach(function (c) {
+        if (c._w) c = ruot(c._w); else if (c.classList && c.classList.contains('gybc-w')) c = ruot(c);
         var tag = c.tagName.toLowerCase(); if (tag === 'image') return them(lop, vung, c); if (tag !== 'g' && tag !== 'svg') return;
-        var n = $$('image', c).length; if (!n) { if (/noel-dc/.test(c.getAttribute('class') || '') && hien(c)) ds.push({ key: lop + '|noel-dc|1', ten: 'Đồ treo Noel', vung: vung, kieu: 'svg', el: c }); else if (c.matches('.tbr .sw') && hien(c)) { dem.sw = (dem.sw || 0) + 1; ds.push({ key: lop + '|sw|' + dem.sw, ten: ['Lồng đèn', 'Bao lì xì', 'Dây đồng xu', 'Lồng đèn', 'Bao lì xì'][dem.sw - 1] || 'Đồ treo Tết', vung: vung, kieu: 'svg', el: c }); } else if (c.children.length && $('.sw', c)) duyet(lop, vung, c); return; }
+        var n = $$('image', c).length + $$('.gybc-cho', c).reduce(function (t, x) { return t + (x._w ? $$('image', x._w).length : 0); }, 0); if (!n) { if (/noel-dc/.test(c.getAttribute('class') || '') && hien(c)) ds.push({ key: lop + '|noel-dc|1', ten: 'Đồ treo Noel', vung: vung, kieu: 'svg', el: c }); else if (c.matches('.tbr .sw') && hien(c)) { dem.sw = (dem.sw || 0) + 1; ds.push({ key: lop + '|sw|' + dem.sw, ten: ['Lồng đèn', 'Bao lì xì', 'Dây đồng xu', 'Lồng đèn', 'Bao lì xì'][dem.sw - 1] || 'Đồ treo Tết', vung: vung, kieu: 'svg', el: c }); } else if (c.children.length && $('.sw', c)) duyet(lop, vung, c); return; }
         if (n === 1 || c.hasAttribute('transform') || c.matches('.cum,.tan,.lan,.di,.dt,.bd')) them(lop, vung, c); else duyet(lop, vung, c);
       });
     }
-    $$('#art svg.branch').forEach(function (s) { if (hien(s)) duyet((s.getAttribute('class') || '').replace('branch', '').trim(), 'Cành cây', s); });
-    $$('.hero .gl-t svg').forEach(function (s) { if (s.parentNode.classList.contains('gl-t') && hien(s) && !s.matches('.hdl')) duyet((s.getAttribute('class') || '').replace(/\s+/g, '-'), 'Tên Thầy', s); });
-    $$('#rope>svg').forEach(function (s) { if (!s.matches('.line') && hien(s)) duyet(s.getAttribute('class'), 'Dây lời nhắn', s); });
+    $$('#art svg.branch:not(.gybc-lop)').forEach(function (s) { if (hien(s)) duyet((s.getAttribute('class') || '').replace('branch', '').trim(), 'Cành cây', s); });
+    $$('.hero .gl-t svg:not(.gybc-lop)').forEach(function (s) { if (s.parentNode.classList.contains('gl-t') && hien(s) && !s.matches('.hdl')) duyet((s.getAttribute('class') || '').replace(/\s+/g, '-'), 'Tên Thầy', s); });
+    $$('#rope>svg:not(.gybc-lop)').forEach(function (s) { if (!s.matches('.line') && hien(s)) duyet(s.getAttribute('class'), 'Dây lời nhắn', s); });
     ds.forEach(function (d) { if (d.nhom) sl[d.nhom] = (sl[d.nhom] || 0) + 1; });
     ds = ds.filter(function (d) { return !(sl[d.nhom] > 7); });
     HTML.forEach(function (h) {
@@ -84,6 +84,15 @@
     if (d.kieu === 'svg') { var im = d.el.tagName.toLowerCase() === 'image' ? [d.el] : $$('image', d.el).filter(function (i) { return !BO.test(tep(i)); }).slice(0, 1); im.forEach(function (i) { if (!i.hasAttribute('data-goc')) i.setAttribute('data-goc', i.getAttribute('href')); var g = c && c.img || i.getAttribute('data-goc'); if (i.getAttribute('href') !== g) i.setAttribute('href', g); }); return; }
     if (d.gia) return; $$('img', d.el).slice(0, 1).forEach(function (i) { if (/giay|chuong|ban/.test(d.key) && !(c && c.img) && !i.hasAttribute('data-goc')) return; if (!i.hasAttribute('data-goc')) i.setAttribute('data-goc', i.getAttribute('src')); var g = c && c.img || i.getAttribute('data-goc'); if (i.getAttribute('src') !== g) i.setAttribute('src', g); });
   }
+  /* ---------- lớp trên / dưới: món được dời sang một tấm svg song song đặt trên hoặc dưới; chỗ cũ giữ một dấu để tên món không đổi ---------- */
+  function lopSvg(w, z) {
+    var ch = w._cho; if (!z) { if (ch) { w._cho = null; if (ch.isConnected) ch.replaceWith(w); } return; }
+    if (!ch) { var g = w.ownerSVGElement; while (g.ownerSVGElement) g = g.ownerSVGElement; ch = document.createElementNS(NS, 'g'); ch.setAttribute('class', 'gybc-cho'); ch._w = w; ch._goc = g; w._cho = ch; w.parentNode.insertBefore(ch, w); }
+    var goc = ch._goc, ben = z > 0 ? '_tren' : '_duoi', t = goc[ben];
+    if (!t || !t.isConnected) { t = goc[ben] = goc.cloneNode(false); t.removeAttribute('id'); t.classList.add('gybc-lop'); t.setAttribute('aria-hidden', 'true'); t.style.zIndex = z > 0 ? 6 : -1; t.style.pointerEvents = 'none'; goc.parentNode.insertBefore(t, goc.nextSibling); }
+    w._z = z; if (w.parentNode !== t) t.appendChild(w);
+  }
+  function donLop(xep) { $$('svg.gybc-lop').forEach(function (t) { [].slice.call(t.children).forEach(function (w) { if (!w._cho || !w._cho.isConnected) w.remove(); }); if (!t.children.length) return t.remove(); if (!xep) return; var a = [].slice.call(t.children), b = a.map(function (w, i) { return [w._z, i, w]; }).sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; }); if (b.some(function (x, i) { return x[2] !== a[i]; })) b.forEach(function (x) { t.appendChild(x[2]); }); }); }
   function apSvg(d, c, i) {
     var p = d.el.parentNode, w = p && p.classList && p.classList.contains('gybc-cd') ? p.parentNode : null;
     if (!w) { if (!c) return ''; w = document.createElementNS(NS, 'g'); w.setAttribute('class', 'gybc-w'); var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'gybc-cd'); w.appendChild(g); p.insertBefore(w, d.el); g.appendChild(d.el); }
@@ -91,6 +100,7 @@
     var mx = b.x + b.width / 2, my = b.y + b.height / 2, s = so(c.s, 1);
     w.setAttribute('transform', 'translate(' + f2(mx + so(c.x, 0)) + ' ' + f2(my + so(c.y, 0)) + ') rotate(' + f2(so(c.r, 0)) + ') scale(' + f2(s * (c.l ? -1 : 1)) + ' ' + f2(s) + ') translate(' + f2(-mx) + ' ' + f2(-my) + ')');
     w.style.opacity = c.o == null ? '' : c.o; w.style.display = c.an ? 'none' : ''; doiAnh(d, c);
+    lopSvg(w, so(c.z, 0));
     var q = CD[c.cd], ten = 'gybc' + i; if (!q) { cd.style.animation = ''; return ''; }
     var go = (q.goc || '50% 50%').split(' ').map(parseFloat); cd.style.transformOrigin = f2(b.x + b.width * go[0] / 100) + 'px ' + f2(b.y + b.height * go[1] / 100) + 'px';
     var css = khung(ten, c, b.height), ky = JSON.stringify([c.cd, c.tg, c.mg, c.lap]); if (cd.getAttribute('data-ky') !== ky) { cd.setAttribute('data-ky', ky); cd.style.animation = 'none'; cd.getBoundingClientRect(); }
@@ -99,7 +109,8 @@
   }
   function boChon(d) { var b = { chuong: '#sway', ban: '.hero .desk', ten: '.hero h1 em.gl', giayT: '.hang:has(#pGT)', giayP: '.hang:has(#pHSK)' }[d.key]; if (b) return b; for (var i = 0; i < HTML.length; i++) if (HTML[i][0] === d.key) return HTML[i][2]; }
   function apCss(d, c, i) {
-    if (!c) return ''; doiAnh(d, c); var q = CD[c.cd], s = so(c.s, 1), sel = 'html ' + boChon(d), r = '', con = /^(enA|enB|soc|tho)$/.test(d.key) ? ' img' : '';
+    if (!c) return ''; doiAnh(d, c); var q = CD[c.cd], s = so(c.s, 1), sel = 'html ' + boChon(d), r = '', con = /^(enA|enB|soc|tho)$/.test(d.key) ? ' img' : '', z = so(c.z, 0);
+    if (z && !c.an) r += sel + '{z-index:' + (z > 0 ? 5 + z : z) + '!important' + (getComputedStyle(d.el, d.gia ? '::' + d.gia : null).position === 'static' ? ';position:relative' : '') + '}\n';
     if (c.an) return 'body:not(.gybc-hienhet) ' + sel.replace('html ', '') + '{display:none!important}\n';
     var h = d.gia ? parseFloat(getComputedStyle(d.el, '::' + d.gia).height) || 60 : d.el.offsetHeight || 60; if (con) { var im = $('img', d.el); h = im ? im.offsetHeight : 50; }
     if (con) { r += sel + '{translate:' + f2(so(c.x, 0)) + 'px ' + f2(so(c.y, 0)) + 'px}\n'; r += sel + con + '{rotate:' + f2(so(c.r, 0)) + 'deg;scale:' + f2(s * (c.l ? -1 : 1)) + ' ' + f2(s) + (c.o == null ? '' : ';filter:opacity(' + c.o + ')') + '}\n'; return r; }
@@ -109,7 +120,7 @@
   }
   var DS = [], dang = 0;
   function ap() {
-    dang = 1; var b = bang(); DS = gom(); var css = ''; DS.forEach(function (d, i) { if (d.kieu === 'svg') css += apSvg(d, b[d.key], i); else css += apCss(d, b[d.key], i); }); if (ST.textContent !== css) ST.textContent = css; setTimeout(function () { dang = 0; }, 0);
+    dang = 1; var b = bang(); donLop(); DS = gom(); var css = ''; for (var k in b) if (b[k].z) { css = '#art,#rope,.hero,.hero h1 em.gl{isolation:isolate}\n'; break; } DS.forEach(function (d, i) { if (d.kieu === 'svg') css += apSvg(d, b[d.key], i); else css += apCss(d, b[d.key], i); }); donLop(1); if (ST.textContent !== css) ST.textContent = css; setTimeout(function () { dang = 0; }, 0);
   }
   var hen = 0; function goi(ms) { clearTimeout(hen); hen = setTimeout(function () { if (Object.keys(bang()).length || window.gyChinh.dangMo) ap(); }, ms || 60); }
   function rinh() {
