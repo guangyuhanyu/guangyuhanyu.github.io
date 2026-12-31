@@ -45,7 +45,28 @@
   }
   datCSS();
   /* (31/12) chiếu toàn màn hình: ẩn chân trang để không đè lên bài */
-  function fsDoi() { var fs = !!(document.fullscreenElement || document.webkitFullscreenElement); document.documentElement.classList.toggle('gy-fs', fs); }
+  function dangFS() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) return true;
+    /* phóng to bằng nút xanh của máy Mac / F11: trình duyệt không báo fullscreen → đo theo chiều cao màn hình */
+    try { return matchMedia('(hover:hover) and (pointer:fine)').matches && innerWidth >= 900 && innerWidth >= screen.width - 4 && innerHeight >= screen.height - 90; } catch (e) { return false; }
+  }
+  function mayThay() { try { return localStorage.getItem('gy-teacher') === '1'; } catch (e) { return false; } }
+  function tungKhung(fn) { fn(document, false); [].forEach.call(document.querySelectorAll('iframe'), function (fr) { try { if (fr.contentDocument && fr.contentDocument.body) fn(fr.contentDocument, true); } catch (e) { } }); }
+  /* chân trang chỉ được nằm SAU hết nội dung; nếu bố cục trang làm nó chen vào giữa bài thì ẩn đi */
+  function soatChanTrang() {
+    var fs = dangFS(), thay = mayThay();
+    tungKhung(function (d, khung) {
+      var R = d.documentElement; R.classList.toggle('gy-fs', fs);
+      [].forEach.call(d.querySelectorAll('footer.gyf-bai,footer.gyf-phu'), function (f) {
+        if (fs || (khung && thay)) { f.style.setProperty('display', 'none', 'important'); return; }
+        f.style.removeProperty('display'); if (!f.getClientRects().length) return;
+        var r = f.getBoundingClientRect(), cuon = Math.max(R.scrollHeight - R.scrollTop, d.body.scrollHeight - d.body.scrollTop - (d.body.scrollTop ? 0 : R.scrollTop));
+        if (cuon - r.bottom > 60) f.style.setProperty('display', 'none', 'important');
+      });
+    });
+  }
+  function fsDoi() { soatChanTrang(); setTimeout(soatChanTrang, 250); setTimeout(soatChanTrang, 900); }
+  addEventListener('resize', fsDoi); addEventListener('load', fsDoi); setInterval(function () { if (!document.hidden) soatChanTrang(); }, 1500);
   document.addEventListener('fullscreenchange', fsDoi); document.addEventListener('webkitfullscreenchange', fsDoi);
 
 
@@ -87,7 +108,7 @@
       if (!d || !d.body || d.readyState === 'loading' || d.querySelector('footer.gyf-bai')) return;
       if (!d.querySelector('h1,h2,.lesson,main') || d.body.scrollHeight < 300) return;
       var st = d.createElement('style'); st.textContent = css; (d.head || d.documentElement).appendChild(st);
-      var ft = taoChanTrang(bo, d); ft.querySelector('a').target = '_top'; d.body.appendChild(ft); anCu(d);
+      var ft = taoChanTrang(bo, d); ft.querySelector('a').target = '_top'; d.body.appendChild(ft); anCu(d); soatChanTrang();
       [].forEach.call(d.querySelectorAll('[data-gy-zalo]:not([data-ic])'), function (b) { b.setAttribute('data-ic', '1'); b.innerHTML = IC_ZALO + '<span>' + SDT + '</span>'; });
       [].forEach.call(d.querySelectorAll('[data-gy-mail]:not([data-ic])'), function (b) { b.setAttribute('data-ic', '1'); b.innerHTML = IC_MAIL + '<span>' + MAIL + '</span>'; });
       d.addEventListener('click', function (e) {
@@ -102,7 +123,7 @@
     if (!document.body || document.getElementById('gy-data') || document.getElementById('gy-payload')) return;   /* màn hình nhập mã */
     if (document.querySelector('footer.gyf, footer.gyf-bai')) return;
     if (/\bemb\b/.test(document.documentElement.className)) return;                                           /* trang nhúng trong khung */
-    document.body.appendChild(taoChanTrang(bo, document)); gan(); anCu(document);
+    document.body.appendChild(taoChanTrang(bo, document)); gan(); anCu(document); fsDoi();
   }
   /* ---------- chân trang Ôn luyện / Nhập môn: giống trang chủ, màu theo từng phần ---------- */
   var MAU_PHU = { onluyen: '#435962', nhapmon: '#6B4A26', 'nhapmon/ly-thuyet-chu-han.html': '#6B130E' };
