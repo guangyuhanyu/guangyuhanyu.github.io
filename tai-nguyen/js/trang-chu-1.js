@@ -174,7 +174,7 @@ useList(CONFIG.camNhan);
 function parseCSV(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);R.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);R.push(r)}return R}
 const DEBUG=location.hash==='#kiemtra';
 function dbg(lines){if(!DEBUG)return;let d=$('dbg');if(!d){d=document.createElement('pre');d.id='dbg';d.style.cssText='white-space:pre-wrap;background:#fff;border:2px dashed #CF3D2F;border-radius:12px;padding:16px;margin:20px auto;max-width:760px;font:13px/1.6 ui-monospace,Menlo,monospace;color:#0D0E05';$('cam-nhan').querySelector('.inner').appendChild(d)}d.textContent='KIỂM TRA CẢM NHẬN\n'+lines.join('\n')}
-if(CONFIG.camNhanCSV){dbg(['Đang tải link Google Sheet…']);fetch(CONFIG.camNhanCSV,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Google trả về lỗi '+r.status);return r.text()}).then(t=>{
+function taiCSV(){if(CONFIG.camNhanCSV){dbg(['Đang tải link Google Sheet…']);fetch(CONFIG.camNhanCSV,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Google trả về lỗi '+r.status);return r.text()}).then(t=>{
   const N=x=>String(x||'').normalize('NFC').trim();
   const rows=parseCSV(t).map(r=>r.map(N)).filter(r=>r.some(x=>x));
   if(rows.length<2){dbg(['Tải được link nhưng bảng chỉ có '+rows.length+' dòng (chưa có cảm nhận nào được chọn).','Dòng tiêu đề: '+(rows[0]||[]).join(' | ')]);return}
@@ -194,7 +194,15 @@ if(CONFIG.camNhanCSV){dbg(['Đang tải link Google Sheet…']);fetch(CONFIG.cam
     'Cột tên: '+nm(iT),'Cột danh xưng: '+nm(iX),'Cột lớp: '+nm(iL),'Cột cảm nhận: '+nm(iN),'Cột cho phép hiển thị: '+nm(iC),
     'Bị ẩn vì riêng tư: '+hidden,'Sẽ hiện lên trang: '+list.length]);
   if(list.length)useList(list);
-}).catch(e=>{dbg(['Không tải được link Google Sheet.','Lỗi: '+(e&&e.message||e),'Hãy kiểm tra: tab đã "Công bố lên web" dạng .csv chưa, và trang có đang mở trên guangyuhanyu.github.io không.'])})}
+}).catch(e=>{dbg(['Không tải được link Google Sheet.','Lỗi: '+(e&&e.message||e),'Hãy kiểm tra: tab đã "Công bố lên web" dạng .csv chưa, và trang có đang mở trên guangyuhanyu.github.io không.'])})}}
+/* (12/2026) Cài đặt trang chủ trong web quản lý: ẩn/hiện cấp độ + lời nhắn đã duyệt */
+function apCapDo(cd){if(!cd)return;['gt','hsk'].forEach(k=>{const L=CONFIG[k];if(!L||!L.items)return;
+  L.items=L.items.filter(it=>{const v=cd[k+':'+it.no];if(v==='an')return false;if(v==='sap')it.ready=false;else if(v==='hien')it.ready=true;return true})});
+  if(openList)renderList(openList)}
+fetch('https://tifzrefqfygavobfjysi.supabase.co/rest/v1/rpc/trang_chu_cong_khai',{method:'POST',headers:{apikey:'sb_publishable_PS5aOpMFzG8tC25KC5yFMg_XZFV1uli','Content-Type':'application/json'},body:'{}',cache:'no-store'})
+ .then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{d=d||{};apCapDo(d.cap_do);
+   if(d.cam_nhan_nguon==='web'){const ds=(d.cam_nhan||[]).filter(x=>x&&x.noiDung);useList(ds)}else taiCSV()})
+ .catch(()=>taiCSV());
 
 function copyTxt(t,el,ok){return async()=>{const m=$('msgZ');try{await navigator.clipboard.writeText(t);m.textContent=ok}catch(e){const r=document.createRange();r.selectNodeContents($(el));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Đã chọn sẵn, nhấn Cmd+C để sao chép.'}}}
 if($('copyM'))$('copyM').addEventListener('click',copyTxt('guangyuhanyu@gmail.com','mail','Đã sao chép email.'));
