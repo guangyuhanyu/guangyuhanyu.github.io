@@ -561,6 +561,10 @@ html[data-mua="dong"] .sway::before{content:"";position:absolute;left:179px;top:
 /* nền đông: trắng ngà phớt xanh lạnh */
 html[data-mua="dong"]{--giay-nga:#F2F6F8;--kem:#E4EBEE;--fb-bg:#E6EEF1}
 html[data-mua="dong"] .hero{background:radial-gradient(55% 45% at 80% 28%,rgba(160,190,216,.30),transparent 70%),radial-gradient(45% 40% at 10% 88%,rgba(176,200,214,.32),transparent 70%),radial-gradient(38% 30% at 0% 0%,rgba(255,255,255,.9),transparent 70%),radial-gradient(38% 30% at 100% 0%,rgba(255,255,255,.85),transparent 70%),linear-gradient(180deg,#F4F8FA 0%,#E9F0F4 100%)}
+
+/* (31/12) đông thường: dây lá tùng + quả thông hai đầu dây lời nhắn; tuyết phủ trên chữ */
+html[data-mua="dong"]:not(.gy-noel) .rope svg.line{opacity:0}
+html[data-mua="dong"]:not(.gy-noel) .gl-t::before{opacity:1;left:-.3em;top:-.35em;right:-.3em;bottom:-.25em;background-image:url("tai-nguyen/anh/dong-tuyet-chu.webp");background-size:100% 100%}
 </style>
 <script>
 (function(){
@@ -603,11 +607,9 @@ html[data-mua="dong"] .hero{background:radial-gradient(55% 45% at 80% 28%,rgba(1
     {const rs=rng(41);let sn='',cn='';
       for(let x=500;x>40;x-=7){const y=stemY(x);sn+=`<ellipse cx="${f1(x+rs()*3)}" cy="${f1(y-3-rs()*3)}" rx="${f1(4+rs()*4)}" ry="${f1(1.6+rs()*1.2)}" fill="#FFFFFF" fill-opacity="${f1(.75+rs()*.2)}"/>`;
         if(rs()<.55)sn+=`<ellipse cx="${f1(x+(rs()-.5)*40)}" cy="${f1(y-14+rs()*26)}" rx="${f1(2.5+rs()*3)}" ry="${f1(1.2+rs())}" fill="#FFFFFF" fill-opacity="${f1(.55+rs()*.3)}"/>`}
-      [[468,1.0],[372,.85],[268,.95],[176,.8],[96,.9]].forEach(([x,k],n)=>{const y=stemY(x)+4,len=8+n%3*4;
-        cn+=`<g class="sw" style="animation-delay:${f1(-rs()*4)}s"><line x1="${x}" y1="${f1(y)}" x2="${x}" y2="${f1(y+len)}" stroke="#6B4A2E" stroke-width="1.2"/><g transform="translate(${x} ${f1(y+len+11*k)}) scale(${k})">`
-          +`<ellipse rx="7" ry="12" fill="#8A5A32" stroke="#5B3A20" stroke-width=".8"/>`
-          +[-7,-2,3,8].map(yy=>`<path d="M-6.4 ${yy}Q0 ${yy+4} 6.4 ${yy}" stroke="#5B3A20" stroke-width=".8" fill="none"/>`).join('')
-          +`<path d="M-3-11Q0-14 3-11" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"/></g></g>`});
+      /* (31/12) quả thông màu nước (ảnh Thầy chọn): đế quả ở dưới nên ngồi TRÊN cành, lá kim phía sau */
+      [[440,1.0,-10],[352,.8,8],[272,.95,-6],[168,.78,-14]].forEach(([x,k,rot])=>{const w=34*k,h=w*236/180,y=stemY(x)+1;
+        cn+=`<image href="tai-nguyen/anh/dong-qua.webp" x="${f1(x-w/2)}" y="${f1(y-h)}" width="${f1(w)}" height="${f1(h)}" transform="rotate(${rot} ${x} ${f1(y)})"/>`});
       o+=`<g class="dong-tuyet">${sn}</g>`;o+=`<g class="dong-qua">${cn}</g>`;}
     o+=`<g class="noel-dc">`;
     /* dây kim tuyến vắt từng đoạn dọc cành */
@@ -673,6 +675,26 @@ html[data-mua="dong"] .hero{background:radial-gradient(55% 45% at 80% 28%,rgba(1
     sv.innerHTML=o;
   }
 
+  /* (31/12) đông thường: nguyên sợi dây lời nhắn là cành thông thu nhỏ nối liền */
+  function ropeThong(){
+    const rope=$('#rope');if(!rope)return;let sv=rope.querySelector('svg.tinsel');
+    if(!sv){sv=document.createElementNS(NS,'svg');sv.setAttribute('class','tinsel');sv.setAttribute('aria-hidden','true');const line=rope.querySelector('svg.line');if(line)line.after(sv);else rope.prepend(sv)}
+    const W=rope.clientWidth;if(!W)return;sv.setAttribute('viewBox',`0 0 ${W} ${W<700?60:84}`);
+    const mob=W<700,P0=[0,mob?16:8],P1=[W*.25,mob?26:52],P2=[W*.75,mob?26:52],P3=[W,mob?16:8];
+    const r=rng(29),A='tai-nguyen/anh/',K=mob?.72:1;let o='',lo='',hi='';
+    /* từng nhánh lá kim mọc xoè hai bên dây, hướng ra ngoài; dài ngắn, nghiêng khác nhau */
+    const n=Math.round(W/(15*K));
+    for(let i=0;i<=n;i++){const t=Math.min(1,Math.max(0,(i+(r()-.5)*.8)/n)),pt=cb(P0,P1,P2,P3,t),tg=cbt(P0,P1,P2,P3,t),out=t<.5?-1:1;
+      const a=Math.atan2(tg[1]*out,tg[0]*out)*180/Math.PI,sd=i%2?1:-1,dv=sd*(10+r()*24),w=(25+r()*13)*K*(.88+.16*Math.sin(t*23+1)),h=w*120/170,k=1+Math.floor(r()*5);
+      const g=`<image href="${A}day-la-${k}.webp" x="0" y="${f1(-h/2)}" width="${f1(w)}" height="${f1(h)}" transform="translate(${f1(pt[0]-out*w*.3)} ${f1(pt[1])}) rotate(${f1(a+dv)})${r()<.5?' scale(1 -1)':''}"/>`;
+      if(Math.abs(dv)>24)lo+=g;else hi+=g}
+    o+=lo+`<path d="M${P0[0]} ${P0[1]}C${f1(P1[0])} ${P1[1]} ${f1(P2[0])} ${P2[1]} ${P3[0]} ${P3[1]}" stroke="#5A4630" stroke-width="1.8" fill="none" stroke-linecap="round"/>`+hi;
+    const dat=(f,t,w,h,rot,dy)=>{const pt=cb(P0,P1,P2,P3,t);o+=`<image href="${A}${f}.webp" x="${f1(-w/2)}" y="${dy}" width="${f1(w)}" height="${f1(h)}" transform="translate(${f1(pt[0])} ${f1(pt[1])}) rotate(${rot})"/>`};
+    (mob?[[.345,1,8],[.70,.85,-10]]:[[.205,1,8],[.505,.92,-6],[.795,1,-9]]).forEach(([t,k,rot])=>dat('day-qua',t,17*k*K,17*k*K*1.5,rot,-3));
+    if(!mob)[[.355,14],[.645,-10]].forEach(([t,rot])=>dat('day-mong',t,13,13*1.15,rot,-6));
+    sv.innerHTML=o;
+  }
+
   /* ---- đom đóm ---- */
   function fireflies(){
     const art=$('#art');if(!art)return;let box=$('#wff');
@@ -695,11 +717,11 @@ html[data-mua="dong"] .hero{background:radial-gradient(55% 45% at 80% 28%,rgba(1
     const plum=art.querySelector('svg.branch');art.insertBefore(sv,plum||art.firstChild);
     fireflies();
   }
-  function onSeason(){const h=document.documentElement;if(h.dataset.mua==='dong'){init();if(h.classList.contains('gy-noel'))ropeTinsel();else{const t=document.querySelector('#rope svg.tinsel');if(t)t.remove()}}}
+  function onSeason(){const h=document.documentElement;if(h.dataset.mua==='dong'){init();if(h.classList.contains('gy-noel'))ropeTinsel();else ropeThong()}}
   new MutationObserver(onSeason).observe(document.documentElement,{attributes:true,attributeFilter:['data-mua','class']});
   addEventListener('resize',()=>{clearTimeout(onSeason._t);onSeason._t=setTimeout(onSeason,150)});
   onSeason();
-  const tg=document.getElementById('tags');if(tg)new MutationObserver(()=>{if(document.documentElement.dataset.mua==='dong'&&document.documentElement.classList.contains('gy-noel'))setTimeout(ropeTinsel,0)}).observe(tg,{childList:true});
+  const tg=document.getElementById('tags');if(tg)new MutationObserver(()=>{if(document.documentElement.dataset.mua==='dong')setTimeout(document.documentElement.classList.contains('gy-noel')?ropeTinsel:ropeThong,0)}).observe(tg,{childList:true});
 })();
 </script>
 <style id="t-style">
