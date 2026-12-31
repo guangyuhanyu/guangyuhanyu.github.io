@@ -9,7 +9,7 @@
   const NOW=()=>/^\d{4}-\d{2}-\d{2}$/.test(QN||'')?new Date(QN+'T12:00:00'):new Date();
   /* Lịch âm Việt Nam đôi khi lệch 1 ngày so với lịch Trung Quốc của trình duyệt (VD Tết 2027: VN 6/2, máy tính ra 7/2) → ghim ngày mùng 1 Tết theo lịch VN */
   const TET_VN={2027:'2027-02-06',2028:'2028-01-26'};
-  function lunarTet(d){const y=d.getFullYear();for(const k of [y,y+1]){const t=TET_VN[k];if(!t)continue;const n=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(t+'T00:00:00'))/864e5);if(n>=-8&&n<=15)return n>=0?[1,n+1]:[12,31+n]}return null}
+  function lunarTet(d){const y=d.getFullYear();for(const k of [y,y+1]){const t=TET_VN[k];if(!t)continue;const n=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(t+'T00:00:00'))/864e5);if(n>=-8&&n<=28)return n>=0?[1,n+1]:[12,31+n]}return null}
   function lunar(d){const v=lunarTet(d);if(v)return v;try{const p=new Intl.DateTimeFormat('en-u-ca-chinese',{month:'numeric',day:'numeric'}).formatToParts(d);const m=parseInt(p.find(x=>x.type==='month').value,10),dd=parseInt(p.find(x=>x.type==='day').value,10);return(m>0&&dd>0)?[m,dd]:null}catch(e){return null}}
   const autoSeason=()=>{const now=NOW(),l=lunar(now);if(l&&((l[0]===12&&l[1]>=23)||(l[0]===1&&l[1]<=10)))return'tet';/* Trung thu có năm rơi sang tháng 10 (VD 2028: 3/10) – vẫn giữ mùa thu */if(laTrung())return'thu';const m=now.getMonth()+1;return m<=3?'xuan':m<=7?'ha':m<=9?'thu':'dong'};
  /* (31/12) Noel: 20–28/12 – trong mùa đông thì treo thêm đồ Giáng sinh */
@@ -19,6 +19,8 @@
   const laDoan=()=>quanhLe(5,5);
   /* Trung thu: 9 ngày, từ 7 ngày trước rằm tháng 8 âm đến hết hôm sau – trong mùa thu */
   const laTrung=()=>quanhLe(8,15);
+  /* Nguyên Tiêu: mùng 11 → 16 tháng Giêng, nối ngay sau giao diện Tết – trên nền mùa xuân */
+  const laNguyen=()=>{const l=lunar(NOW());return !!l&&l[0]===1&&l[1]>=11&&l[1]<=16};
   const valid=s=>s&&NAMES[s];
   let setting='auto',season='dong',parts=[],raf=0,last=0;
   const cv=document.getElementById('mua-fx'),cx=cv.getContext('2d'),tint=document.getElementById('mua-tint');
@@ -94,7 +96,7 @@
   }
   function build(){
     parts=[];if(fxOff||season==='tat'||RM||!CFG[season])return;
-    const c=CFG[season];const n=document.documentElement.classList.contains('gy-doan')?(W<700?7:14):document.documentElement.classList.contains('gy-trung')?0:Math.round(Math.max(22,Math.min(110,W*H/16000))*c.n*(document.documentElement.classList.contains('gy-noel')?.55:1));
+    const c=CFG[season];const n=document.documentElement.classList.contains('gy-doan')?(W<700?7:14):document.documentElement.classList.contains('gy-trung')||document.documentElement.classList.contains('gy-nguyen')?0:Math.round(Math.max(22,Math.min(110,W*H/16000))*c.n*(document.documentElement.classList.contains('gy-noel')?.55:1));
     for(let i=0;i<n;i++){const p={};spawn(p,true);parts.push(p)}
   }
   function frame(t){
@@ -125,7 +127,7 @@
     setting=valid(s)?s:'auto';
     season=setting==='auto'?autoSeason():setting;
     const t=TINT[season];tint.style.background=t||'transparent';tint.style.opacity=(t&&!fxOff)?1:0;
-    document.documentElement.classList.toggle('gy-tat-fx',!!fxOff);document.documentElement.classList.toggle('gy-trung',season==='thu'&&laTrung());document.documentElement.classList.toggle('gy-doan',season==='ha'&&laDoan());document.documentElement.classList.toggle('gy-noel',season==='dong'&&laNoel());document.documentElement.dataset.mua=season;
+    document.documentElement.classList.toggle('gy-tat-fx',!!fxOff);document.documentElement.classList.toggle('gy-nguyen',season==='xuan'&&laNguyen());document.documentElement.classList.toggle('gy-trung',season==='thu'&&laTrung());document.documentElement.classList.toggle('gy-doan',season==='ha'&&laDoan());document.documentElement.classList.toggle('gy-noel',season==='dong'&&laNoel());document.documentElement.dataset.mua=season;
     build();start();syncUI();calcFade();
     try{updateWord();renderStrip();if(amb||ambOn)ambStart()}catch(e){}
   }

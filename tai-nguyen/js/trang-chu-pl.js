@@ -10,10 +10,11 @@ var T={
  tet:{h:4,s:.68,giay:[[45,.85,.93],[42,.75,.84],[8,.55,.78]],chu:[2,.65,.32],ten:'Tết · đỏ son vàng kim'},
  trungthu:{h:188,s:.62,giay:[[45,.75,.94],[40,.65,.85],[32,.6,.74]],chu:[25,.6,.27],ten:'Trung thu · vàng trăng'},
  doan:{h:272,s:.46,giay:[[268,.6,.95],[268,.5,.87],[268,.45,.75]],chu:[268,.45,.27],ten:'Đoan Ngọ · tím hoa xương bồ, xanh cốm'},
+ nguyen:{h:238,s:.42,giay:[[40,.75,.94],[340,.6,.85],[238,.4,.7]],chu:[238,.45,.28],ten:'Nguyên Tiêu · chàm hoa đăng'},
  noel:{h:150,s:.38,giay:[[0,.55,.96],[355,.45,.9],[150,.3,.82]],chu:[150,.45,.2],ten:'Giáng sinh · xanh tùng đỏ'}
 };
-var G={"xuan": [["#FBEFF1", "#F4D9DE", "#E8B9C2"], "#7A2E44", ["#F3F8EE", "#E1EDD6", "#C5DBB8"], "#3F5A33"], "ha": [["#FCF1F0", "#F6DCDA", "#EDC0BD"], "#7A3B3B", ["#EEF8F5", "#D6EEE7", "#B5DDD0"], "#1F5A4E"], "thu": [["#FBF3E1", "#F2E0B8", "#E4C589"], "#6B4A12", ["#FBEDE6", "#F2D2C4", "#E2AE98"], "#7A3420"], "dong": [["#F5F7FA", "#E3E9F1", "#C9D5E4"], "#2D405A", ["#F3F1F7", "#E0DBEC", "#C6BEDB"], "#44395F"], "tet": [["#FCF4DC", "#F5E2A6", "#E9C86E"], "#7A4A06", ["#FCEDE8", "#F6CFC3", "#EBA595"], "#8E1E14"], "trungthu": [["#F3B49C", "#DE7F68", "#B4503F"], "#FFF6E2", ["#D9A3BF", "#B06A92", "#7D3F68"], "#FFF6E2"], "doan": [["#ECF7FE", "#BFE2F7", "#82BEE8"], "#174C78", ["#FAFBDD", "#EBF0A6", "#CFDB66"], "#4C5A10"], "noel": [["#FCEEEE", "#F4D3D3", "#E5AFAF"], "#7A1E24", ["#EEF5EF", "#D5E6D8", "#B3CFB8"], "#1F4A2C"]};
-var HALO={macdinh:'#F3D98B',xuan:'#F6B7C8',ha:'#9FDCC8',thu:'#F2C17A',dong:'#BFD6EE',tet:'#F4CF6A',trungthu:'#4E8FB0',noel:'#F3D98B',doan:'#F3E3A0'};
+var G={"nguyen": [["#F5A3B7", "#E0708F", "#BC4169"], "#FFF6EA", ["#A3A9E6", "#7880C8", "#50559F"], "#FFF6EA"], "xuan": [["#FBEFF1", "#F4D9DE", "#E8B9C2"], "#7A2E44", ["#F3F8EE", "#E1EDD6", "#C5DBB8"], "#3F5A33"], "ha": [["#FCF1F0", "#F6DCDA", "#EDC0BD"], "#7A3B3B", ["#EEF8F5", "#D6EEE7", "#B5DDD0"], "#1F5A4E"], "thu": [["#FBF3E1", "#F2E0B8", "#E4C589"], "#6B4A12", ["#FBEDE6", "#F2D2C4", "#E2AE98"], "#7A3420"], "dong": [["#F5F7FA", "#E3E9F1", "#C9D5E4"], "#2D405A", ["#F3F1F7", "#E0DBEC", "#C6BEDB"], "#44395F"], "tet": [["#FCF4DC", "#F5E2A6", "#E9C86E"], "#7A4A06", ["#FCEDE8", "#F6CFC3", "#EBA595"], "#8E1E14"], "trungthu": [["#F3B49C", "#DE7F68", "#B4503F"], "#FFF6E2", ["#D9A3BF", "#B06A92", "#7D3F68"], "#FFF6E2"], "doan": [["#ECF7FE", "#BFE2F7", "#82BEE8"], "#174C78", ["#FAFBDD", "#EBF0A6", "#CFDB66"], "#4C5A10"], "noel": [["#FCEEEE", "#F4D3D3", "#E5AFAF"], "#7A1E24", ["#EEF5EF", "#D5E6D8", "#B3CFB8"], "#1F4A2C"]};
+var HALO={macdinh:'#F3D98B',xuan:'#F6B7C8',ha:'#9FDCC8',thu:'#F2C17A',dong:'#BFD6EE',tet:'#F4CF6A',trungthu:'#4E8FB0',noel:'#F3D98B',doan:'#F3E3A0',nguyen:'#FFC978'};
 function hex2hsl(h){h=h.replace('#','');var r=parseInt(h.substr(0,2),16)/255,g=parseInt(h.substr(2,2),16)/255,b=parseInt(h.substr(4,2),16)/255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,s=0,hh=0;if(mx!==mn){var d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);hh=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;hh*=60}return[hh,s,l]}
 function hsl(h,s,l){h=((h%360)+360)%360;var c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r,g,b;if(h<60){r=c;g=x;b=0}else if(h<120){r=x;g=c;b=0}else if(h<180){r=0;g=c;b=x}else if(h<240){r=0;g=x;b=c}else if(h<300){r=x;g=0;b=c}else{r=c;g=0;b=x}function f(v){return('0'+Math.round((v+m)*255).toString(16)).slice(-2)}return'#'+f(r)+f(g)+f(b)}
 var HO=['#3F6670','#638B92','#9FBCC0','#7FA2A8','#C9DADB','#57808A','#7EA1A7','#A9C3C6','#2F5058','#6F959C','#4F7880','#1F3A40','#49717E','#AEC1C6','#8FACC3','#E1EBEC','#EEF4F4'];
@@ -23,6 +24,7 @@ function chonKhoa(){var m=document.documentElement.dataset.mua||'',d=new Date();
   if(m==='dong'&&document.documentElement.classList.contains('gy-noel'))return'noel';
   if(m==='ha'&&document.documentElement.classList.contains('gy-doan'))return'doan';
   if(m==='thu'&&document.documentElement.classList.contains('gy-trung'))return'trungthu';
+  if(m==='xuan'&&document.documentElement.classList.contains('gy-nguyen'))return'nguyen';
   return T[m]?m:'macdinh'}
 var st=document.createElement('style');st.id='pl-mua';document.head.appendChild(st);
 function ap(){luuGoc();var k=chonKhoa(),t=T[k],map={};

@@ -516,7 +516,7 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
   <div id="mua-stat"></div>
   <div class="st" id="mua-st"></div>
 </div>
-<script src="tai-nguyen/js/trang-chu-2.js?v=19"></script>
+<script src="tai-nguyen/js/trang-chu-2.js?v=20"></script>
 
 
 
@@ -859,7 +859,7 @@ html[data-mua="xuan"] svg.gar{display:block}
 
 </style>
 <script src="tai-nguyen/js/trang-chu-4.js?v=1"></script>
-<script src="tai-nguyen/js/trang-chu-pl.js?v=3"></script>
+<script src="tai-nguyen/js/trang-chu-pl.js?v=4"></script>
 <style>
 /* ===== Bảng tin 公告 (tai-nguyen/js/bang-tin.js) – nằm trong #cam-nhan nên đổi màu theo mùa cùng Lời nhắn ===== */
 #bang-tin{padding:0 0 40px}
@@ -1787,7 +1787,7 @@ html.gy-tat-fx .xtl .gio{display:none}
 <script>
 (function(){
   const NS='http://www.w3.org/2000/svg',A='tai-nguyen/anh/xt-',D=document.documentElement,$=s=>document.querySelector(s),f1=n=>Math.round(n*10)/10;
-  const MUA=()=>D.dataset.mua==='xuan'?'xuan':D.dataset.mua==='thu'&&!D.classList.contains('gy-trung')?'thu':'';
+  const MUA=()=>D.dataset.mua==='xuan'?(D.classList.contains('gy-nguyen')?'':'xuan'):D.dataset.mua==='thu'&&!D.classList.contains('gy-trung')?'thu':'';
   const cb=(a,b,c,d,t)=>{const u=1-t;return[u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]]};
   const TINH=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const LP="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23E9742A'/%3E%3Cstop offset='1' stop-color='%23A92E14'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M50 4 58 24 70 16 68 38 90 30 82 48 98 52 78 66 82 82 60 76 56 96 50 96 46 96 40 76 18 82 22 66 2 52 18 48 10 30 32 38 30 16 42 24Z'/%3E%3Cpath d='M50 96V40M50 62 30 44M50 62 70 44M50 78 36 68M50 78 64 68' stroke='%237A1F0C' stroke-width='2.4' fill='none' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E",PHONG=[LP,'tai-nguyen/anh/8408592eb8.webp',LP];
@@ -2147,6 +2147,128 @@ html[data-mua="ha"]:not(.gy-doan) svg.hday{display:block}
   addEventListener('resize',()=>{clearTimeout(mua._t);mua._t=setTimeout(()=>{if(HA()){day();chu()}},190)});
   const tg=document.getElementById('tags');if(tg)new MutationObserver(()=>{if(HA())setTimeout(day,0)}).observe(tg,{childList:true});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(HA())chu()});
+  mua();
+})();
+</script>
+
+<style id="nguyen-tieu">
+/* ===== TẾT NGUYÊN TIÊU (mùng 11 → 16 tháng Giêng, nối ngay sau giao diện Tết): đêm hội hoa đăng, bánh trôi, đèn trời ===== */
+html[data-mua="xuan"].gy-nguyen{--fb-bg:#F3C3C4;--vang-tram:#C98A4A;background:#F6BFC0}
+html[data-mua="xuan"].gy-nguyen body{background:transparent}
+html.gy-nguyen #le-nen{display:block;background:linear-gradient(180deg,#FFEBD3 0%,#FFDCC6 16%,#FCC9BE 34%,#F2B7C2 54%,#DFA8C8 76%,#C99BCB 100%)}
+html.gy-nguyen #gy-bn{background:#8C2B52!important}
+html.gy-nguyen #x-fw,html.gy-nguyen svg.xsea,html.gy-nguyen .xt-con.en,html.gy-nguyen .gl-t .xtl{display:none!important}
+html[data-mua="xuan"].gy-nguyen .hero h1{color:#5B1A3A}
+html[data-mua="xuan"].gy-nguyen .hero h1 em,html[data-mua="xuan"].gy-nguyen .hero h1 em .gl-t{color:#C0283F;text-shadow:0 0 14px rgba(255,214,140,.9),0 1px 0 rgba(255,246,226,.8)}
+html[data-mua="xuan"].gy-nguyen .hero h1 em{margin-top:.14em}
+html[data-mua="xuan"].gy-nguyen .hero h1 em .gl-t{padding:0 .12em .28em .04em;margin:-.14em -.12em -.28em -.04em;line-height:1.25;background:linear-gradient(105deg,rgba(255,196,90,0) 45%,rgba(255,196,84,.9) 48.6%,#FFE9A0 50%,rgba(255,196,84,.9) 51.4%,rgba(255,196,90,0) 55%) 130% 0/260% 100% no-repeat,linear-gradient(180deg,#E8432F 22%,#C31B34 50%,#8A1038 78%);-webkit-background-clip:text;background-clip:text;animation:nt-luot 7s ease-in-out 1.2s infinite;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.55px rgba(158,20,46,.85);text-shadow:none}
+@media (max-width:700px){html[data-mua="xuan"].gy-nguyen .hero h1 em{padding-right:.95em}}
+html[data-mua="xuan"].gy-nguyen .quote-han,html[data-mua="xuan"].gy-nguyen .desk .cap .han{color:#A2324F}
+html[data-mua="xuan"].gy-nguyen .hero .lead{color:#5E2A42}html[data-mua="xuan"].gy-nguyen .guide{color:#64304A}
+html[data-mua="xuan"].gy-nguyen .guide i{background:#FFF3DC;color:#B0263F}
+html[data-mua="xuan"].gy-nguyen .bar{background:rgba(255,231,212,.82);border-bottom-color:rgba(160,60,80,.22)}
+html[data-mua="xuan"].gy-nguyen .bar .nav a:not(.lop-toi){color:#6A2240}
+html[data-mua="xuan"].gy-nguyen #cam-nhan .eyebrow,html[data-mua="xuan"].gy-nguyen .contact .eyebrow{color:#A3243F}
+html[data-mua="xuan"].gy-nguyen #cam-nhan .head h2,html[data-mua="xuan"].gy-nguyen .contact h2{color:#5B1A3A}
+html[data-mua="xuan"].gy-nguyen #cam-nhan .knot{color:#C0283F}
+html[data-mua="xuan"].gy-nguyen #cam-nhan .ghost{color:#5B1A3A;border-color:rgba(91,26,58,.45)}
+html[data-mua="xuan"].gy-nguyen #bang-tin .bt-the{background:rgba(255,247,236,.72);border-color:rgba(200,120,110,.5)}
+html[data-mua="xuan"].gy-nguyen .contact,html[data-mua="xuan"].gy-nguyen .contact p,html[data-mua="xuan"].gy-nguyen .contact .inner,html[data-mua="xuan"].gy-nguyen .contact .inner>div,html[data-mua="xuan"].gy-nguyen .contact .gift,html[data-mua="xuan"].gy-nguyen .contact .gift li{color:#55203C}
+html[data-mua="xuan"].gy-nguyen footer{background:#6E2450!important;color:#FBE6DC!important}
+html.gy-nguyen .wave{-webkit-mask-image:linear-gradient(#000 35%,transparent 96%);mask-image:linear-gradient(#000 35%,transparent 96%)}html.gy-nguyen .wave .lay:nth-child(1) path{fill:#FFF1E4!important;fill-opacity:.3!important}html.gy-nguyen .wave .lay:nth-child(2) path{fill:#FFF1E4!important;fill-opacity:.24!important}html.gy-nguyen .wave .lay:nth-child(3) path{fill:#FFF1E4!important;fill-opacity:.16!important}
+/* đèn trời bay lên sau nội dung */
+.nt-troi{display:none}html.gy-nguyen .nt-troi{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.nt-troi i{position:absolute;top:100%;left:var(--l);width:var(--w);will-change:transform;animation:nt-len var(--t) linear var(--dl) infinite}
+.nt-troi i::before{content:"";position:absolute;left:-75%;right:-75%;top:-20%;bottom:-45%;background:radial-gradient(closest-side,rgba(255,196,92,.6),rgba(255,176,80,.2) 55%,rgba(255,176,80,0))}
+.nt-troi img{position:relative;display:block;width:100%;height:auto;transform-origin:50% 90%;animation:nt-lac var(--s) ease-in-out infinite alternate}
+@keyframes nt-len{0%{transform:translate3d(0,0,0)}25%{transform:translate3d(var(--x),calc(-29vh - 40px),0)}50%{transform:translate3d(0,calc(-58vh - 80px),0)}75%{transform:translate3d(calc(var(--x)*-1),calc(-87vh - 120px),0)}100%{transform:translate3d(0,calc(-116vh - 160px),0)}}
+@keyframes nt-lac{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+/* lồng đèn */
+.tbr .nto{display:none}html.gy-nguyen .tbr .nto{display:block}
+.nt-dt{transform-box:fill-box;transform-origin:50% 0;animation:tt-dd var(--d,4.4s) ease-in-out var(--x,0s) infinite alternate}
+.nt-q{animation:nt-sang var(--g,6s) ease-in-out var(--k,0s) infinite}
+@keyframes nt-sang{0%,100%{opacity:.3}18%,45%{opacity:1}70%{opacity:.45}}
+svg.ntsea{display:none;position:absolute;left:0;top:0;width:100%;height:150px;pointer-events:none;overflow:visible}
+html.gy-nguyen svg.ntsea{display:block}
+.rope svg.line[style*="display: none"]~svg.ntsea{display:none!important}
+/* chữ o = lồng đèn, sau chữ là bát bánh trôi; vệt sáng vàng lướt qua tên */
+@keyframes nt-luot{0%{background-position:130% 0,0 0}38%,100%{background-position:-30% 0,0 0}}
+.ntc .tha{animation:nt-tha 1.7s cubic-bezier(.3,.1,.3,1) both}
+@keyframes nt-tha{0%{opacity:0;transform:translateY(-70px)}35%{opacity:1;transform:translateY(7px)}55%{transform:translateY(-6px)}75%{transform:translateY(2.5px)}100%{transform:none}}
+.ntc .dom{opacity:0;animation:nt-dom var(--d) ease-out var(--k) infinite}
+@keyframes nt-dom{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-58px) scale(.2)}}
+/* bánh trôi nhảy khỏi bát rồi rơi lại */
+.ntc .nx{animation:nt-nx 5.6s linear var(--k) infinite}.ntc .ny{animation:nt-ny 5.6s linear var(--k) infinite}
+@keyframes nt-nx{0%,40%{transform:none}62%,100%{transform:translateX(var(--x))}}
+@keyframes nt-ny{0%,40%{opacity:0;transform:translateY(9px) scale(.95);animation-timing-function:linear}41%{opacity:1;transform:translateY(6px);animation-timing-function:cubic-bezier(.15,.6,.4,1)}50%{opacity:1;transform:translateY(var(--h));animation-timing-function:cubic-bezier(.6,0,.85,.4)}60%{opacity:1;transform:translateY(5px) scale(1.08,.9)}62%,100%{opacity:0;transform:translateY(10px)}}
+.ntc .vn{opacity:0;animation:nt-vn 5.6s linear var(--k) infinite}
+@keyframes nt-vn{0%,59%{opacity:0;transform:scale(.3)}61%{opacity:1;transform:scale(.6);animation-timing-function:ease-out}72%,100%{opacity:0;transform:scale(1.7)}}
+.gl-t .nO{visibility:hidden}
+.gl-t .ntc{-webkit-text-stroke:0;position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ntc .ld{animation:nt-ld 4.6s ease-in-out infinite alternate}@keyframes nt-ld{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.ntc .bat{animation:nt-bat 5.6s ease-in-out infinite}
+@keyframes nt-bat{0%,36%,59%,86%,100%{transform:none}39%{transform:scale(1.04,.94)}42%{transform:scale(.98,1.03)}61%{transform:scale(1.05,.92) rotate(2deg)}66%{transform:rotate(-3.5deg)}72%{transform:rotate(2.4deg)}79%{transform:rotate(-1deg)}}
+.ntc .kh{opacity:0;animation:nt-khoi 4.2s ease-out var(--k) infinite}
+@keyframes nt-khoi{0%{opacity:0;transform:translateY(6px) scaleX(.6)}22%{opacity:.95}65%{opacity:.5}100%{opacity:0;transform:translateY(-26px) scaleX(1.5)}}
+html.gy-nguyen.gy-tat-fx .nt-troi{display:none}
+@media (prefers-reduced-motion:reduce){.nt-troi i{top:var(--y);animation:none}.nt-troi img,.nt-dt,.nt-q,.ntc *,html.gy-nguyen .hero h1 em .gl-t{animation:none!important}.ntc .ny{opacity:0}}
+</style>
+<script>
+(function(){
+  const NS='http://www.w3.org/2000/svg',A='tai-nguyen/anh/',D=document.documentElement,$=s=>document.querySelector(s),f1=n=>Math.round(n*10)/10;
+  const NT=()=>D.dataset.mua==='xuan'&&D.classList.contains('gy-nguyen');
+  const cb=(a,b,c,d,t)=>{const u=1-t;return[u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]]};
+  /* kiểu đèn: [ảnh, rộng/cao, màu quầng] */
+  const DEN={do:['tt-den1',166/300,'255,120,60'],vang:['nt-den-vang',166/300,'255,190,70'],tim:['nt-den-tim',166/300,'255,130,210'],hong:['nt-den-hong',103/300,'255,140,150'],ngoc:['nt-den-ngoc',103/300,'150,240,225']};
+  const QUANG='<defs>'+Object.keys(DEN).map(k=>`<radialGradient id="ntq-${k}"><stop offset="0" stop-color="#FFF6D2" stop-opacity=".95"/><stop offset=".4" stop-color="rgb(${DEN[k][2]})" stop-opacity=".5"/><stop offset="1" stop-color="rgb(${DEN[k][2]})" stop-opacity="0"/></radialGradient>`).join('')+'</defs>';
+  /* i: thứ tự sáng lên */
+  const den=(k,x,y,dy,h,i,mau)=>{const q=DEN[k],w=h*q[1],r=h*.46,cy=y+dy+h*.27;return`<g transform="translate(${f1(x)} ${f1(y)})"><g class="nt-dt" style="--d:${f1(3.7+i%4*.5)}s;--x:${f1(-i*.9)}s"><path d="M0 0V${f1(dy+2)}" stroke="${mau||'#B4271C'}" stroke-width="1.5"/><g class="nt-q" style="--k:${f1(i*.45)}s"><circle cx="0" cy="${f1(cy-y)}" r="${f1(r)}" fill="url(#ntq-${k})"/></g><image href="${A}${q[0]}.webp" x="${f1(-w/2)}" y="${f1(dy)}" width="${f1(w)}" height="${f1(h)}"/><g class="nt-q" style="--k:${f1(i*.45)}s"><ellipse cx="0" cy="${f1(cy-y)}" rx="${f1(w*.38)}" ry="${f1(h*.17)}" fill="url(#ntq-${k})" opacity=".6"/></g></g></g>`};
+  function troi(){
+    if($('.nt-troi'))return;const d=document.createElement('div');d.className='nt-troi';d.setAttribute('aria-hidden','true');const mb=innerWidth<700;
+    /* [trái %, rộng, giây, lệch giờ, lắc ngang, độ đậm] – chỗ có chữ thì đèn nhỏ và mờ, hai mép và giữa trang thì to rõ */
+    const S=mb?[[-3,30,36,-4,8,.8],[90,32,33,-20,-10,.85],[24,13,58,-34,16,.45],[66,14,54,-8,-14,.45],[93,18,48,-40,-8,.6],[0,17,50,-27,9,.6],[46,11,64,-52,12,.4]]:[[.6,40,36,-5,12,.85],[50,50,34,-21,18,.92],[96,44,38,-12,-14,.85],[12,18,62,-40,24,.42],[56,28,48,-36,20,.75],[30,16,66,-14,22,.4],[45,24,52,-3,-16,.65],[90,24,54,-44,-14,.65],[70,18,60,-28,18,.5],[3,22,56,-30,12,.6]];
+    d.innerHTML=S.map((s,i)=>`<i style="--l:${s[0]}%;--w:${s[1]}px;--t:${s[2]}s;--dl:${s[3]}s;--x:${s[4]}px;--s:${f1(3.2+i%4*.6)}s;--y:${12+i*37%70}%;opacity:${s[5]}"><img src="${A}nt-den-troi.webp" alt=""></i>`).join('');
+    document.body.prepend(d);
+  }
+  function canh(){
+    const sv=$('.art svg.tbr');if(!sv||sv.querySelector('.nto'))return;
+    const C=[[-18,142],[38.5,135],[98,121.4],[148,103.9],[196.5,91],[241,87.6],[294,76.6],[352.6,51.7],[400,41],[444.5,64.6],[495.5,71.7]],Y=x=>{for(let i=0;i<C.length-1;i++)if(x<=C[i+1][0]){const a=C[i],b=C[i+1];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return 70};
+    sv.insertAdjacentHTML('beforeend',`<g class="nto">${QUANG}${den('do',466,Y(466),16,124,0)}${den('hong',406,Y(406),10,96,1)}${den('vang',348,Y(348)-2,8,84,2)}${den('tim',150,Y(150),12,92,3)}${den('ngoc',92,Y(92),8,82,4)}${den('do',34,Y(34),14,112,5)}</g>`)}
+  function day(){
+    const rope=$('#rope');if(!rope)return;let sv=rope.querySelector('svg.ntsea');
+    if(!sv){sv=document.createElementNS(NS,'svg');sv.setAttribute('class','ntsea');sv.setAttribute('aria-hidden','true');const l=rope.querySelector('svg.line');l?l.after(sv):rope.prepend(sv)}
+    const W=rope.clientWidth;if(!W)return;sv.setAttribute('viewBox',`0 0 ${W} 150`);
+    const m=W<700,P=[[0,m?14:8],[W*.25,m?28:52],[W*.75,m?28:52],[W,m?14:8]],d=`M${P[0]}C${P[1]} ${P[2]} ${P[3]}`;
+    /* dây lụa đỏ hai sợi xoắn, chỉ vàng quấn */
+    const N=Math.round(W/3),s=['',''];for(let i=0;i<=N;i++){const t=i/N,p=cb(...P,t),g=Math.sin(t*W/(m?13:16)*3.1416)*(m?1.5:2);s[0]+=(i?'L':'M')+f1(p[0])+' '+f1(p[1]+g);s[1]+=(i?'L':'M')+f1(p[0])+' '+f1(p[1]-g)}
+    let o=QUANG+`<path d="${s[0]}" stroke="#8E1626" stroke-width="${m?2.6:3.4}" fill="none" stroke-linecap="round"/><path d="${s[1]}" stroke="#D93A44" stroke-width="${m?2.4:3.1}" fill="none" stroke-linecap="round"/><path d="${s[1]}" stroke="#FFD27A" stroke-width=".9" fill="none" stroke-linecap="round" transform="translate(0 -.7)"/>`;
+    const nut=(t,c)=>{const p=cb(...P,t);return`<g transform="translate(${f1(p[0])} ${f1(p[1])}) rotate(45) scale(${c})"><rect x="-4.6" y="-4.6" width="9.2" height="9.2" rx="1.6" fill="#D93A44" stroke="#8E1626" stroke-width="1"/><path d="M-4.6 -1.5H4.6M-4.6 1.5H4.6M-1.5 -4.6V4.6M1.5 -4.6V4.6" stroke="#FFD27A" stroke-width=".8"/><circle cx="-5.6" cy="-5.6" r="2.4" fill="none" stroke="#D93A44" stroke-width="1.7"/><circle cx="5.6" cy="5.6" r="2.4" fill="none" stroke="#D93A44" stroke-width="1.7"/></g>`};
+    const L=m?[['do',.032,3,58],['vang',.342,1,33],['tim',.658,1,33],['do',.968,3,58]]:[['do',.026,8,106],['vang',.212,6,74],['ngoc',.356,4,74],['tim',.5,6,74],['hong',.644,4,74],['vang',.788,6,74],['do',.974,8,106]];
+    L.forEach((l,i)=>{const p=cb(...P,l[1]);o+=den(l[0],p[0],p[1]+1,l[2],l[3],i)+nut(l[1],m?.8:1.1)});
+    sv.innerHTML=o;
+  }
+  /* 1em = 100 */
+  function chu(){document.querySelectorAll('.gl-t').forEach(e=>{
+    e.querySelectorAll('.ntc').forEach(x=>x.remove());let g=e.querySelector('.nO');
+    if(!NT()){if(g){g.replaceWith(g.textContent);e.normalize()}return}
+    if(!g){const w=document.createTreeWalker(e,4);let n;while(n=w.nextNode()){const i=n.data.indexOf('o');if(i>=0){const k=n.splitText(i);k.splitText(1);g=document.createElement('span');g.className='nO';k.before(g);g.append(k);break}}}if(!g)return;
+    const F=parseFloat(getComputedStyle(e).fontSize),R=e.getBoundingClientRect(),q=g.getBoundingClientRect(),W=R.width/F*100,H=R.height/F*100;if(!W)return;
+    const by=(q.top+q.height/2-R.top)/F*100+34.5,cx=(q.left+q.width/2-R.left)/F*100+1;
+    /* chữ o = lồng đèn tròn (thân đèn vừa đúng khuôn chữ o), tua ngắn dưới chân chữ */
+    const lw=54,lh=lw*300/166,ly=by+2-lh*.485,cat=lh*.735;
+    /* bát bánh trôi đặt sau chữ shi */
+    const w1=document.createTreeWalker(e,4);let n1,ix=W;while(n1=w1.nextNode()){const m=/i(?=\s*$)/.exec(n1.data);if(m){const r=document.createRange();r.setStart(n1,m.index);r.setEnd(n1,m.index+1);ix=(r.getBoundingClientRect().right-R.left)/F*100}}
+    const w=86,h=w*188/300,bx=ix+13,y=by+4-h,kh=(x,k)=>`<path class="kh" style="--k:${k}s;transform-origin:${f1(bx+x)}px ${f1(y)}px" d="M${f1(bx+x)} ${f1(y+4)}c-6 -7 6 -11 0 -19s5 -10 0 -17" stroke="#fff" stroke-width="4.2" stroke-linecap="round" fill="none" filter="url(#ntm)"/>`;
+    e.insertAdjacentHTML('beforeend',`<svg class="ntc" viewBox="0 0 ${f1(W)} ${f1(H)}" aria-hidden="true">${QUANG}<defs><filter id="ntm" x="-200%" y="-30%" width="500%" height="160%"><feGaussianBlur stdDeviation="1.7"/></filter></defs>
+<g class="nt-q" style="--g:4.6s"><circle cx="${f1(cx)}" cy="${f1(by-24)}" r="52" fill="url(#ntq-vang)" opacity=".85"/></g>${[[-10,3.4,0,-7],[4,4.1,-1.3,8],[12,3.7,-2.4,5],[-3,4.6,-3.1,-10]].map(q=>`<circle class="dom" style="--d:${q[1]}s;--k:${q[2]}s;--x:${q[3]}px;transform-origin:${f1(cx+q[0])}px ${f1(ly+8)}px" cx="${f1(cx+q[0])}" cy="${f1(ly+8)}" r="2.5" fill="#FFB52E"/>`).join('')}<g class="tha"><g class="ld" style="transform-origin:${f1(cx)}px ${f1(ly-6)}px"><path d="M${f1(cx-3)} ${f1(ly+1)}C${f1(cx-6)} ${f1(ly-9)} ${f1(cx+6)} ${f1(ly-9)} ${f1(cx+3)} ${f1(ly+1)}" stroke="#B4271C" stroke-width="1.6" fill="none"/><svg x="${f1(cx-lw/2)}" y="${f1(ly)}" width="${lw}" height="${f1(cat)}" viewBox="0 0 166 ${f1(300*.735)}"><image href="${A}tt-den1.webp" width="166" height="300" style="filter:saturate(1.45) contrast(1.08)"/></svg><g class="nt-q" style="--g:4.6s"><ellipse cx="${f1(cx)}" cy="${f1(by-23)}" rx="20" ry="18" fill="url(#ntq-vang)" opacity=".4"/></g></g></g>
+<ellipse cx="${f1(bx+w/2)}" cy="${f1(by+4)}" rx="31" ry="4" fill="#6B1E33" opacity=".22"/><g class="bat" style="transform-origin:${f1(bx+w/2)}px ${f1(by+4)}px"><image href="${A}nt-bat.webp" x="${f1(bx)}" y="${f1(y)}" width="${w}" height="${f1(h)}"/></g>${[['trang',30,24,-34,0,17],['hong',52,-20,-27,-2.8,15.5]].map(v=>`<ellipse class="vn" style="--k:${v[4]}s;transform-origin:${f1(bx+v[1]+v[2])}px ${f1(y+16)}px" cx="${f1(bx+v[1]+v[2])}" cy="${f1(y+16)}" rx="9" ry="2.8" fill="none" stroke="#fff" stroke-width="1.4"/><g class="nx" style="--k:${v[4]}s;--x:${v[2]}px"><g class="ny" style="--k:${v[4]}s;--h:${v[3]}px;transform-origin:${f1(bx+v[1])}px ${f1(y+10)}px"><image href="${A}nt-vien-${v[0]}.webp" x="${f1(bx+v[1]-v[5]/2)}" y="${f1(y+10-v[5]/2)}" width="${v[5]}" height="${v[5]}"/></g></g>`).join('')}${kh(28,0)}${kh(43,-1.5)}${kh(57,-2.9)}</svg>`);
+  })}
+  let cu=null;function mua(){const m=NT();if(m===cu)return;cu=m;chu();if(m){troi();canh();day()}}
+  new MutationObserver(mua).observe(D,{attributes:true,attributeFilter:['data-mua','class']});
+  addEventListener('resize',()=>{clearTimeout(mua._t);mua._t=setTimeout(()=>{if(NT()){day();chu()}},190)});
+  const tg=document.getElementById('tags');if(tg)new MutationObserver(()=>{if(NT())setTimeout(day,0)}).observe(tg,{childList:true});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(NT())chu()});
+  addEventListener('load',()=>{if(NT())canh()});
   mua();
 })();
 </script>
