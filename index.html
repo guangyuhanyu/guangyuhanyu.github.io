@@ -1753,6 +1753,14 @@ html[data-mua="xuan"] .hero h1 em{margin-top:.12em}
 @keyframes xt-no{from{opacity:0;transform:scale(.25) rotate(-30deg)}to{opacity:1;transform:none}}
 .xtl .dua{transform-box:fill-box;transform-origin:0 100%;animation:xt-dua 5.5s ease-in-out infinite alternate}
 @keyframes xt-dua{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+.xtl .nb{animation:xt-nob 4.6s cubic-bezier(.3,.1,.25,1) var(--dl,0s) both}
+@keyframes xt-nob{0%{opacity:0;transform:scale(.06) rotate(-80deg)}10%{opacity:1}35%{transform:scale(.34) rotate(-48deg)}100%{opacity:1;transform:none}}
+.xtl .nl{animation:xt-nol 3.4s cubic-bezier(.3,.1,.25,1) var(--dl,0s) both}
+@keyframes xt-nol{0%{opacity:0;transform:scale(.08) rotate(24deg)}15%{opacity:1}100%{opacity:1;transform:none}}
+.xtl .cd{animation:xt-cd var(--d,5s) ease-in-out var(--dd,0s) infinite alternate}
+@keyframes xt-cd{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
+.xtl .lt{animation:xt-lt var(--d,3.4s) ease-in-out var(--dd,0s) infinite alternate}
+@keyframes xt-lt{from{transform:rotate(-13deg) scale(.96)}to{transform:rotate(13deg) scale(1.04)}}
 .gl-t .xO{visibility:hidden}
 html[data-mua="thu"]:not(.gy-trung) .gl-t .mdot::after{display:none}
 .xtl .gio{opacity:0;animation:xt-gio 11s linear var(--dl,0s) infinite}
@@ -1791,7 +1799,7 @@ html.gy-tat-fx .xtl .gio{display:none}
   const cb=(a,b,c,d,t)=>{const u=1-t;return[u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]]};
   const TINH=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const LP="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23E9742A'/%3E%3Cstop offset='1' stop-color='%23A92E14'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M50 4 58 24 70 16 68 38 90 30 82 48 98 52 78 66 82 82 60 76 56 96 50 96 46 96 40 76 18 82 22 66 2 52 18 48 10 30 32 38 30 16 42 24Z'/%3E%3Cpath d='M50 96V40M50 62 30 44M50 62 70 44M50 78 36 68M50 78 64 68' stroke='%237A1F0C' stroke-width='2.4' fill='none' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E",PHONG=[LP,'tai-nguyen/anh/8408592eb8.webp',LP];
-  const TLH=220/230;
+  const TLH=220/230;let NO0=performance.now();
   const duong=W=>{const m=W<700;return[[0,m?14:8],[W*.25,m?28:52],[W*.75,m?28:52],[W,m?14:8]]};
   /* khung từng chữ cái, đơn vị 1em = 100 */
   function chuCai(e,re){const w=document.createTreeWalker(e,4);let n,kq=null;while(n=w.nextNode()){const m=re.exec(n.data);if(m){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+1);kq=r.getBoundingClientRect();break}}return kq}
@@ -1803,10 +1811,20 @@ html.gy-tat-fx .xtl .gio{display:none}
     const o=re=>{const q=chuCai(e,re);return q&&{x:(q.left-R.left)/F*100,w:q.width/F*100,day:(q.top+q.height/2-R.top)/F*100+34.5}};
     const G=o(/G/),I=o(/i(?=\s*$)/),O=o(/o/);if(!G||!I||!O)return;let h='';
     if(mu==='xuan'){
-      const by=G.day,s=80;
-      h=`<g transform="translate(${f1(G.x-36)} ${f1(by-114)})"><g class="no" style="--o:0% 100%"><g class="dua"><image href="${A}nhanh-dao.webp" width="${f1(s*334/300)}" height="${s}"/></g></g></g>`
-       +`<g transform="translate(${f1(I.x+I.w*.5-9)} ${f1(by-85)})"><g class="no" style="--dl:.7s"><image href="${A}hoa-dao.webp" width="28" height="28"/></g></g>`
-       +`<g transform="translate(${f1(I.x+I.w-3)} ${f1(by-14)}) rotate(40 9 9)"><g class="no" style="--dl:1.1s"><image href="${A}hoa-dao.webp" width="19" height="19"/></g></g>`;
+      /* các chùm đào mọc dọc theo chữ: cành lá vươn ra trước, rồi từng bông hé nở chậm từ trái sang phải, nở xong đung đưa mãi */
+      const by=G.day,qua=(performance.now()-NO0)/1000,dl=t=>`--dl:${f1(t-qua)}s`,o1=(t)=>o(t)||G;let n=0;
+      const bong=(x,y,c,q,t)=>{n++;return`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${q})"><g class="nb" style="${dl(t)}"><g class="lt" style="--d:${3.1+n%5*.45}s;--dd:${-n*.8}s"><image href="${A}hoa-dao.webp" x="${f1(-c/2)}" y="${f1(-c/2)}" width="${f1(c)}" height="${f1(c)}"/></g></g></g>`};
+      const la=(c,q,lat,t)=>`<g transform="rotate(${q}) scale(${lat} 1)"><g class="nl" style="${dl(t)}"><image href="${A}la-nu.webp" x="${f1(-c*.046)}" y="${f1(-c*.685)}" width="${f1(c*130/216)}" height="${f1(c)}"/></g></g>`;
+      const cum=(x,y,t,l,b)=>`<g transform="translate(${f1(x)} ${f1(y)})"><g class="cd" style="--d:${4.4+n%3*.6}s;--dd:${-n*.7}s">${l.map(a=>la(a[0],a[1],a[2],t)).join('')}${b.map((a,i)=>bong(a[0],a[1],a[2],a[3],t+.9+i*.9)).join('')}</g></g>`;
+      const N1=o1(/n/),U=o1(/u(?=\s|$)/),L=o1(/L/),S=o1(/s/),H=o1(/h/),g2=o1(/g/);
+      h=cum(G.x+13,by-62,.2,[[62,-6,1],[50,-34,-1]],[[-20,4,34,10],[-2,-13,32,50],[4,12,30,95],[-34,-12,20,30],[-24,24,17,70]])
+       +cum(N1.x+N1.w*.55,by-51,1.8,[[34,-16,1]],[[-5,-2,20,20],[8,-7,14,60]])
+       +cum(U.x+U.w-1,by-50,2.8,[[40,4,1],[32,-20,-1]],[[-7,-3,24,35],[8,-9,19,80],[5,7,14,10]])
+       +cum(L.x+20,by-70,3.8,[[50,6,1],[42,-28,-1]],[[-12,-1,28,15],[7,-9,25,60],[10,9,18,100]])
+       +cum(S.x+S.w*.62,by-51,5,[[32,-10,1]],[[-3,-2,19,45],[9,-6,13,5]])
+       +cum(I.x+I.w*.5+3,by-72,6,[[56,22,1],[44,-22,-1]],[[-12,1,30,25],[9,-9,27,70],[13,12,21,110],[-3,-19,18,0]])
+       +cum(L.x+L.w-3,by-3,5.4,[],[[0,0,17,20],[10,3,11,70]])
+       +cum(I.x+I.w+3,by-6,7.4,[[34,40,1]],[[0,0,20,40],[-10,5,12,10]]);
     }else{
       const by=O.day,cx=O.x+O.w/2+1.5,r=28;
       h=`<ellipse class="bong" cx="${f1(cx+1)}" cy="${f1(by+4.5)}" rx="19" ry="3.2" fill="#6B2E0C"/><g class="roi"><g class="lac" style="transform-origin:${f1(cx)}px ${f1(by+2)}px"><image href="${A}hong.webp" x="${f1(cx-r)}" y="${f1(by+3-r*2*TLH)}" width="${r*2}" height="${f1(r*2*TLH)}"/></g></g>`;
@@ -1874,7 +1892,7 @@ html.gy-tat-fx .xtl .gio{display:none}
   }
   const day=()=>{const m=MUA();if(m==='xuan')dayXuan();else if(m==='thu')dayThu()};
   let cu=null;
-  function mua(){const m=MUA();if(m!==cu){cu=m;chu();day()}}
+  function mua(){const m=MUA();if(m!==cu){cu=m;NO0=performance.now();chu();day()}}
   new MutationObserver(mua).observe(D,{attributes:true,attributeFilter:['data-mua','class']});
   addEventListener('resize',()=>{clearTimeout(mua._t);mua._t=setTimeout(()=>{if(MUA()){day();chu()}},190)});
   const tg=document.getElementById('tags');if(tg)new MutationObserver(()=>{if(MUA())setTimeout(day,0)}).observe(tg,{childList:true});
