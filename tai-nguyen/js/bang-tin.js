@@ -1,5 +1,5 @@
 /* Bảng tin 公告 trên trang chủ: Tin HSK (Thầy đăng trong web quản lý, mục Trang chủ → Bảng tin)
-   + Chữ Hán tuần này (ảnh story Thầy đã đánh dấu "Đã đăng" trong web quản lý).
+   + Bạn có biết? (phần dưới của ảnh story chữ Hán Thầy đã đánh dấu "Đã đăng"; chạm vào mới hiện cả ảnh có chữ).
    Dữ liệu lấy chung với trang-chu-tb.js (window.GY_TC / sự kiện 'gy-tc'). */
 (function () {
   var CH = ['01-ta', '02-beng', '03-mai', '04-bei', '05-kan', '06-jia', '07-ming', '08-jiong', '09-pingpang', '10-aotu', '11-chen', '12-bi', '13-wang'];
@@ -31,19 +31,19 @@
     var tuan = da.slice().reverse().slice(0, 6);
     var hien = tin.filter(function (t) { return t.ghim; }); tin.forEach(function (t) { if (!t.ghim && hien.length < 3) hien.push(t); });
     goc.hidden = false;
-    goc.innerHTML = '<div class="head"><span class="eyebrow">Bảng tin · 公告</span><h2>Tin tức &amp; chữ Hán mỗi tuần</h2><div class="knot" data-svg="knot"></div></div>'
+    goc.innerHTML = '<div class="head"><span class="eyebrow">Bảng tin · 公告</span><h2>Tin tức &amp; Bạn có biết?</h2><div class="knot" data-svg="knot"></div></div>'
       + '<div class="bt-luoi' + (tin.length && tuan.length ? '' : ' mot') + '">'
       + (tin.length ? '<div class="bt-the"><h3>📰 Tin tức Hán ngữ <span class="han">汉语资讯</span></h3>' + hien.map(function (x) { return dongTin(x, tin.indexOf(x)); }).join('')
         + (tin.length > hien.length ? '<button class="xem" type="button" data-tat-ca>Xem tất cả tin (' + tin.length + ') →</button>' : '') + '</div>' : '')
-      + (tuan.length ? '<div class="bt-the chu"><h3>字 Chữ Hán tuần này</h3><img class="anh" id="btAnh" src="chu-han/chu-han-' + tuan[0] + '.jpg?v=' + V + '" alt="Chữ Hán tuần này" data-to>'
+      + (tuan.length ? '<div class="bt-the chu"><h3>💡 Bạn có biết? <span class="han">你知道吗</span></h3><button type="button" class="anh" data-to aria-label="Xem cả ảnh có chữ Hán"><img id="btAnh" src="chu-han/chu-han-' + tuan[0] + '.jpg?v=' + V + '" alt="Bạn có biết? Câu chuyện chữ Hán"></button>'
         + (tuan.length > 1 ? '<div class="tuan" aria-label="Các tuần trước">' + tuan.map(function (id, i) { return '<button type="button" class="' + (i ? '' : 'on') + '" data-ch="' + id + '"><img src="chu-han/nho-chu-han-' + id + '.jpg?v=' + V + '" alt=""></button>'; }).join('') + '</div>' : '')
-        + '<p class="ghi">Chạm ảnh để xem cả ảnh và phần “Bạn có biết?”</p></div>' : '')
+        + '<p class="ghi">Chạm vào ảnh để xem chữ Hán</p></div>' : '')
       + '</div>';
     var chepNut = function () { var k = document.querySelector('#cam-nhan > .inner > .head .knot'), d = goc.querySelector('.knot'); if (k && d && k.innerHTML.trim() && !d.innerHTML.trim()) d.innerHTML = k.innerHTML; }; chepNut(); setTimeout(chepNut, 400); setTimeout(chepNut, 1500);
     goc.onclick = function (ev) {
       var t = ev.target, a;
       if ((a = t.closest('[data-ch]'))) { goc.querySelector('#btAnh').src = 'chu-han/chu-han-' + a.dataset.ch + '.jpg?v=' + V; goc.querySelectorAll('[data-ch]').forEach(function (x) { x.classList.toggle('on', x === a); }); return; }
-      if (t.closest('[data-to]')) { document.querySelector('#btHop .k').style.removeProperty('--m'); moHop('<img class="lon" src="' + t.src + '" alt="">'); return; }
+      if (t.closest('[data-to]')) { document.querySelector('#btHop .k').style.removeProperty('--m'); moHop('<img class="lon" src="' + goc.querySelector('#btAnh').src + '" alt="">'); return; }
       if (t.closest('[data-tat-ca]')) { document.querySelector('#btHop .k').style.removeProperty('--m'); moHop('<h3>📰 Tất cả tin</h3>' + tin.map(dongTin).join('')); return; }
       if ((a = t.closest('[data-tin]'))) { ev.preventDefault(); chiTiet(a.dataset.tin); }
     };
