@@ -14,6 +14,7 @@
   var css = '#gy-bn{position:relative;z-index:5;background:#425961;color:#F9F3E3;font:500 13.5px/1.4 "Be Vietnam Pro",system-ui,sans-serif;text-align:center;padding:7px 40px;letter-spacing:.01em}'
     + '#gy-bn a{color:#F4E3A1;text-decoration:underline;text-underline-offset:3px}#gy-bn .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#cfd8d6;font-size:18px;cursor:pointer;padding:4px 8px}'
     + '#gy-bn .c{transition:opacity .35s}#gy-bn .c.mo{opacity:0}'
+    + '#gy-bn{transition:background .8s}html[data-mua=dong] #gy-bn{background:#3F5F7F}html[data-mua=xuan] #gy-bn{background:#B85C78}html[data-mua=ha] #gy-bn{background:#4F8A4A}html[data-mua=thu] #gy-bn{background:#B8691F}html[data-mua=trungthu] #gy-bn{background:#A9791F}html[data-mua=tet] #gy-bn{background:#B5342A}'
     + '#gy-thiep{position:fixed;inset:0;z-index:9990;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(30,40,44,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:gyTh .35s ease}'
     + '#gy-thiep .k{position:relative;max-width:min(560px,92vw);max-height:90vh;display:flex;flex-direction:column;align-items:center;gap:10px}'
     + '#gy-thiep img{display:block;max-width:100%;max-height:calc(90vh - 70px);border-radius:14px;box-shadow:0 18px 50px -10px rgba(0,0,0,.5);background:#F9F3E3}'
