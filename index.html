@@ -1051,17 +1051,7 @@ svg.hsea .bi{transform-box:fill-box;transform-origin:50% 100%;animation:h-bob va
     sv.setAttribute('viewBox',`0 0 ${W} 190`);
     const mob=W<700,P0=[0,mob?14:8],P1=[W*.25,mob?28:52],P2=[W*.75,mob?28:52],P3=[W,mob?14:8];
     const d=`M${P0[0]} ${P0[1]}C${f1(P1[0])} ${P1[1]} ${f1(P2[0])} ${P2[1]} ${P3[0]} ${P3[1]}`;
-    let o=`<path d="${d}" stroke="#4E6B35" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#A9CF78" stroke-width="1.3" fill="none" stroke-dasharray="2 5" stroke-linecap="round"/>`;
-    const step=mob?40:58,N=Math.max(8,Math.round(W/step)),r=rng(77);
-    for(let i=0;i<=N;i++){
-      const t=(i+.5)/(N+1),pt=cb(P0,P1,P2,P3,t),k=i%5;
-      const sc=mob?.72:1,ls=(7+r()*16)*sc;
-      o+=`<g transform="translate(${f1(pt[0])} ${f1(pt[1]+1)})"><path d="M0 0V${f1(ls)}" stroke="#4E6B35" stroke-width="1"/>`
-        +`<g class="it" style="--d:${f1(3.6+r()*2.6)}s;--dl:${f1(-r()*5)}s"><g transform="translate(0 ${f1(ls)})">`
-        +(k===3?flower(0,3*sc,11*sc,r()*72)
-          :`<g transform="rotate(${f1(70+r()*40)})">${leaf((15+r()*8)*sc,LEAFC[(i+k)%4])}</g>`+(k===1?`<g transform="rotate(${f1(-10+r()*30)}) scale(.7)">${leaf(14*sc,LEAFC[(i+2)%4])}</g>`:''))
-        +`</g></g></g>`;
-    }
+    let o='';/* thân dây leo, lá, hoa: xem khối day-leo-he */
     /* 3 chú chim đậu trên dây */
     const bw=mob?52:74,spots=mob?[['blue',.14,0],['robin',.29,1],['green',.88,2]]:[['blue',.09,0],['robin',.19,1],['green',.9,2]];
     spots.forEach(s=>{const b=BIRDS[s[0]],pt=cb(P0,P1,P2,P3,s[1]),w=bw,h=b.h*w/b.w;
@@ -2053,6 +2043,110 @@ html[data-mua="tet"] canvas.no-phao{display:block}
   addEventListener('resize',()=>{clearTimeout(mua._t);mua._t=setTimeout(()=>{if(DONG()){nguoiTuyet();dayTuyet()}},200)});
   const tg=document.getElementById('tags');if(tg)new MutationObserver(()=>{if(DONG())setTimeout(dayTuyet,0);if(TET()&&pd)setTimeout(pd.lai,0)}).observe(tg,{childList:true});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(DONG())nguoiTuyet()});
+  mua();
+})();
+</script>
+
+<style id="day-leo-he">
+/* ===== Hè: dây leo quấn quanh chữ (luồn trước, luồn sau từng nét) và dây lời nhắn là dây leo xoắn ===== */
+html[data-mua="ha"]:not(.gy-doan) .gl-t svg.vine{display:none!important}
+html[data-mua="ha"]:not(.gy-doan) .hero h1 em .gl-t{background:none;color:#17603A;-webkit-text-fill-color:#17603A;-webkit-text-stroke:0;isolation:isolate}
+html[data-mua="ha"]:not(.gy-doan) .hero h1 em{margin-top:.16em}
+.gl-t .hdl{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;-webkit-text-fill-color:initial}
+.gl-t .hdl.sau{z-index:-1}.gl-t .hdl.truoc{z-index:1}
+.hdl .k,.hday .k{opacity:0;animation:hd-moc .3s linear var(--dl) forwards}
+@keyframes hd-moc{to{opacity:1}}
+.hdl .l,.hday .l{opacity:0;transform:scale(.1) rotate(-40deg);animation:hd-la .8s cubic-bezier(.2,.8,.3,1.25) var(--dl) forwards}
+@keyframes hd-la{to{opacity:1;transform:none}}
+.hdl .r,.hday .r{animation:hd-rung var(--d,3.8s) ease-in-out var(--x,0s) infinite alternate}
+@keyframes hd-rung{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+/* giọt sương: đọng trên lá; ở chóp lá thì phồng dần, rơi xuống, bắn vòng nước nhỏ */
+.hdl .sg,.hday .sg{animation:hd-long var(--d,3s) ease-in-out var(--x,0s) infinite alternate}
+@keyframes hd-long{0%,55%{opacity:.85}100%{opacity:1;filter:brightness(1.25) drop-shadow(0 0 1.5px #fff)}}
+.hdl .gi,.hday .gi{opacity:0;animation:hd-gi var(--d) linear var(--dl) infinite}
+@keyframes hd-gi{0%{opacity:0;transform:scale(.1)}8%{opacity:1;transform:scale(.35)}50%{opacity:1;transform:scale(.92,.95);animation-timing-function:ease-in}60%{opacity:1;transform:scale(.88,1.28);animation-timing-function:cubic-bezier(.55,0,1,.6)}69%{opacity:1;transform:translateY(var(--r)) scale(.8,1.15)}69.4%,100%{opacity:0;transform:translateY(var(--r)) scale(.8,.3)}}
+.hdl .vg,.hday .vg{opacity:0;animation:hd-vg var(--d) linear var(--dl) infinite}
+@keyframes hd-vg{0%,68.8%{opacity:0;transform:translateY(var(--r)) scale(.15)}69.4%{opacity:.95;transform:translateY(var(--r)) scale(.3);animation-timing-function:ease-out}77%,100%{opacity:0;transform:translateY(var(--r)) scale(1.5)}}
+svg.hday{display:none;position:absolute;left:0;top:0;width:100%;height:190px;pointer-events:none;overflow:visible}
+html[data-mua="ha"]:not(.gy-doan) svg.hday{display:block}
+.rope svg.line[style*="display: none"]~svg.hday{display:none!important}
+.hday .dt{animation:hd-dua var(--d,4.4s) ease-in-out var(--x,0s) infinite alternate}
+@keyframes hd-dua{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.hdl *,.hday *{animation:none!important;opacity:1!important;transform:none}.gi,.vg{display:none}}
+</style>
+<script>
+(function(){
+  const NS='http://www.w3.org/2000/svg',A='tai-nguyen/anh/xt-',D=document.documentElement,$=s=>document.querySelector(s),f1=n=>Math.round(n*10)/10,f2=n=>Math.round(n*100)/100;
+  const HA=()=>D.dataset.mua==='ha'&&!D.classList.contains('gy-doan'),rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+  function chuCai(e,re){const w=document.createTreeWalker(e,4);let n,k=null;while(n=w.nextNode()){const m=re.exec(n.data);if(m){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+1);k=r.getBoundingClientRect();break}}return k}
+  const MAU=t=>`<defs><radialGradient id="${t}" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff"/><stop offset=".32" stop-color="#EAFBF6" stop-opacity=".92"/><stop offset=".72" stop-color="#A9DCD3" stop-opacity=".85"/><stop offset="1" stop-color="#3F9384" stop-opacity=".95"/></radialGradient></defs>`;
+  /* giọt nằm trên mặt lá / giọt treo ở chóp lá (0,0 là điểm treo) */
+  const dong=(x,y,c,t,r)=>`<g class="sg" style="--d:${f1(2.2+r()*2.6)}s;--x:${f1(-r()*4)}s"><ellipse cx="${f1(x+c*.18)}" cy="${f1(y+c*.42)}" rx="${f1(c)}" ry="${f1(c*.7)}" fill="#123F22" opacity=".28"/><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(c)}" ry="${f1(c*.86)}" fill="url(#${t})"/><circle cx="${f1(x-c*.34)}" cy="${f1(y-c*.34)}" r="${f1(c*.26)}" fill="#fff"/></g>`;
+  const giot=(x,y,c,roi,d,dl,t)=>`<g transform="translate(${f1(x)} ${f1(y)})" style="--d:${f1(d)}s;--dl:${f1(dl)}s;--r:${f1(roi)}px"><g class="vg"><ellipse rx="${f1(c*1.7)}" ry="${f1(c*.55)}" fill="none" stroke="#fff" stroke-width="${f1(c*.3)}"/><ellipse rx="${f1(c*1.7)}" ry="${f1(c*.55)}" fill="none" stroke="#5FAE9E" stroke-width="${f1(c*.12)}"/></g><g class="gi"><path d="M0 0C${f1(c*.25)} ${f1(c*.9)} ${f1(c)} ${f1(c*1.35)} ${f1(c)} ${f1(c*2.1)}A${f1(c)} ${f1(c)} 0 0 1 ${f1(-c)} ${f1(c*2.1)}C${f1(-c)} ${f1(c*1.35)} ${f1(-c*.25)} ${f1(c*.9)} 0 0Z" fill="url(#${t})"/><ellipse cx="${f1(-c*.36)}" cy="${f1(c*1.75)}" rx="${f1(c*.2)}" ry="${f1(c*.36)}" fill="#fff"/></g></g>`;
+  /* chóp lá sau khi xoay g độ */
+  const chop=(x,y,g,dai)=>{const a=g/57.3;return[x+Math.cos(a)*dai*.97-Math.sin(a)*dai*.07,y+Math.sin(a)*dai*.97+Math.cos(a)*dai*.07]};
+  const L=(x,y,g,dai,k,dl,r)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(g)})"><g class="r" style="--d:${f1(3+r()*2.4)}s;--x:${f1(-r()*4)}s"><g class="l" style="--dl:${f2(dl)}s"><image href="${A}la-${k}.webp" x="-.6" y="${f1(-dai*.29)}" width="${f1(dai)}" height="${f1(dai*84/222)}"/></g></g></g>`;
+  const H=(x,y,c,g,dl)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(g)})"><g class="l" style="--dl:${f2(dl)}s"><image href="${A}hoa-trang.webp" x="${f1(-c/2)}" y="${f1(-c*.53)}" width="${f1(c)}" height="${f1(c*150/147)}"/></g></g>`;
+  /* tua cuốn: xoắn ốc nhỏ dần */
+  const tua=(x,y,g,c,q,dl)=>{let d='';for(let i=0;i<=34;i++){const u=i/34,t=u*u*11.5,R=c*(1-u)*.42+.5,cx=c*Math.min(1,u*2.1),px=cx+(u>.3?Math.cos(t-1.2)*R-R*.3:0),py=q*(u>.3?Math.sin(t-1.2)*R:-Math.sin(u*9)*1.5);d+=(i?'L':'M')+f1(px)+' '+f1(py)}
+    return`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(g)})"><g class="r" style="--d:4.6s"><g class="l" style="--dl:${f2(dl)}s"><path d="${d}" fill="none" stroke="#5C8A3A" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>`};
+  /* nắn đường qua các mốc [x,y,trước?] → các điểm dày */
+  function nan(m){const o=[];for(let i=0;i<m.length-1;i++){const a=m[Math.max(0,i-1)],b=m[i],c=m[i+1],d=m[Math.min(m.length-1,i+2)],n=Math.max(3,Math.round(Math.hypot(c[0]-b[0],c[1]-b[1])/2.2));for(let k=0;k<n;k++){const t=k/n,f=j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t);o.push([f(0),f(1),b[2]&&c[2]?1:!b[2]&&!c[2]?0:(t<.5?b[2]:c[2])])}}o.push(m[m.length-1]);return o}
+  /* vẽ thân dây: to ở gốc, nhỏ dần về ngọn; 3 lớp sắc độ + bóng đổ lên chữ ở đoạn chạy phía trước */
+  function than(p,w0,w1,t0,v,mau){const o=['',''],N=p.length,B=6;mau=mau||['#3B5A22','#6C9142','#B9D788'];let i=0;
+    while(i<N-1){const z=p[i][2]?1:0;let e=i;while(e<N-1&&(p[e][2]?1:0)===z)e++;const lop=['','','',''];
+      for(let k=i;k<e;k+=B){const c=Math.min(k+B,e),d='M'+p.slice(k,c+1).map(q=>f1(q[0])+' '+f1(q[1])).join('L'),w=w0+(w1-w0)*k/N,g=v?` class="k" style="--dl:${f2(t0+k*v)}s"`:'';
+        const m=(n,mu,r,x)=>{lop[n]+=`<path${g} d="${d}" stroke="${mu}" stroke-width="${f2(r)}"${x||''}/>`};
+        if(z)m(0,'#0D2E17',w*1.05,' transform="translate(.8 1.5)"');m(1,mau[0],w);m(2,mau[1],w*.68,' transform="translate(-.15 -.2)"');m(3,mau[2],w*.2,` transform="translate(${f2(-w*.12)} ${f2(-w*.2)})"`)}
+      o[z]+=(z?`<g opacity=".26">${lop[0]}</g>`:'')+lop[1]+lop[2]+lop[3];i=e}
+    return o.map(x=>`<g fill="none" stroke-linecap="round" stroke-linejoin="round">${x}</g>`)}
+  const goc=(p,i)=>{const a=p[Math.max(0,i-2)],b=p[Math.min(p.length-1,i+2)];return Math.atan2(b[1]-a[1],b[0]-a[0])*57.3};
+  function chu(){document.querySelectorAll('.gl-t').forEach(e=>{
+    e.querySelectorAll('.hdl').forEach(x=>x.remove());if(!HA())return;
+    const F=parseFloat(getComputedStyle(e).fontSize),R=e.getBoundingClientRect(),W=R.width/F*100,Hh=R.height/F*100,r=rng(19);if(!W)return;
+    const o=re=>{const q=chuCai(e,re);return q&&{l:(q.left-R.left)/F*100,r:(q.right-R.left)/F*100,by:(q.top+q.height/2-R.top)/F*100+34.5}};const g=o(/G/),l=o(/L/),i=o(/i(?=\s*$)/),h=o(/h(?=i)/),y=o(/y/);if(!g||!l||!i||!h||!y)return;
+    const by=g.by,S=['',''],dem=(q,z)=>{S[z]+=q},NG=.21;/* độ nghiêng của chữ */
+    /* quấn quanh một nét đứng nghiêng: từ chân (x,by) lên cao c */
+    const quan=(x,y0,c,vong,a,dau)=>{const m=[],n=vong*4;for(let k=0;k<=n;k++){const u=k/n,t=k*Math.PI/2+dau,yy=y0-c*u;m.push([x+c*u*NG+Math.sin(t)*a,yy,Math.cos(t)>-.1&&Math.cos(t)<=1.01&&Math.round(Math.cos(t))>=0&&k%4!==2?1:0])}return m};
+    /* 1. dây chính: gốc bên trái, đi dưới chân chữ, quấn lên thân chữ L, vắt qua đầu "aos", quấn xuống chữ h */
+    const c1=nan([[g.l-20,by+15,0],[g.l-2,by+5,0],[g.l+22,by+12,1],[g.l+50,by+1,1],[g.l+80,by+13,0],[(g.r+y.l)/2+8,by-1,1],[y.l-16,by+13,0],[y.l+12,by-2,1],[y.r+2,by+13,0],[l.l-17,by+4,1],...quan(l.l+13,by-4,66,2.5,9,Math.PI/2),[l.l+44,by-79,1],[l.r+14,by-68,1],[l.r+40,by-60,0],[l.r+66,by-65,1],[h.l-24,by-60,0],[h.l-4,by-71,1],[h.l+20,by-81,0],[h.r-2,by-70,1],[h.r+6,by-60,1]]);
+    /* 2. nhánh ôm lưng chữ G */
+    const c2=nan([[g.l-6,by+8,1],[g.l-7,by-6,0],[g.l+9,by-17,1],[g.l+1,by-30,1],[g.l+8,by-42,0],[g.l+24,by-50,1],[g.l+20,by-64,1],[g.l+36,by-73,0],[g.l+54,by-79,1],[g.l+70,by-75,1]]);
+    /* 3. nhánh từ chân L chạy dưới "aoshi" rồi cuốn ở cuối */
+    const c3=nan([[l.l-6,by+7,1],[l.l+20,by+12,1],[l.r-2,by+2,1],[l.r+28,by+13,0],[l.r+56,by,1],[l.r+86,by+13,1],[h.l+4,by+1,0],[h.r-4,by+12,1],[i.r-6,by+4,1],[i.r+12,by-4,0],[i.r+13,by-20,1]]);
+    let ds=[],nl=0;const LA=(x,y,g,dai,k,dl,z)=>{nl++;if(z&&dai>13&&nl%4===1){const a=((g%360)+540)%360-180;S[1]+=L(x,y,g,dai,k,dl,r).replace('</g></g></g>',dong(dai*.52,dai*-.06,dai*.115,'sgA',r)+'</g></g></g>')}else dem(L(x,y,g,dai,k,dl,r),z);const c=chop(x,y,g,dai);if(z&&dai>12&&Math.sin(g/57.3)>.35)ds.push(c)};const V=.0075,add=(p,w0,w1,t0,buoc,co)=>{const t=than(p,w0,w1,t0,V);dem(t[0],0);dem(t[1],1);let ben=1;for(let k=Math.round(buoc*.6);k<p.length-2;k+=Math.round(buoc*(.75+r()*.5))){const q=p[k],u=k/p.length;ben=-ben;const a=goc(p,k),dai=co*(1-.32*u)*(.8+r()*.42),dl=t0+k*V+.25;LA(q[0],q[1],a+ben*(34+r()*30),dai,r()<.55?1:2,dl,q[2]);if(r()<.6)LA(q[0],q[1],a-ben*(28+r()*40),dai*(.55+r()*.3),r()<.4?1:2,dl+.12,q[2])}};
+    add(c1,3.3,1.5,.2,7.5,22);add(c2,2.4,1.1,.5,6.5,18);add(c3,2.4,1.1,1.8,7,20);
+    /* tua cuốn và hoa */
+    const z=(p,k)=>p[Math.min(p.length-1,Math.round(k*p.length))];
+    dem(tua(z(c2,1)[0],z(c2,1)[1],-24,17,1,2),1);dem(tua(z(c3,1)[0],z(c3,1)[1],-78,17,-1,3.6),1);dem(tua(z(c1,1)[0],z(c1,1)[1],20,14,1,4.2),1);dem(tua(z(c1,.2)[0],z(c1,.2)[1],38,14,1,1.6),0);dem(tua(z(c3,.42)[0],z(c3,.42)[1],52,13,-1,2.9),0);
+    [[c1,.035,19,0,1],[c1,.055,13,40,1],[c2,.86,15,10,2],[c1,.335,17,25,2.2],[c1,.7,16,-10,3.2],[c1,.735,11,50,3.4],[c3,.5,15,30,3.1],[c3,.9,14,0,3.8]].forEach(f=>{const q=z(f[0],f[1]);dem(H(q[0]+(f[2]<14?5:0),q[1]+(f[2]<14?4:0),f[2],f[3],f[4]),1)});
+    /* giọt rơi: chọn vài chóp lá chúc xuống, cách đều nhau, rơi lệch giờ */
+    ds.sort((a,b)=>a[0]-b[0]);const ng=Math.min(9,ds.length);for(let k=0;k<ng;k++){const q=ds[Math.floor((k+.5)*ds.length/ng)],cao=q[1]<by-30;S[1]+=giot(q[0],q[1]-.6,F<48?4.4:3.4,cao?by-q[1]-8:30+r()*10,8+(k*37%5)*1.3,5+(k*53%9)*.9,'sgA')}
+    S[1]=MAU('sgA')+S[1];
+    ['sau','truoc'].forEach((c,k)=>e.insertAdjacentHTML('beforeend',`<svg class="hdl ${c}" viewBox="0 0 ${f1(W)} ${f1(Hh)}" aria-hidden="true">${S[k]}</svg>`));
+  })}
+  const cb=(a,b,c,d,t)=>{const u=1-t;return[u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]]};
+  let daVe=0;
+  function day(){
+    const rope=$('#rope');if(!rope)return;let sv=rope.querySelector('svg.hday');
+    if(!sv){sv=document.createElementNS(NS,'svg');sv.setAttribute('class','hday');sv.setAttribute('aria-hidden','true');const l=rope.querySelector('svg.line');l?l.after(sv):rope.prepend(sv)}
+    const W=rope.clientWidth;if(!W||(daVe===W&&sv.firstChild))return;daVe=W;sv.setAttribute('viewBox',`0 0 ${W} 190`);const m=W<700,z=m?.72:1,P=[[0,m?14:8],[W*.25,m?28:52],[W*.75,m?28:52],[W,m?14:8]],r=rng(41);
+    const soi=(buoc,bien,pha)=>{const o=[],N=Math.round(W/3);for(let i=0;i<=N;i++){const t=i/N,q=cb(...P,t),g=t*W/buoc*6.283+pha;o.push([q[0],q[1]+Math.sin(g)*bien,Math.cos(g)>0?1:0])}return o};
+    const a=soi(m?70:96,m?2.4:3.3,0),b=soi(m?70:96,m?2.4:3.3,Math.PI),ta=than(a,4*z,3.6*z,0,0),tb=than(b,2.9*z,2.6*z,0,0,['#3F5E22','#83A951','#D2E8A4']);let h='',tr='';
+    const n=Math.round(W/(m?17:21));for(let i=0;i<n;i++){const k=Math.min(a.length-3,Math.round((i+.3+r()*.4)/n*a.length)),p=r()<.5?a:b,q=p[k],out=q[0]<W/2?1:-1,tren=i%2?-1:1,g=goc(p,k)+(out<0?180:0),x=L(q[0],q[1],g+out*tren*(30+r()*42),(m?17:23)*(.75+r()*.5),r()<.6?1:2,0,r);if(r()<.45)h+=x;else tr+=x}
+    /* nhánh con rủ xuống ở khe giữa các thẻ, đầu nhánh có tua hoặc hoa */
+    (m?[[.335,20],[.665,24]]:[[.2,36],[.35,24],[.5,32],[.65,22],[.8,38]]).forEach((c,i)=>{const q=cb(...P,c[0]),L0=c[1],s=nan([[0,0,1],[3,L0*.35,1],[-2,L0*.7,1],[2,L0,1]]),t=than(s,1.9*z,1*z,0,0);let k=t[1];[[.3,1],[.5,-1],[.72,1],[.9,-1]].forEach((l,j)=>{const w=s[Math.round(l[0]*(s.length-1))];k+=L(w[0],w[1],90-l[1]*(48+j*4),(m?11:15)*(1-j*.08),j%2?2:1,0,r)});k+=i%2?tua(s[s.length-1][0],s[s.length-1][1],80,12*z,1,0):H(s[s.length-1][0],s[s.length-1][1]+3,(m?12:16),i*20,0);
+      h+=`<g transform="translate(${f1(q[0])} ${f1(q[1])})"><g class="dt" style="--d:${3.8+i*.4}s;--x:${-i}s">${k}</g></g>`});
+    (m?[[.03,17],[.075,12],[.5,15],[.965,17]]:[[.02,24],[.045,16],[.275,20],[.29,13],[.43,17],[.575,20],[.725,17],[.74,12],[.955,16],[.98,24]]).forEach((f,i)=>{const q=cb(...P,f[0]);tr+=H(q[0],q[1]+(i%3-1)*2,f[1],i*31,0)});
+    [[.13,-34,1],[.88,-140,-1],[.56,-40,1]].forEach(f=>{const q=cb(...P,f[0]);h+=tua(q[0],q[1],f[1],15*z,f[2],0)});
+    let sg='';(m?[.09,.24,.42,.58,.8,.93]:[.06,.165,.245,.33,.405,.47,.545,.62,.69,.77,.85,.93]).forEach((t,i)=>{const q=cb(...P,t),c=m?2.7:3.4;sg+=i%2?giot(q[0],q[1]+3*z,c,m?26:40,7+(i*29%5)*1.2,(i*47%8)*1.1,'sgB'):dong(q[0],q[1]-1,c*.9,'sgB',r)});
+    sv.innerHTML=MAU('sgB')+h+ta[0]+tb[0]+ta[1]+tb[1]+tr+sg;
+  }
+  let cu=null;function mua(){const m=HA();if(m===cu)return;cu=m;chu();if(m)day()}
+  new MutationObserver(mua).observe(D,{attributes:true,attributeFilter:['data-mua','class']});
+  addEventListener('resize',()=>{clearTimeout(mua._t);mua._t=setTimeout(()=>{if(HA()){day();chu()}},190)});
+  const tg=document.getElementById('tags');if(tg)new MutationObserver(()=>{if(HA())setTimeout(day,0)}).observe(tg,{childList:true});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(HA())chu()});
   mua();
 })();
 </script>
