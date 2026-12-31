@@ -101,6 +101,23 @@
     if (/\bemb\b/.test(document.documentElement.className)) return;                                           /* trang nhúng trong khung */
     document.body.appendChild(taoChanTrang(bo, document)); gan(); anCu(document);
   }
+  /* ---------- chân trang Ôn luyện / Nhập môn: giống trang chủ, màu theo từng phần ---------- */
+  var MAU_PHU = { onluyen: '#435962', nhapmon: '#6B4A26', 'nhapmon/ly-thuyet-chu-han.html': '#6B130E' };
+  function ganChanTrangPhu() {
+    var seg = location.pathname.split('/').filter(Boolean), bo = (seg[0] || '').toLowerCase();
+    if (!/^(onluyen|nhapmon)$/.test(bo) || window.top !== window || !document.body) return;
+    if (document.querySelector('footer.gyf, footer.gyf-bai, footer.gyf-phu')) return;
+    var mau = MAU_PHU[bo + '/' + (seg[1] || '').toLowerCase()] || MAU_PHU[bo];
+    var f = document.createElement('footer'); f.className = 'gyf-phu'; f.style.background = mau;
+    f.innerHTML = '<div class="gyf-in"><a href="https://guangyuhanyu.github.io/" title="Về trang chủ"><img src="https://guangyuhanyu.github.io/tai-nguyen/anh/logo-ngang-trang.png" alt="Guangyu Hanyu" width="131" height="44"></a>' +
+      '<span><button type="button" data-gy-mail>guangyuhanyu@gmail.com</button> · <button type="button" data-gy-zalo>Zalo 0358 840 411</button> · © Guangyu Hanyu</span></div>';
+    document.body.appendChild(f); gan();
+  }
+  css += 'footer.gyf-phu{position:relative;z-index:2;clear:both;flex:0 0 100%;width:100%;box-sizing:border-box;margin:40px 0 0;color:rgba(255,255,255,.9);font:500 13.5px/1.5 "Be Vietnam Pro",system-ui,sans-serif}' +
+    'footer.gyf-phu .gyf-in{max-width:1160px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}' +
+    'footer.gyf-phu img{height:44px;width:auto;display:block}footer.gyf-phu button{color:inherit}' +
+    'html.present footer.gyf-phu,body.present footer.gyf-phu{display:none}body:has(footer.gyf-phu) .hub-foot{display:none}' +
+    '@media(max-width:560px){footer.gyf-phu .gyf-in{justify-content:center;text-align:center}footer.gyf-phu span{font-size:12.5px}}@media print{footer.gyf-phu{display:none}}';
   css += 'footer.gyf-bai{position:relative;z-index:2;clear:both;flex:0 0 100%;width:100%;box-sizing:border-box;margin:36px 0 0;font:500 14px/1.5 "Be Vietnam Pro",system-ui,sans-serif}' +
     'footer.gyf-bai .gyf-in{max-width:1180px;margin:0 auto;padding:30px 24px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}' +
     'footer.gyf-bai img{height:44px;width:auto;display:block}' +
@@ -261,7 +278,7 @@
   /* Quyển 5: nền sơn thuỷ tím */
   if (/^\/q5\//i.test(location.pathname)) css += 'body::before{background:#ece6f2 url(/q5/nen-q5.jpg) center top/cover no-repeat!important}header.gyb{background:#fbf9fe!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}button.card,a.card,.scr{background-color:#fffdfb!important}html body a.card.locked{background-color:#f8f5fc!important}.tool,header.banner,.lesson,button.gy-tab{background-color:#fbf9fe!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}div.banner,#paper,div.note,div.qz,div.passage{background-color:#fff!important}';
   if (st) st.textContent = css;
-  function canh() { try { datCSS(); batBam(); gan(); ganChanTrangBai(); } catch (x) { } try { ghiBai(); chaoHV(); } catch (x) { } try { mucLucHV(); } catch (x) { } try { ganKhung(); if (document.querySelector('footer.gyf-bai')) anCu(document); } catch (x) { } }
+  function canh() { try { datCSS(); batBam(); gan(); ganChanTrangBai(); ganChanTrangPhu(); } catch (x) { } try { ghiBai(); chaoHV(); } catch (x) { } try { mucLucHV(); } catch (x) { } try { ganKhung(); if (document.querySelector('footer.gyf-bai')) anCu(document); } catch (x) { } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', canh); else canh();
   /* trang bài khoá được viết lại cả trang sau khi giải mã → kiểm tra lại vài lần */
   var lan = 0, hen = setInterval(function () { canh(); if (++lan > 60) clearInterval(hen); }, 1500);
