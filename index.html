@@ -402,7 +402,7 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
 </main>
 <footer><div class="inner"><img data-img="logoToi" alt="Guangyu Hanyu"><span><button type="button" data-gy-mail>guangyuhanyu@gmail.com</button> · <button type="button" data-gy-zalo>Zalo 0358 840 411</button> · © Guangyu Hanyu</span></div></footer>
 
-<script src="tai-nguyen/js/trang-chu-1.js?v=9"></script>
+<script src="tai-nguyen/js/trang-chu-1.js?v=10"></script>
 <script src="tai-nguyen/js/gy-chan-trang.js?v=15" defer></script>
 <style>.zline .k.ic{display:inline-flex;align-self:center;opacity:1!important}.zline .k.ic .gy-ic{width:30px;height:30px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.2)}.zline{align-items:center!important}</style>
 <!-- ===== HIỆU ỨNG THEO MÙA (tuyết, hoa đào, lá xanh, lá vàng). Chỉ Thầy đổi được: chạm logo 5 lần ===== -->
@@ -1490,5 +1490,18 @@ html[data-mua="dong"].gy-noel .wave:not(.hero+.wave){background:#7DB1E6}
 html[data-mua="dong"].gy-noel .wave:not(.hero+.wave) .lay:nth-child(1) path{fill:#639BD8!important}
 html[data-mua="dong"].gy-noel .wave:not(.hero+.wave) .lay:nth-child(2) path{fill:#4A7FBE!important}
 html[data-mua="dong"].gy-noel #cam-nhan .head h2{color:#4E1608}
+</style>
+<style id="day-dien-thoai">
+/* điện thoại, mọi mùa: dây căng hết khung, 3 thẻ lời nhắn treo trên dây */
+@media (max-width:700px){
+.rope .tags{padding:0 0 14px;gap:0 14px;align-items:start}
+.rope .tag{margin-top:39px}.rope .tag:nth-child(2){margin-top:45px}
+.rope .tag:nth-child(n+4){display:none}
+.rope .tag::before{display:block;top:-21px;height:24px}
+.rope svg.tinsel{height:84px}
+html[data-mua="dong"]:not(.gy-noel) .rope svg.tinsel{height:60px}
+.rope svg.pao,.rope svg.gar{height:90px}
+.rope svg.hsea,.rope svg.tsea{height:190px}
+}
 </style>
 </body></html>

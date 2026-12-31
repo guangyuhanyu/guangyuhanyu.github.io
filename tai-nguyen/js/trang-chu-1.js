@@ -165,9 +165,9 @@ if(!list.length){
 let ALL=[],shown=0;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function useList(list){ALL=shuffle(list);shown=0;nextBatch()}
-function nextBatch(){const n=innerWidth<700?6:CONFIG.soThe;if(!ALL.length){renderFeedback([]);$('more').hidden=true;return}
+function nextBatch(){const n=innerWidth<=700?3:CONFIG.soThe;if(!ALL.length){renderFeedback([]);$('more').hidden=true;return}
   if(shown>=ALL.length){ALL=shuffle(ALL);shown=0}
-  const b=ALL.slice(shown,shown+n);shown+=n;renderFeedback(b);$('more').hidden=ALL.length<=n}
+  const b=ALL.slice(shown,shown+n);if(n===3&&b.length<3&&ALL.length>3)b.push(...ALL.slice(0,3-b.length));shown+=n;renderFeedback(b);$('more').hidden=ALL.length<=n}
 $('more').onclick=()=>{nextBatch();chime()};
 useList(CONFIG.camNhan);
 /* Tự lấy cảm nhận từ Google Sheet (bản CSV đã "Xuất bản lên web") */
