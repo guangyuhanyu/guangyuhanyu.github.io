@@ -14,6 +14,8 @@
   const autoSeason=()=>{const now=NOW(),l=lunar(now);if(l&&((l[0]===12&&l[1]>=23)||(l[0]===1&&l[1]<=10)))return'tet';const m=now.getMonth()+1;return m<=3?'xuan':m<=7?'ha':m<=9?'thu':'dong'};
  /* (31/12) Noel: 20–28/12 – trong mùa đông thì treo thêm đồ Giáng sinh */
  const laNoel=()=>{const d=NOW();return d.getMonth()===11&&d.getDate()>=20&&d.getDate()<=28};
+  /* (31/12) Tết Đoan Ngọ: 9 ngày, từ 7 ngày trước mùng 5/5 âm đến hết hôm sau – trong mùa hè thì đổi sang trúc, thuyền rồng, chỉ ngũ sắc */
+  const laDoan=()=>{const n=NOW();for(let k=-1;k<=7;k++){const l=lunar(new Date(n.getFullYear(),n.getMonth(),n.getDate()+k,12));if(l&&l[0]===5&&l[1]===5)return true}return false};
   const valid=s=>s&&NAMES[s];
   let setting='auto',season='dong',parts=[],raf=0,last=0;
   const cv=document.getElementById('mua-fx'),cx=cv.getContext('2d'),tint=document.getElementById('mua-tint');
@@ -30,6 +32,8 @@
   function snow(r){const s=r*2+8;return mk(s,s,(x,w,h)=>{x.shadowColor='rgba(110,150,190,.55)';x.shadowBlur=3;const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,r);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.65,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(240,248,255,.55)');x.fillStyle=g;x.beginPath();x.arc(w/2,h/2,r,0,7);x.fill()})}
   function snowSoft(r){const s=r*2+8;return mk(s,s,(x,w,h)=>{x.shadowColor='rgba(120,155,190,.45)';x.shadowBlur=2.5;const R2=r+1;const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,R2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.55,'rgba(250,252,255,.92)');g.addColorStop(1,'rgba(235,244,252,0)');x.fillStyle=g;x.beginPath();x.arc(w/2,h/2,R2,0,7);x.fill()})}
   function flake(r){const s=r*2+8;return mk(s,s,(x,w,h)=>{x.translate(w/2,h/2);x.strokeStyle='rgba(255,255,255,.98)';x.shadowColor='rgba(100,140,185,.7)';x.shadowBlur=2.5;x.lineWidth=Math.max(1.1,r/5);x.lineCap='round';for(let i=0;i<6;i++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-r);x.moveTo(0,-r*.55);x.lineTo(r*.28,-r*.8);x.moveTo(0,-r*.55);x.lineTo(-r*.28,-r*.8);x.stroke()}})}
+/* lá trúc thật (ảnh) cho Đoan Ngọ */
+  function laAnh(f,w,h){const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const im=new Image();im.onload=()=>{const x=c.getContext('2d');x.drawImage(im,0,0,w*2,h*2)};im.src='tai-nguyen/anh/'+f;return c}
   /* bông tuyết sáu cánh cho dịp Noel: k = 0 nhành, 1 sao, 2 pha lê */
   function bong(r,k){const s=r*2+10;return mk(s,s,(x,w,h)=>{x.translate(w/2,h/2);x.strokeStyle='rgba(255,253,246,.98)';x.fillStyle='rgba(255,253,246,.98)';x.shadowColor='rgba(50,95,150,.55)';x.shadowBlur=1.6;x.lineWidth=Math.max(.8,r/8.5);x.lineCap='round';x.lineJoin='round';
     for(let i=0;i<6;i++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-r);const v=(y,l)=>{x.moveTo(0,-r*y);x.lineTo(r*l,-r*(y+l*.72));x.moveTo(0,-r*y);x.lineTo(-r*l,-r*(y+l*.72))};
@@ -51,6 +55,7 @@
   function sprites(s){
     if(SPR[s])return SPR[s];let a=[];
     if(s==='dong'){[1.4,1.9,2.5,3.2,4].forEach(r=>a.push(snowSoft(r)));a.push(flake(6))}
+    if(s==='doan'){[22,28,34].forEach(h=>{a.push(laAnh('dn-la-1.webp',h*.2,h));a.push(laAnh('dn-la-2.webp',h*.17,h))})}
     if(s==='noel'){[5,6.5,8,10,13].forEach(r=>[0,1,2].forEach(k=>a.push(bong(r,k))))}
     if(s==='trungthu'){[[18,20],[22,25],[26,30]].forEach(k=>{a.push(lantern(k[0],k[1]));a.push(lantern(k[0],k[1]))});[7,9,11].forEach(r=>a.push(star(r)))}
     if(s==='tet'){[7,9].forEach(r=>a.push(coin(r)));[9,11,9].forEach(r=>a.push(mai(r)))}
@@ -71,17 +76,18 @@
   };
   const R=(a,b)=>a+Math.random()*(b-a);
   function spawn(p,init){
-    const noel=season==='dong'&&document.documentElement.classList.contains('gy-noel'),c=CFG[season],sp=sprites(noel?'noel':season);
+    const noel=season==='dong'&&document.documentElement.classList.contains('gy-noel'),c=CFG[season],doan=season==='ha'&&document.documentElement.classList.contains('gy-doan'),sp=sprites(noel?'noel':doan?'doan':season);
     p.z=Math.random();p.img=season==='dong'?(Math.random()<.025?sp[sp.length-1]:sp[Math.min(sp.length-2,Math.floor(p.z*(sp.length-1)))]):sp[Math.floor(Math.random()*sp.length)];p.sc=R(c.size[0],c.size[1])*(Math.random()<.25?.75:1);
     p.x=R(-40,W+40);p.y=init?R(-H,H):R(-60,-10);p.vy=R(c.vy[0],c.vy[1]);p.sw=R(c.sway[0],c.sway[1]);p.ph=R(0,6.28);p.sf=R(.5,1.3);
     p.rot=R(0,6.28);p.rs=R(-1,1)*R(c.rot[0],c.rot[1]);p.fl=R(0,6.28);p.fs=R(.6,1)*c.flip;p.wind=season==='dong'?R(-6,10):R(4,22);
     p.al=season==='dong'?R(.5,.8)*(.6+.55*p.z):R(.85,1);
     if(season==='dong'){p.sc=.8+.7*p.z;p.vy=16+p.z*34+R(0,8);p.sw=6+p.z*20;p.sf=R(.3,.8);p.wind=R(-2,4);p.rs=0;p.rot=0}
+    if(doan){p.sc=.75+.5*p.z;p.vy=20+p.z*16;p.sw=R(26,48);p.sf=R(.9,1.5);p.wind=R(-14,-4);p.g0=R(-.35,.35)+(Math.random()<.5?0:Math.PI);p.lat=R(.7,1.25);p.fl=R(0,6.28);p.fs=0;p.doan=1;p.al=.9}else p.doan=0;
     if(noel){const b=Math.min(4,Math.floor(p.z*p.z*5));p.img=sp[b*3+Math.floor(Math.random()*3)];p.sc=R(.85,1.1);p.vy=14+p.z*26+R(0,6);p.rot=R(0,6.28);p.rs=R(-.5,.5);p.al=.62+.36*p.z}
   }
   function build(){
     parts=[];if(fxOff||season==='tat'||RM||!CFG[season])return;
-    const c=CFG[season];const n=Math.round(Math.max(22,Math.min(110,W*H/16000))*c.n*(document.documentElement.classList.contains('gy-noel')?.55:1));
+    const c=CFG[season];const n=document.documentElement.classList.contains('gy-doan')?(W<700?7:14):Math.round(Math.max(22,Math.min(110,W*H/16000))*c.n*(document.documentElement.classList.contains('gy-noel')?.55:1));
     for(let i=0;i<n;i++){const p={};spawn(p,true);parts.push(p)}
   }
   function frame(t){
@@ -91,10 +97,13 @@
     const gust=season==='dong'?Math.sin(t/4200)*8+Math.sin(t/1700)*3:0;
     fade+=(fadeT-fade)*Math.min(1,dt*3);
     for(const p of parts){
-      p.ph+=dt*p.sf;p.y+=p.vy*dt;p.x+=(Math.sin(p.ph)*p.sw*.5+(season==='dong'?Math.sin(p.ph*2.3+p.fl)*p.sw*.14+gust*(.3+p.z):0)+p.wind)*dt;p.rot+=p.rs*dt;p.fl+=p.fs*dt;
+      p.ph+=dt*p.sf;p.y+=p.vy*dt;p.x+=((p.doan?0:Math.sin(p.ph)*p.sw*.5)+(season==='dong'?Math.sin(p.ph*2.3+p.fl)*p.sw*.14+gust*(.3+p.z):0)+p.wind)*dt;p.rot+=p.rs*dt;p.fl+=p.fs*dt;
       if(p.y>H+40||p.x>W+60||p.x<-80){spawn(p,false)}
+      /* lá trúc: chao qua chao lại như con lắc, ngả theo hướng chao, chậm lại ở hai đầu, thỉnh thoảng lật mặt */
+      if(p.doan){const c=Math.cos(p.ph),q=Math.sin(p.ph);p.x+=c*p.sw*p.sf*dt;p.y+=(Math.abs(c)*26-10)*dt;p.fl+=dt*p.lat;p.rot=1.35+p.g0-c*.55+q*.18}
       const im=p.img,w=im.width/2*p.sc,h=im.height/2*p.sc;
       cx.save();cx.globalAlpha=p.al*fade;cx.translate(p.x,p.y);cx.rotate(p.rot);
+      if(p.doan)cx.scale(.3+.7*Math.abs(Math.cos(p.fl)),1);
       if(p.fs)cx.scale(.35+.65*Math.abs(Math.cos(p.fl)),1);
       cx.drawImage(im,-w/2,-h/2,w,h);cx.restore();
     }
@@ -109,7 +118,7 @@
     setting=valid(s)?s:'auto';
     season=setting==='auto'?autoSeason():setting;
     const t=TINT[season];tint.style.background=t||'transparent';tint.style.opacity=(t&&!fxOff)?1:0;
-    document.documentElement.classList.toggle('gy-noel',season==='dong'&&laNoel());document.documentElement.dataset.mua=season;
+    document.documentElement.classList.toggle('gy-doan',season==='ha'&&laDoan());document.documentElement.classList.toggle('gy-noel',season==='dong'&&laNoel());document.documentElement.dataset.mua=season;
     build();start();syncUI();calcFade();
     try{updateWord();renderStrip();if(amb||ambOn)ambStart()}catch(e){}
   }
