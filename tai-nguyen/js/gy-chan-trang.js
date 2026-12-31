@@ -44,6 +44,8 @@
     (document.head || document.documentElement).appendChild(st);
   }
   datCSS();
+  /* (31/12) dòng báo tin ưu đãi / lịch nghỉ: chỉ ở trang mục lục q1–q6, h1–h4 */
+  (function () { try { var s = location.pathname.split('/').filter(Boolean); if (!/^(q[1-6]|h[1-4])$/i.test(s[0] || '') || (s[1] && !/^index\.html$/i.test(s[1])) || s.length > 2 || window.top !== window || document.getElementById('gy-bao-js')) return; var j = document.createElement('script'); j.id = 'gy-bao-js'; j.src = 'https://guangyuhanyu.github.io/tai-nguyen/js/gy-bao.js?v=1'; j.defer = true; document.head.appendChild(j); } catch (e) { } })();
   /* (31/12) chiếu toàn màn hình: ẩn chân trang để không đè lên bài */
   function dangFS() {
     if (document.fullscreenElement || document.webkitFullscreenElement) return true;

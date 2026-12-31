@@ -28,7 +28,7 @@
     var khoa = 'gy-bn-tat-' + ds.map(function (b) { return b.id; }).join('-');
     if (an(khoa) === homNay()) return;
     var bar = document.querySelector('header.bar') || document.body;
-    var d = document.createElement('div'); d.id = 'gy-bn'; d.setAttribute('role', 'status');
+    var d = document.createElement('div'); d.id = 'gy-bn'; d.setAttribute('role', 'status'); if (ds[0].loai === 'nghi') d.style.setProperty('background', '#C4392B', 'important');
     d.innerHTML = '<span class="c"></span><button class="x" type="button" aria-label="Đóng">×</button>';
     bar.insertBefore(d, bar.firstChild);
     var c = d.querySelector('.c'), i = 0;
@@ -85,7 +85,9 @@
     window.gyLocHTML = locHTML;
     var tb = cfg.thong_bao;
     if (tb && tb.bat !== false && tb.html && (!tb.tu || tb.tu <= h) && (!tb.den || tb.den >= h)) { window.GY_TB = { html: locHTML(tb.html), den: tb.den || '' }; if (/Ma Shan Zheng/.test(tb.html)) { var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap'; document.head.appendChild(lk); } if (window.gyVeThongBao) window.gyVeThongBao(); }
-    veBanner((cfg.banner || []).filter(function (b) { return dangChay(b, h) && b.chu; }));
+    /* noi.tc: hiện ở trang chủ (câu cũ chưa có noi thì coi như có); đang có lịch nghỉ thì chỉ hiện lịch nghỉ */
+    var bn = (cfg.banner || []).filter(function (b) { return dangChay(b, h) && b.chu && (!b.noi || b.noi.tc); }), ng = bn.filter(function (b) { return b.loai === 'nghi'; });
+    veBanner(ng.length ? ng : bn);
     var th = (cfg.thiep || []).filter(function (t) { return dangChay(t, h) && t.anh; });
     if (th.length) setTimeout(function () { veThiep(th[0]); }, 900);
   }
