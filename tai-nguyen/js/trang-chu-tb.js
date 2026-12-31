@@ -35,6 +35,9 @@
     hien();
     if (ds.length > 1) setInterval(function () { c.classList.add('mo'); setTimeout(function () { i++; hien(); c.classList.remove('mo'); }, 350); }, 6000);
     d.querySelector('.x').onclick = function () { d.remove(); ghi(khoa, homNay()); };
+    /* (31/12) ngày lễ đang có dải chúc mừng thì tạm ẩn banner, hết lễ hiện lại */
+    function kiemLe() { var st = document.getElementById('mua-strip'); d.style.display = st && !st.hidden ? 'none' : ''; }
+    kiemLe(); var st0 = document.getElementById('mua-strip'); if (st0 && window.MutationObserver) new MutationObserver(kiemLe).observe(st0, { attributes: true, attributeFilter: ['hidden'] });
   }
   function veThiep(t) {
     if (!t || !t.anh) return;
