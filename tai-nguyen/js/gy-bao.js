@@ -11,7 +11,7 @@
   function ghi(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
   function khoa(b) { var s = String(b.chu || ''), h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return 'gy-bao-' + b.id + '-' + (h >>> 0).toString(36); }   /* sửa lời thì hiện lại */
   function nghi(b) { return b.loai === 'nghi'; }
-  function daTat(b) { var v = doc(khoa(b)); return nghi(b) ? v === homNay() : !!v; }
+  function daTat(b) { var v = doc(khoa(b)); return nghi(b) || b.loai === 'uu_ngay' ? v === homNay() : !!v; }   /* uu_ngay: tin chung, mỗi ngày nhắc lại */
   function tat(b) { ghi(khoa(b), homNay()); }
   /* chọn đúng MỘT tin cho nơi này: lịch nghỉ trước, rồi tới ưu đãi */
   function chon(ds, noi) {

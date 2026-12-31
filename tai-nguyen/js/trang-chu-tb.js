@@ -25,8 +25,10 @@
 
   function veBanner(ds) {
     if (!ds.length) return;
-    var khoa = 'gy-bn-tat-' + ds.map(function (b) { return b.id; }).join('-');
-    if (an(khoa) === homNay()) return;
+    /* tin chung (loai 'uu'): tắt là thôi; các loại còn lại: tắt thì hôm sau nhắc lại. Sửa lời thì hiện lại */
+    function khoaB(b) { var s = String(b.chu || ''), h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return 'gy-bn-' + b.id + '-' + (h >>> 0).toString(36); }
+    ds = ds.filter(function (b) { var v = an(khoaB(b)); return !v || (b.loai !== 'uu' && v !== homNay()); });
+    if (!ds.length) return;
     var bar = document.querySelector('header.bar') || document.body;
     var d = document.createElement('div'); d.id = 'gy-bn'; d.setAttribute('role', 'status'); if (ds[0].loai === 'nghi') d.style.setProperty('background', '#C4392B', 'important');
     d.innerHTML = '<span class="c"></span><button class="x" type="button" aria-label="Đóng">×</button>';
@@ -35,7 +37,7 @@
     function hien() { var b = ds[i % ds.length]; c.innerHTML = b.link ? '<a href="' + e(b.link) + '">' + e(b.chu) + '</a>' : e(b.chu); }
     hien();
     if (ds.length > 1) setInterval(function () { c.classList.add('mo'); setTimeout(function () { i++; hien(); c.classList.remove('mo'); }, 350); }, 6000);
-    d.querySelector('.x').onclick = function () { d.remove(); ghi(khoa, homNay()); };
+    d.querySelector('.x').onclick = function () { d.remove(); ds.forEach(function (b) { ghi(khoaB(b), homNay()); }); };
     /* (31/12) ngày lễ đang có dải chúc mừng thì tạm ẩn banner, hết lễ hiện lại */
     function kiemLe() { var st = document.getElementById('mua-strip'); d.style.display = st && !st.hidden ? 'none' : ''; }
     kiemLe(); var st0 = document.getElementById('mua-strip'); if (st0 && window.MutationObserver) new MutationObserver(kiemLe).observe(st0, { attributes: true, attributeFilter: ['hidden'] });
