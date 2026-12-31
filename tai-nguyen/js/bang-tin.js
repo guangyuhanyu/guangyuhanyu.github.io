@@ -52,6 +52,9 @@
       var i = tin.indexOf(x); document.querySelector('#btHop .k').style.setProperty('--m', mauTin(x, i)); moHop('<h3>' + e(x.tieu_de) + '</h3><p class="mo">' + (x.ngay ? x.ngay.split('-').reverse().join('/') : '') + (x.nhan ? ' · ' + e(x.nhan) : '') + '</p>'
         + '<div class="than">' + (x.noi_dung_html && window.gyLocHTML ? window.gyLocHTML(x.noi_dung_html) : e(x.noi_dung || x.tom_tat || '').replace(/\n/g, '<br>')) + '</div>');
     }
+    /* (31/12) mở thẳng một bài: guangyuhanyu.github.io/#tin=<mã bài> (banner, tin nhắn Zalo…) */
+    function theoHash() { var m = /^#tin[=-](.+)$/.exec(location.hash || ''); if (m) { goc.scrollIntoView({ block: 'start' }); chiTiet(decodeURIComponent(m[1])); } }
+    window.removeEventListener('hashchange', window.__btHash || function () { }); window.__btHash = theoHash; addEventListener('hashchange', theoHash); setTimeout(theoHash, 300);
     var h = document.getElementById('btHop');
     h.onclick = function (ev) {
       var a = ev.target.closest('[data-tin]'); if (a) { ev.preventDefault(); chiTiet(a.dataset.tin); return; }
