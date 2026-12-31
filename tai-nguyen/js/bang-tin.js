@@ -46,7 +46,7 @@
       var o = goc.querySelector('.chu .anh'), x = tuan[i]; if (!o) return; dang = i;
       if (typeof x === 'string') { o.classList.remove('the'); o.setAttribute('aria-label', 'Xem cả ảnh có chữ Hán'); o.innerHTML = '<img src="chu-han/chu-han-' + x + '.jpg?v=' + V + '" alt="Bạn có biết? Câu chuyện chữ Hán">'; }
       else { o.classList.add('the'); o.setAttribute('aria-label', 'Đọc: ' + x.tieu_de); o.innerHTML = B.the(x); B.vua(o); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { B.vua(o); }); }
-      goc.querySelector('.chu .ghi').textContent = typeof x === 'string' || x.han ? 'Chạm vào ảnh để xem chữ Hán' : x.bai_html ? 'Chạm vào để đọc thêm' : 'Chạm vào để xem chữ lớn hơn';
+      goc.querySelector('.chu .ghi').textContent = x.anh ? 'Chạm vào để xem ảnh' : typeof x === 'string' || x.han ? 'Chạm vào ảnh để xem chữ Hán' : x.bai_html ? 'Chạm vào để đọc thêm' : 'Chạm vào để xem chữ lớn hơn';
     }
     if (tuan.length) veBiet(0);
     var chepNut = function () { var k = document.querySelector('#cam-nhan > .inner > .head .knot'), d = goc.querySelector('.knot'); if (k && d && k.innerHTML.trim() && !d.innerHTML.trim()) d.innerHTML = k.innerHTML; }; chepNut(); setTimeout(chepNut, 400); setTimeout(chepNut, 1500);

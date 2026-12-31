@@ -1,6 +1,6 @@
 /* Guangyu Hanyu – thẻ "Bạn có biết?" Thầy tự soạn (web quản lý → Trang chủ → nhãn Bạn có biết?).
    Dùng chung cho trang chủ (bang-tin.js) và khung xem trước trong web quản lý. Kích thước theo cqw (thẻ rộng 929 đơn vị), khớp ảnh story chữ Hán.
-   f = { id, nhan, tieu_de, noi_dung, vien, han, pinyin, mau, bai_html, ngay, ghim, bat } */
+   f = { id, nhan, tieu_de, noi_dung, vien, han, pinyin, anh (thay chữ Hán lớn), mau, bai_html, ngay, ghim, bat } */
 (function () {
   if (window.gyTheBiet) return;
   var GOC = '/tai-nguyen/anh/';
@@ -13,7 +13,7 @@
       + '.bcb .vi{font:700 4cqw/1.2 "Noto Serif SC","Songti SC",Lora,serif;color:var(--c1);background:rgba(255,255,255,.7);border:.2cqw dashed var(--c2);border-radius:99px;padding:.7cqw 3.2cqw}'
       + '.bcb .nd{position:absolute;left:9.3cqw;width:81.4cqw;top:35.5cqw;height:45.75cqw;background:rgba(255,255,255,.62);padding:3.2cqw 6.9cqw 5cqw 8.4cqw;display:flex;flex-direction:column;justify-content:center;text-align:left;--t:3.2cqw}.bcb .nd b{display:block;font:700 3.9cqw/1.3 Lora,serif;color:var(--c1);margin-bottom:.8cqw}.bcb .nd b small{font:600 2.8cqw "Noto Serif SC","Songti SC",serif;color:var(--c2);margin-left:1cqw}.bcb .nd p{font:400 var(--t)/1.5 "Be Vietnam Pro","Noto Serif SC",sans-serif;white-space:pre-line;overflow-wrap:anywhere}'
       + '.bcb .kh{position:absolute;left:-8.14cqw;top:25.8cqw;width:116.25cqw;max-width:none;height:auto;pointer-events:none}.bcb .ky{position:absolute;left:0;right:0;top:87.3cqw;display:flex;justify-content:center;align-items:center;gap:2.1cqw;font:italic 500 4.7cqw/1 Lora,serif;color:var(--c1)}.bcb .ky img{width:8.6cqw;height:auto}.bcb .we{position:absolute;left:0;right:0;top:97.8cqw;font:600 2.8cqw/1.3 "Be Vietnam Pro",sans-serif;letter-spacing:.08em;color:var(--c2)}'
-      + '.bcb-chu{width:min(300px,66vw);aspect-ratio:1;margin:8px auto 14px;border-radius:50%;border:2px solid;display:grid;place-items:center;align-content:center;background:rgba(255,255,255,.65);text-align:center}.bcb-chu span{font-family:"Kaiti SC",STKaiti,KaiTi,"Noto Serif SC",serif;line-height:1.1}.bcb-chu small{font:600 20px "Be Vietnam Pro",sans-serif;opacity:.8}';
+      + '.bcb-anh{display:block;max-width:100%;max-height:58vh;width:auto;height:auto;margin:10px auto 16px;border-radius:14px;box-shadow:0 6px 18px rgba(66,89,97,.2)}.bcb-chu{width:min(300px,66vw);aspect-ratio:1;margin:8px auto 14px;border-radius:50%;border:2px solid;display:grid;place-items:center;align-content:center;background:rgba(255,255,255,.65);text-align:center}.bcb-chu span{font-family:"Kaiti SC",STKaiti,KaiTi,"Noto Serif SC",serif;line-height:1.1}.bcb-chu small{font:600 20px "Be Vietnam Pro",sans-serif;opacity:.8}';
     document.head.appendChild(s);
   }
   function mau(f) { return MAU[f.mau] || MAU.lam; }
@@ -28,7 +28,7 @@
   function mo(f, loc) {
     css(); var m = mau(f), h = f.han || '', n = Array.from(h).length;
     return '<h3>' + e(f.tieu_de) + '</h3><p class="mo">' + e([f.nhan, f.ngay ? f.ngay.split('-').reverse().join('/') : ''].filter(Boolean).join(' · ')) + '</p>'
-      + (h ? '<div class="bcb-chu" style="border-color:' + m[4] + ';color:' + m[3] + '"><span style="font-size:' + (n > 3 ? 56 : n > 2 ? 76 : n > 1 ? 104 : 160) + 'px">' + e(h) + '</span>' + (f.pinyin ? '<small>' + e(f.pinyin) + '</small>' : '') + '</div>' : '')
+      + (/^https:\/\//.test(f.anh || '') ? '<img class="bcb-anh" src="' + e(f.anh) + '" alt="' + e(f.tieu_de) + '">' : h ? '<div class="bcb-chu" style="border-color:' + m[4] + ';color:' + m[3] + '"><span style="font-size:' + (n > 3 ? 56 : n > 2 ? 76 : n > 1 ? 104 : 160) + 'px">' + e(h) + '</span>' + (f.pinyin ? '<small>' + e(f.pinyin) + '</small>' : '') + '</div>' : '')
       + '<div class="than"><p style="white-space:pre-line">' + e(f.noi_dung) + '</p>' + (f.bai_html ? (loc ? loc(f.bai_html) : e(f.bai_html.replace(/<[^>]+>/g, ' '))) : '') + '</div>';
   }
   window.gyTheBiet = { the: the, vua: vua, mo: mo, MAU: MAU, css: css };
