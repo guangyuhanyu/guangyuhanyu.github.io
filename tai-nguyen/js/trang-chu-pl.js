@@ -19,7 +19,7 @@ var HO=['#3F6670','#638B92','#9FBCC0','#7FA2A8','#C9DADB','#57808A','#7EA1A7','#
 var goc=false;
 function luuGoc(){if(goc)return;goc=true;document.querySelectorAll('.chime svg [stop-color],.chime svg [fill],.chime svg [stroke],.hang svg [stroke]').forEach(function(el){['stop-color','fill','stroke'].forEach(function(a){var v=el.getAttribute(a);if(v)el.setAttribute('data-g-'+a,v)})})}
 function chonKhoa(){var m=document.documentElement.dataset.mua||'',d=new Date();
-  if(m==='dong'&&d.getMonth()===11&&d.getDate()>=15)return'noel';
+  if(m==='dong'&&document.documentElement.classList.contains('gy-noel'))return'noel';
   return T[m]?m:'macdinh'}
 var st=document.createElement('style');st.id='pl-mua';document.head.appendChild(st);
 function ap(){luuGoc();var k=chonKhoa(),t=T[k],map={};
