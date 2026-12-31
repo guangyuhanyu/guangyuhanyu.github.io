@@ -2,7 +2,8 @@
    + Bạn có biết? (phần dưới của ảnh story chữ Hán Thầy đã đánh dấu "Đã đăng"; chạm vào mới hiện cả ảnh có chữ).
    Dữ liệu lấy chung với trang-chu-tb.js (window.GY_TC / sự kiện 'gy-tc'). */
 (function () {
-  var CH = ['01-ta', '02-beng', '03-mai', '04-bei', '05-kan', '06-jia', '07-ming', '08-jiong', '09-pingpang', '10-aotu', '11-chen', '12-bi', '13-wang'];
+  var CH = ['01-ta', '02-beng', '03-mai', '04-bei', '05-kan', '06-jia', '07-ming', '08-jiong', '09-pingpang', '10-aotu', '11-chen', '12-bi', '13-wang',
+    'f01-shi', 'f02-yu', 'f03-fu', 'f04-520', 'f05-cha', 'f06-ba', 'f07-jiayou', 'f08-zhong', 'f09-kuaizi', 'f10-mashang', 'f11-dongxi', 'f12-duanwu']; /* f… = fact, đăng xen kẽ với chữ Hán */
   var V = '1';
   function e(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function homNay() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
@@ -46,7 +47,7 @@
       var o = goc.querySelector('.chu .anh'), x = tuan[i]; if (!o) return; dang = i;
       if (typeof x === 'string') { o.classList.remove('the'); o.setAttribute('aria-label', 'Xem cả ảnh có chữ Hán'); o.innerHTML = '<img src="chu-han/chu-han-' + x + '.jpg?v=' + V + '" alt="Bạn có biết? Câu chuyện chữ Hán">'; }
       else { o.classList.add('the'); o.setAttribute('aria-label', 'Đọc: ' + x.tieu_de); o.innerHTML = B.the(x); B.vua(o); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { B.vua(o); }); }
-      goc.querySelector('.chu .ghi').textContent = x.anh ? 'Chạm vào để xem ảnh' : typeof x === 'string' || x.han ? 'Chạm vào ảnh để xem chữ Hán' : x.bai_html ? 'Chạm vào để đọc thêm' : 'Chạm vào để xem chữ lớn hơn';
+      goc.querySelector('.chu .ghi').textContent = x.anh || /^f\d/.test(x) ? 'Chạm vào để xem ảnh' : typeof x === 'string' || x.han ? 'Chạm vào ảnh để xem chữ Hán' : x.bai_html ? 'Chạm vào để đọc thêm' : 'Chạm vào để xem chữ lớn hơn';
     }
     if (tuan.length) veBiet(0);
     var chepNut = function () { var k = document.querySelector('#cam-nhan > .inner > .head .knot'), d = goc.querySelector('.knot'); if (k && d && k.innerHTML.trim() && !d.innerHTML.trim()) d.innerHTML = k.innerHTML; }; chepNut(); setTimeout(chepNut, 400); setTimeout(chepNut, 1500);
