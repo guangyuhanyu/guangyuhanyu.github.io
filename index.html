@@ -1753,10 +1753,6 @@ html[data-mua="xuan"] .hero h1 em{margin-top:.12em}
 @keyframes xt-no{from{opacity:0;transform:scale(.25) rotate(-30deg)}to{opacity:1;transform:none}}
 .xtl .dua{transform-box:fill-box;transform-origin:0 100%;animation:xt-dua 5.5s ease-in-out infinite alternate}
 @keyframes xt-dua{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
-.xtl .nb{animation:xt-nob 4.6s cubic-bezier(.3,.1,.25,1) var(--dl,0s) both}
-@keyframes xt-nob{0%{opacity:0;transform:scale(.06) rotate(-80deg)}10%{opacity:1}35%{transform:scale(.34) rotate(-48deg)}100%{opacity:1;transform:none}}
-.xtl .nl{animation:xt-nol 3.4s cubic-bezier(.3,.1,.25,1) var(--dl,0s) both}
-@keyframes xt-nol{0%{opacity:0;transform:scale(.08) rotate(24deg)}15%{opacity:1}100%{opacity:1;transform:none}}
 .xtl .cd{animation:xt-cd var(--d,5s) ease-in-out var(--dd,0s) infinite alternate}
 @keyframes xt-cd{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
 .xtl .lt{animation:xt-lt var(--d,3.4s) ease-in-out var(--dd,0s) infinite alternate}
@@ -1811,20 +1807,20 @@ html.gy-tat-fx .xtl .gio{display:none}
     const o=re=>{const q=chuCai(e,re);return q&&{x:(q.left-R.left)/F*100,w:q.width/F*100,day:(q.top+q.height/2-R.top)/F*100+34.5}};
     const G=o(/G/),I=o(/i(?=\s*$)/),O=o(/o/);if(!G||!I||!O)return;let h='';
     if(mu==='xuan'){
-      /* các chùm đào mọc dọc theo chữ: cành lá vươn ra trước, rồi từng bông hé nở chậm từ trái sang phải, nở xong đung đưa mãi */
-      const by=G.day,qua=(performance.now()-NO0)/1000,dl=t=>`--dl:${f1(t-qua)}s`,o1=(t)=>o(t)||G;let n=0;
-      const bong=(x,y,c,q,t)=>{n++;return`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${q})"><g class="nb" style="${dl(t)}"><g class="lt" style="--d:${3.1+n%5*.45}s;--dd:${-n*.8}s"><image href="${A}hoa-dao.webp" x="${f1(-c/2)}" y="${f1(-c/2)}" width="${f1(c)}" height="${f1(c)}"/></g></g></g>`};
-      const la=(c,q,lat,t)=>`<g transform="rotate(${q}) scale(${lat} 1)"><g class="nl" style="${dl(t)}"><image href="${A}la-nu.webp" x="${f1(-c*.046)}" y="${f1(-c*.685)}" width="${f1(c*130/216)}" height="${f1(c)}"/></g></g>`;
-      const cum=(x,y,t,l,b)=>`<g transform="translate(${f1(x)} ${f1(y)})"><g class="cd" style="--d:${4.4+n%3*.6}s;--dd:${-n*.7}s">${l.map(a=>la(a[0],a[1],a[2],t)).join('')}${b.map((a,i)=>bong(a[0],a[1],a[2],a[3],t+.9+i*.9)).join('')}</g></g>`;
-      const N1=o1(/n/),U=o1(/u(?=\s|$)/),L=o1(/L/),S=o1(/s/),H=o1(/h/),g2=o1(/g/);
-      h=cum(G.x+13,by-62,.2,[[62,-6,1],[50,-34,-1]],[[-20,4,34,10],[-2,-13,32,50],[4,12,30,95],[-34,-12,20,30],[-24,24,17,70]])
-       +cum(N1.x+N1.w*.55,by-51,1.8,[[34,-16,1]],[[-5,-2,20,20],[8,-7,14,60]])
-       +cum(U.x+U.w-1,by-50,2.8,[[40,4,1],[32,-20,-1]],[[-7,-3,24,35],[8,-9,19,80],[5,7,14,10]])
-       +cum(L.x+20,by-70,3.8,[[50,6,1],[42,-28,-1]],[[-12,-1,28,15],[7,-9,25,60],[10,9,18,100]])
-       +cum(S.x+S.w*.62,by-51,5,[[32,-10,1]],[[-3,-2,19,45],[9,-6,13,5]])
-       +cum(I.x+I.w*.5+3,by-72,6,[[56,22,1],[44,-22,-1]],[[-12,1,30,25],[9,-9,27,70],[13,12,21,110],[-3,-19,18,0]])
-       +cum(L.x+L.w-3,by-3,5.4,[],[[0,0,17,20],[10,3,11,70]])
-       +cum(I.x+I.w+3,by-6,7.4,[[34,40,1]],[[0,0,20,40],[-10,5,12,10]]);
+      /* các chùm đào dọc theo chữ: nở bung từ trái sang phải, đung đưa vài giây, rụng xuống rồi nở lại từ đầu (vòng NOV giây) */
+      const by=G.day,o1=t=>o(t)||G;let n=0;
+      const bong=(x,y,c,q,t)=>{n++;return`<g transform="translate(${f1(x)} ${f1(y)})"><g class="nb" data-t="${f1(t)}"><g transform="rotate(${q})"><g class="lt" style="--d:${2.3+n%5*.3}s;--dd:${-n*.8}s"><image href="${A}hoa-dao.webp" x="${f1(-c/2)}" y="${f1(-c/2)}" width="${f1(c)}" height="${f1(c)}"/></g></g></g></g>`};
+      const la=(c,q,lat)=>`<g transform="rotate(${q}) scale(${lat} 1)"><image href="${A}la-nu.webp" x="${f1(-c*.046)}" y="${f1(-c*.685)}" width="${f1(c*130/216)}" height="${f1(c)}"/></g>`;
+      const cum=(x,y,t,l,b)=>`<g transform="translate(${f1(x)} ${f1(y)})"><g class="cd" style="--d:${3.2+n%3*.5}s;--dd:${-n*.7}s">${l.map(a=>la(...a)).join('')}${b.map((a,i)=>bong(a[0],a[1],a[2],a[3],t+i*.22)).join('')}</g></g>`;
+      const N1=o1(/n/),U=o1(/u(?=\s|$)/),L=o1(/L/),S=o1(/s/);
+      h=cum(G.x+13,by-62,.2,[[48,-4,1]],[[-20,4,34,10],[-2,-13,32,50],[4,12,30,95],[-34,-12,20,30],[-24,24,17,70]])
+       +cum(N1.x+N1.w*.55,by-51,.8,[],[[-5,-2,20,20],[8,-7,14,60]])
+       +cum(U.x+U.w-1,by-50,1.2,[],[[-7,-3,24,35],[8,-9,19,80],[5,7,14,10]])
+       +cum(L.x+20,by-70,1.6,[[40,8,1]],[[-12,-1,28,15],[7,-9,25,60],[10,9,18,100]])
+       +cum(S.x+S.w*.62,by-51,2.1,[],[[-3,-2,19,45],[9,-6,13,5]])
+       +cum(L.x+L.w-3,by-3,2.3,[],[[0,0,17,20],[10,3,11,70]])
+       +cum(I.x+I.w*.5+3,by-72,2.5,[[44,20,1]],[[-12,1,30,25],[9,-9,27,70],[13,12,21,110],[-3,-19,18,0]])
+       +cum(I.x+I.w+3,by-6,3,[],[[0,0,20,40],[-10,5,12,10]]);
     }else{
       const by=O.day,cx=O.x+O.w/2+1.5,r=28;
       h=`<ellipse class="bong" cx="${f1(cx+1)}" cy="${f1(by+4.5)}" rx="19" ry="3.2" fill="#6B2E0C"/><g class="roi"><g class="lac" style="transform-origin:${f1(cx)}px ${f1(by+2)}px"><image href="${A}hong.webp" x="${f1(cx-r)}" y="${f1(by+3-r*2*TLH)}" width="${r*2}" height="${f1(r*2*TLH)}"/></g></g>`;
@@ -1832,7 +1828,12 @@ html.gy-tat-fx .xtl .gio{display:none}
       [[0,24,-1,4],[1,20,-6.5,5.2]].forEach((a,i)=>{h+=`<g transform="translate(${f1(G.x+4)} ${f1(by-74+i*14)})"><g class="gio" style="--w:${f1(W-8)}px;--dl:${a[2]}s"><g class="xoay" style="--d:${a[3]}s"><image href="${PHONG[a[0]]}" width="${a[1]}" height="${a[1]}"/></g></g></g>`});
     }
     e.insertAdjacentHTML('beforeend',`<svg class="xtl" viewBox="0 0 ${f1(W)} ${f1(H)}" aria-hidden="true">${h}</svg>`);
+    if(mu==='xuan'&&!TINH)noHoa(e);
   })}
+  const NOV=12.5;
+  function noHoa(e){e.querySelectorAll('.xtl .nb').forEach((b,i)=>{const t=+b.dataset.t,k=x=>x/NOV,an={opacity:0,transform:'translate(0px,0px) scale(.05) rotate(-70deg)'},mo={opacity:1,transform:'translate(0px,0px) scale(1) rotate(0deg)'},r=10.2+i*7%10*.09;
+    const a=b.animate([{offset:0,...an},{offset:k(t),...an,easing:'cubic-bezier(.2,.7,.3,1)'},{offset:k(t+.75),opacity:1,transform:'translate(0px,0px) scale(1.16) rotate(8deg)',easing:'ease-in-out'},{offset:k(t+1.15),...mo},{offset:k(r),...mo,easing:'ease-in'},{offset:k(r+1.3),opacity:0,transform:`translate(${i%2?9:-7}px,${30+i%3*7}px) scale(.8) rotate(${i%2?70:-60}deg)`},{offset:k(r+1.31),...an},{offset:1,...an}],{duration:NOV*1000,iterations:Infinity});
+    a.currentTime=performance.now()-NO0})}
   const chay=(e,k,dai)=>{e.getAnimations().forEach(x=>x.cancel());if(TINH){return}const a=e.animate(k,{duration:dai,iterations:Infinity});a.currentTime=document.timeline.currentTime%dai};
   function khung(){const rope=$('#rope');if(!rope)return;let sv=rope.querySelector('svg.xsea');
     if(!sv){sv=document.createElementNS(NS,'svg');sv.setAttribute('class','xsea');sv.setAttribute('aria-hidden','true');const l=rope.querySelector('svg.line');l?l.after(sv):rope.prepend(sv)}
