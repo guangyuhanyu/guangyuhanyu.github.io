@@ -516,7 +516,7 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
   <div id="mua-stat"></div>
   <div class="st" id="mua-st"></div>
 </div>
-<script src="tai-nguyen/js/trang-chu-2.js?v=18"></script>
+<script src="tai-nguyen/js/trang-chu-2.js?v=19"></script>
 
 
 
@@ -1493,10 +1493,21 @@ html[data-mua="dong"].gy-noel .wave:not(.hero+.wave) .lay:nth-child(1) path{fill
 html[data-mua="dong"].gy-noel .wave:not(.hero+.wave) .lay:nth-child(2) path{fill:#4A7FBE!important}
 html[data-mua="dong"].gy-noel #cam-nhan .head h2{color:#4E1608}
 </style>
+<style id="le-nen-css">
+/* nền của giao diện lễ là một lớp riêng: iPhone (Safari) không vẽ nền đặt trên body khi đổi theo ngày lễ */
+#le-nen{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-2;pointer-events:none;display:none}
+</style>
+<script>
+(function(){
+  const d=document.createElement('div');d.id='le-nen';d.setAttribute('aria-hidden','true');document.body.prepend(d);
+  const cao=()=>{d.style.height=Math.max(document.body.offsetHeight+document.body.offsetTop,innerHeight)+'px'};
+  cao();if(window.ResizeObserver)new ResizeObserver(cao).observe(document.body);addEventListener('load',cao);addEventListener('resize',cao);
+})();
+</script>
 <style id="doan-ngo">
 /* ===== ĐOAN NGỌ (1–5/5 âm): trúc, túi thơm, thuyền rồng, chỉ ngũ sắc – nền xanh ngọc ===== */
 html[data-mua="ha"].gy-doan{--fb-bg:#C4E4D7}
-html[data-mua="ha"].gy-doan body{background:linear-gradient(180deg,#F0F9F4 0%,#DCF0E7 14%,#C4E4D7 32%,#AAD6C7 52%,#92C7B8 74%,#7EB8AA 100%)}
+html[data-mua="ha"].gy-doan{background:#C4E4D7}html[data-mua="ha"].gy-doan body{background:transparent}html.gy-doan #le-nen{display:block;background:linear-gradient(180deg,#F0F9F4 0%,#DCF0E7 14%,#C4E4D7 32%,#AAD6C7 52%,#92C7B8 74%,#7EB8AA 100%)}html.gy-doan #gy-bn{background:#1F6F62!important}
 html.gy-doan #h2-ray2,html.gy-doan #h2-sp{display:none!important}
 html.gy-doan #h2-ray{opacity:.3!important;animation:none!important}
 html[data-mua="ha"].gy-doan .bar{background:rgba(214,238,228,.55);border-bottom-color:rgba(70,140,120,.28)}
@@ -1621,7 +1632,7 @@ html[data-mua="ha"].gy-doan .hero h1 em .gl-t{background:none;color:#17685C;-web
 <style id="trung-thu">
 /* ===== TRUNG THU (9 ngày quanh rằm tháng 8): đêm trăng xanh chàm, lồng đèn, đầu lân ===== */
 html[data-mua="thu"].gy-trung{--fb-bg:#35538D;--vang-tram:#C9A45E}
-html[data-mua="thu"].gy-trung body{background:linear-gradient(180deg,#213A70 0%,#2A4680 22%,#345390 48%,#3D5F9C 72%,#446AA6 100%)}
+html[data-mua="thu"].gy-trung{background:#2A4680}html[data-mua="thu"].gy-trung body{background:transparent}html.gy-trung #le-nen{display:block;background:linear-gradient(180deg,#213A70 0%,#2A4680 22%,#345390 48%,#3D5F9C 72%,#446AA6 100%)}html.gy-trung #gy-bn{background:#1C3160!important}html.gy-trung.gy-tat-fx .tt-suong,html.gy-trung.gy-tat-fx .tt-tho{display:none}
 html.gy-trung #t-geese,html.gy-trung #t-moon{display:none!important}
 html.gy-trung #t-fog{display:none!important}
 html[data-mua="thu"].gy-trung .hero h1{color:#FFF6DF;text-shadow:0 1px 10px rgba(10,22,54,.35)}
@@ -1698,7 +1709,7 @@ html[data-mua="thu"].gy-trung .hero h1 em{margin-top:.24em}
     /* mây la đà: [lớp, kiểu, cao %, rộng px, độ đậm, giây, lệch] – lớp sau nằm dưới chữ, lớp trước rất mỏng */
     const S=[0,1].map(k=>{const e=document.createElement('div');e.className='tt-suong '+(k?'truoc':'sau');e.setAttribute('aria-hidden','true');return e}),mb=innerWidth<700?.62:1;
     [[0,1,13,1050,.55,96,-20],[0,2,33,1250,.42,128,-84],[0,3,54,980,.5,108,-50],[0,1,72,1300,.5,140,-110],[0,2,88,1100,.6,116,-8],[1,3,80,1200,.30,88,-62],[1,1,93,1350,.42,104,-30]].forEach((m,i)=>{const im=new Image();im.src=A+'suong'+m[1]+'.webp';im.alt='';im.style.cssText=`top:${m[2]}%;width:${Math.round(m[3]*mb)}px;margin-top:${-Math.round(m[3]*mb*.118)}px;opacity:${m[4]};--t:${m[5]}s;--dl:${m[6]}s;animation-direction:${i%3===1?'reverse':'normal'}`;S[m[0]].append(im)});
-    document.body.prepend(...S);if(getComputedStyle(document.body).position==='static')document.body.style.position='relative';
+    document.body.prepend(...S);
   }
   function canh(){const sv=$('.art svg.tkbr');if(!sv||sv.querySelector('.tdo'))return;const r=rng(5);
     const bn=$('.desk');if(bn&&!bn.querySelector('.tt-banh'))bn.insertAdjacentHTML('beforeend',`<span class="tt-banh"><img src="${A}banh.webp" alt=""></span>`);

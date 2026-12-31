@@ -125,7 +125,7 @@
     setting=valid(s)?s:'auto';
     season=setting==='auto'?autoSeason():setting;
     const t=TINT[season];tint.style.background=t||'transparent';tint.style.opacity=(t&&!fxOff)?1:0;
-    document.documentElement.classList.toggle('gy-trung',season==='thu'&&laTrung());document.documentElement.classList.toggle('gy-doan',season==='ha'&&laDoan());document.documentElement.classList.toggle('gy-noel',season==='dong'&&laNoel());document.documentElement.dataset.mua=season;
+    document.documentElement.classList.toggle('gy-tat-fx',!!fxOff);document.documentElement.classList.toggle('gy-trung',season==='thu'&&laTrung());document.documentElement.classList.toggle('gy-doan',season==='ha'&&laDoan());document.documentElement.classList.toggle('gy-noel',season==='dong'&&laNoel());document.documentElement.dataset.mua=season;
     build();start();syncUI();calcFade();
     try{updateWord();renderStrip();if(amb||ambOn)ambStart()}catch(e){}
   }
@@ -266,7 +266,7 @@
     const x=e.clientX,y=e.clientY;let best=null,bd=1e9;
     for(const p of parts){const im=p.img,w=im.width/2*p.sc,h=im.height/2*p.sc,rr=Math.max(w,h)*.5+16,dx=p.x-x,dy=p.y-y,d2=dx*dx+dy*dy;if(d2<rr*rr&&d2<bd){bd=d2;best=p}}
     if(!best)return;
-    burst(best.x,best.y);const L=WORDS[season];if(L)toast(best.x,best.y,L[Math.floor(Math.random()*L.length)]);
+    burst(best.x,best.y);/* (31/12) Thầy bỏ phần hiện từ vựng khi chạm lá/hoa */
     caught++;cnt.hidden=false;cnt.textContent=(EMO[season]||'')+' Đã hứng được '+caught;
     spawn(best,false);
     try{if(typeof chime==='function')chime(Math.floor(Math.random()*5))}catch(_){}
