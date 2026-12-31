@@ -765,7 +765,6 @@ html[data-mua="tet"] #cam-nhan .knot{color:#A32E27}
 html[data-mua="tet"] #cam-nhan .ghost{color:#6B231F;border-color:rgba(107,35,31,.5);background:transparent}
 html[data-mua="tet"] .contact .eyebrow{color:#FFE9C9}
 html[data-mua="tet"] .contact .cloud{color:#FFE9C9}
-html[data-mua="tet"] #mua-board::before{content:"";position:absolute;left:1.6cqw;right:1.7cqw;top:1.6cqw;bottom:6.1cqw;background:#FFFAF2;border-radius:2px;box-shadow:0 8px 24px rgba(120,50,44,.2);z-index:0}
 @media (max-width:700px){html[data-mua="tet"] .chime,html[data-mua="xuan"] .chime{margin-top:44px}}
 
 /* dưa hấu chữ G + dây pháo ở chữ n */
@@ -837,7 +836,6 @@ html[data-mua="xuan"] .contact p{color:#43603B}
 html[data-mua="xuan"] .contact .gift,html[data-mua="xuan"] .contact .gift li{color:#35552F}
 html[data-mua="xuan"] .contact .inner,html[data-mua="xuan"] .contact .inner>div{color:#35552F}
 html[data-mua="xuan"] .contact .cloud{color:rgba(255,255,255,.35)}
-html[data-mua="xuan"] #mua-board::before{content:"";position:absolute;left:1.7cqw;right:1.8cqw;top:2.3cqw;bottom:2.1cqw;background:#FFFDF7;border-radius:2px;box-shadow:0 8px 24px rgba(90,110,60,.18);z-index:0}
 
 /* chữ tiêu đề kết hoa */
 html[data-mua="xuan"] .xl{position:relative}
@@ -1470,7 +1468,6 @@ html[data-mua="dong"].gy-noel .hero p,html[data-mua="dong"].gy-noel .hero .guide
 html[data-mua="dong"].gy-noel .hero .quote-han,html[data-mua="dong"].gy-noel .desk .cap .han{color:#143C62}
 html[data-mua="dong"].gy-noel .bar{background:rgba(164,203,241,.74)}
 html[data-mua="dong"].gy-noel .bar .nav a:not(.lop-toi){color:#17344F}
-html.gy-noel #mua-board{border-radius:6px;background:linear-gradient(180deg,rgba(255,247,226,.88),rgba(255,239,203,.88));box-shadow:0 0 30px rgba(255,222,140,.75)}
 html[data-mua="dong"].gy-noel .hero+.wave .lay:nth-child(1) path{fill:#6FA6DF!important}
 html[data-mua="dong"].gy-noel .hero+.wave .lay:nth-child(2) path{fill:#74AAE2!important}
 html[data-mua="dong"].gy-noel .hero+.wave .lay:nth-child(3) path{fill:#7DB1E6!important}
@@ -1640,7 +1637,14 @@ html[data-mua="thu"].gy-trung .bar .nav a:not(.lop-toi){color:#F7EFDC}html[data-
 html[data-mua="thu"].gy-trung .bar .snd{color:#FBE3AE;border-color:rgba(243,207,138,.55);background:rgba(255,255,255,.08)}
 html[data-mua="thu"].gy-trung .bar .cta{background:#D8432E;border-color:#D8432E}
 html.gy-trung .bar img[data-img="logo"]{content:url("tai-nguyen/anh/802bc0489b.png")}
-html.gy-trung #mua-board{border-radius:6px;background:linear-gradient(180deg,#FFF7E3,#FBE9C4);box-shadow:0 0 30px rgba(255,214,130,.35)}
+/* khung thông báo trong suốt trên nền đêm: chữ sáng, viền vàng; chữ Thầy tự tô màu cũng đổi sang vàng cho đọc được */
+html.gy-noel #mua-board{--fc:#1F3F66!important}
+/* điện thoại: trăng nằm ngay sau khung nên phủ một lớp đêm mỏng cho chữ đọc được, trăng vẫn thấy mờ phía sau */
+@media(max-width:899px){html.gy-trung #mua-board{border-radius:6px;background:rgba(24,38,84,.72)}}
+html.gy-trung #mua-board{--fc:#EFC476!important;color:#FBF1DC;text-shadow:0 1px 3px rgba(12,22,56,.55)}
+html.gy-trung #mua-board .ln strong,html.gy-trung #mua-board .bd b{color:#FFFFFF}
+html.gy-trung #mua-board .bd font[color],html.gy-trung #mua-board .bd [style*="color"],html.gy-trung #mua-board .bd font[color] *,html.gy-trung #mua-board .bd [style*="color"] *{color:#FFD88C!important;background:none!important}
+html.gy-trung #mua-board .bd-html a{color:#FFD88C}html.gy-trung #mua-board .x{color:#EFD9AE}
 html[data-mua="thu"].gy-trung #cam-nhan .eyebrow,html[data-mua="thu"].gy-trung .contact .eyebrow{color:#FFD07A}
 html[data-mua="thu"].gy-trung #cam-nhan .head h2,html[data-mua="thu"].gy-trung .contact h2{color:#FFF6DF}
 html[data-mua="thu"].gy-trung #cam-nhan .knot{color:#FF7A5C}
