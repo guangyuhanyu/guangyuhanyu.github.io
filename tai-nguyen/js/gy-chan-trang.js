@@ -44,6 +44,9 @@
     (document.head || document.documentElement).appendChild(st);
   }
   datCSS();
+  /* (31/12) chiếu toàn màn hình: ẩn chân trang để không đè lên bài */
+  function fsDoi() { var fs = !!(document.fullscreenElement || document.webkitFullscreenElement); document.documentElement.classList.toggle('gy-fs', fs); }
+  document.addEventListener('fullscreenchange', fsDoi); document.addEventListener('webkitfullscreenchange', fsDoi);
 
 
   /* biểu tượng thay cho chữ "Zalo" / email */
@@ -124,7 +127,7 @@
     'footer.gyf-bai.toi{color:#fff;background:linear-gradient(180deg,rgba(var(--gyb-rgb),0) 0%,rgba(var(--gyb-rgb),.82) 34%,rgba(var(--gyb-rgb),.94) 100%)}' +
     'footer.gyf-bai.toi span{text-shadow:0 1px 2px rgba(0,0,0,.3)}' +
     'footer.gyf-bai.sang{color:var(--gyb-d);border-top:1px solid var(--gyb-line);background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--gyb-soft) 42%,var(--gyb-soft) 100%)}' +
-    'body.present footer.gyf-bai,html.gy-trinh-chieu footer.gyf-bai{display:none}' +
+    'body.present footer.gyf-bai,html.gy-trinh-chieu footer.gyf-bai,html.gy-fs footer.gyf-bai,html.gy-fs footer.gyf-phu,:root:has(:fullscreen) footer.gyf-bai{display:none!important}' +
     '@media(max-width:560px){footer.gyf-bai .gyf-in{justify-content:center;text-align:center;padding:24px 14px 16px}footer.gyf-bai span{font-size:12.5px}}' +
     '@media print{footer.gyf-bai{display:none}}';
   /* ---------- lời chào theo buổi + "buổi trước bạn đang xem" (trang chủ q1–q6, h1–h4) ---------- */
