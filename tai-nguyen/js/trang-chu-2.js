@@ -1,7 +1,9 @@
 
 (function(){
   const API='https://script.google.com/macros/s/AKfycbz_ghkerOPE2HxlIJeVkWbv8-FIFU98GcA6TCku_tEXQ6L-5IyVGapeLKVtvJqdywIz/exec';
-  const NAMES={auto:'Tự động theo tháng',tet:'Tết',xuan:'Xuân',ha:'Hè',thu:'Thu',dong:'Đông',tat:'Mặc định'};
+  const NAMES={auto:'Tự động theo tháng',tet:'Tết',xuan:'Xuân',ha:'Hè',thu:'Thu',dong:'Đông',noel:'Noel',nguyen:'Nguyên Tiêu',doan:'Đoan Ngọ',trung:'Trung thu',tat:'Mặc định'};
+  /* (31/12) Thầy ép hẳn một giao diện lễ trong web quản lý: lễ → mùa nền */
+  const LE_NEN={noel:'dong',nguyen:'xuan',doan:'ha',trung:'thu'};
   const TINT={trungthu:'rgba(255,170,60,.09)',tet:'rgba(224,100,80,.04)',xuan:'rgba(255,172,192,.09)',ha:'rgba(120,196,110,.08)',thu:'rgba(236,160,60,.10)',dong:'rgba(150,190,222,.07)'};
   const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
   /* Tết: 23 tháng Chạp đến mùng 10 tháng Giêng. Trung Thu: 10 đến 16 tháng Tám âm lịch. Các mùa còn lại theo tháng dương lịch. */
@@ -125,12 +127,14 @@
   /* ---------- áp dụng mùa ---------- */
   function apply(s){
     setting=valid(s)?s:'auto';
-    season=setting==='auto'?autoSeason():setting;
+    season=setting==='auto'?autoSeason():(LE_NEN[setting]||setting);const le=(k,f)=>LE_NEN[setting]?setting===k:f();
     const t=TINT[season];tint.style.background=t||'transparent';tint.style.opacity=(t&&!fxOff)?1:0;
-    document.documentElement.classList.toggle('gy-tat-fx',!!fxOff);document.documentElement.classList.toggle('gy-nguyen',season==='xuan'&&laNguyen());document.documentElement.classList.toggle('gy-trung',season==='thu'&&laTrung());document.documentElement.classList.toggle('gy-doan',season==='ha'&&laDoan());document.documentElement.classList.toggle('gy-noel',season==='dong'&&laNoel());document.documentElement.dataset.mua=season;
+    document.documentElement.classList.toggle('gy-tat-fx',!!fxOff);document.documentElement.classList.toggle('gy-nguyen',season==='xuan'&&le('nguyen',laNguyen));document.documentElement.classList.toggle('gy-trung',season==='thu'&&le('trung',laTrung));document.documentElement.classList.toggle('gy-doan',season==='ha'&&le('doan',laDoan));document.documentElement.classList.toggle('gy-noel',season==='dong'&&le('noel',laNoel));document.documentElement.dataset.mua=season;
     build();start();syncUI();calcFade();
     try{updateWord();renderStrip();if(amb||ambOn)ambStart()}catch(e){}
   }
+
+  window.gyDoiMua=apply; /* khung chỉnh giao diện đổi mùa tại chỗ */
 
   /* ====== Từ của mùa ====== */
   const WORDS={
@@ -302,7 +306,7 @@
   function ambStop(){if(!amb)return;const a=amb;amb=null;a.timers.forEach(clearTimeout);try{a.m.gain.setTargetAtTime(0,a.c.currentTime,.25)}catch(e){}setTimeout(()=>{a.nodes.forEach(n=>{try{n.stop&&n.stop()}catch(e){}try{n.disconnect()}catch(e){}})},1200)}
   window.gyNhacLai=function(){try{if(ambOn)ambStart()}catch(e){}};
   function ambStart(){
-    ambStop();const NH=(window.GY_NHAC||{})[season];if(!AMB_BAT||!ambOn||season==='tat'||(NH?NH.bat===false:AMB_CHI.indexOf(season)<0))return;
+    ambStop();const NM=window.GY_NHAC||{},KL=document.documentElement.classList,nl=KL.contains('gy-noel')?'noel':KL.contains('gy-nguyen')?'nguyen':KL.contains('gy-doan')?'doan':KL.contains('gy-trung')?'trungthu':'',NL=nl&&NM[nl],NH=NL&&(NL.url||NL.bat===false||nl==='trungthu')?Object.assign({},NL,{url:NL.url||(nl==='trungthu'?'trungthu':'')}):NM[season];if(!AMB_BAT||!ambOn||season==='tat'||(NH?NH.bat===false:AMB_CHI.indexOf(season)<0))return;
     const c=acx();if(!c)return;
     const m=c.createGain();m.gain.value=0;m.connect(c.destination);
     const a={c,m,nodes:[m],timers:[],lvl:.9};amb=a;

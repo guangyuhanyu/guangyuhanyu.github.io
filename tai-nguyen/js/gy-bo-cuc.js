@@ -13,7 +13,7 @@
   /* ---------- tìm các món trên trang ---------- */
   var TEN = { 'la-phong': 'Lá phong', 'dn-chi': 'Chỉ ngũ sắc', 'dn-tui': 'Túi thơm', 'dn-tui-do': 'Túi thơm đỏ', '47e718aaf6': 'Cành đào', '0e23fb7298': 'Cành phong', '5c5a406d99': 'Cành thông', '3f6de6a5e5': 'Cành leo mùa hè', 'dn-canh-truc': 'Cành trúc', 'tt-que': 'Cành quế', 'dong-qua': 'Quả thông', 'day-qua': 'Quả thông', 'day-mong': 'Mầm thông',
     'tt-den1': 'Lồng đèn tròn', 'tt-den2': 'Lồng đèn dài', 'nt-den-vang': 'Lồng đèn vàng', 'nt-den-tim': 'Lồng đèn tím', 'nt-den-hong': 'Lồng đèn hồng', 'nt-den-ngoc': 'Lồng đèn ngọc', 'nt-bat': 'Bát bánh trôi', 'nt-vien-trang': 'Viên bánh trắng', 'nt-vien-hong': 'Viên bánh hồng',
-    'xt-nhanh-dao': 'Nhành đào', 'xt-hoa-dao': 'Hoa đào', 'xt-hoa-trang': 'Hoa trắng', 'xt-lieu-1': 'Liễu rủ', 'xt-lieu-2': 'Liễu rủ', 'xt-hong': 'Quả hồng', '1d80fd2eeb': 'Đèn bão', '317b6e8120': 'Đèn bão', '8a17a52ff5': 'Chùm quả đỏ', '8408592eb8': 'Lá ngân hạnh',
+    'xt-nhanh-dao': 'Nhành đào', 'xt-hoa-dao': 'Chùm hoa đào', 'xt-hoa-trang': 'Hoa trắng', 'xt-lieu-1': 'Liễu rủ', 'xt-lieu-2': 'Liễu rủ', 'xt-hong': 'Quả hồng', '1d80fd2eeb': 'Đèn bão', '317b6e8120': 'Đèn bão', '8a17a52ff5': 'Chùm quả đỏ', '8408592eb8': 'Lá ngân hạnh',
     'tt-trang': 'Trăng', 'tt-mu-lan': 'Đầu lân', 'f8c0f84302': 'Chim xanh', 'fb3b4c4a1c': 'Chim cổ đỏ', 'b7bb298120': 'Chim vàng', 'dn-banh': 'Chùm bánh ú', 'dn-tui-banh': 'Túi bánh ú', 'dn-ngai': 'Ngải cứu', 'dn-tui-thom': 'Túi thơm', 'dn-thuyen': 'Thuyền rồng', 'xt-cau-tuyet': 'Người tuyết' };
   var BO = /^(day-la-|xt-la-|xt-mo-tuyet|xt-nhu-bang|dong-tuyet|xt-khan|xt-mat|xt-cau-bong|dn-la)/;
   var HTML = [
@@ -44,7 +44,7 @@
     $$('.hero .gl-t svg:not(.gybc-lop)').forEach(function (s) { if (s.parentNode.classList.contains('gl-t') && hien(s) && !s.matches('.hdl')) duyet((s.getAttribute('class') || '').replace(/\s+/g, '-'), 'Tên Thầy', s); });
     $$('#rope>svg:not(.gybc-lop)').forEach(function (s) { if (!s.matches('.line') && hien(s)) duyet(s.getAttribute('class'), 'Dây lời nhắn', s); });
     ds.forEach(function (d) { if (d.nhom) sl[d.nhom] = (sl[d.nhom] || 0) + 1; });
-    ds = ds.filter(function (d) { return !(sl[d.nhom] > 7); });
+    ds = ds.filter(function (d) { return !(sl[d.nhom] > (/^xtl\|xt-hoa-dao/.test(d.nhom) ? 9 : 7)); });
     HTML.forEach(function (h) {
       var m = mua(), dk = h[3]; if (dk && dk !== 'cha' && dk !== m) return; var gia = h[2].split('::')[1], el = $(h[2].split('::')[0]); if (!el) return; if (dk === 'cha') el = el.closest('.hang') || el; if (!hien(el)) return;
       if (gia && getComputedStyle(el, '::' + gia).display === 'none') return;

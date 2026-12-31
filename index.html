@@ -517,7 +517,7 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
   <div id="mua-stat"></div>
   <div class="st" id="mua-st"></div>
 </div>
-<script src="tai-nguyen/js/trang-chu-2.js?v=20"></script>
+<script src="tai-nguyen/js/trang-chu-2.js?v=21"></script>
 
 
 
@@ -2321,4 +2321,20 @@ html[data-mua="dong"]:not(.gy-noel) .rope svg.tinsel{height:60px}
 .rope svg.hsea,.rope svg.tsea{height:190px}
 }
 </style>
+<script>
+/* (31/12) Bố cục trang trí Thầy tự chỉnh trong web quản lý (Trang chủ → Chỉnh giao diện). Không có gì đã chỉnh thì không tải thêm file nào. */
+(function(){
+  var K='gy_bc',V='4',q=new URLSearchParams(location.search),co=function(b){return !!b&&Object.keys(b).some(function(m){return Object.keys(b[m]||{}).some(function(d){return Object.keys(b[m][d]||{}).length})})};
+  function nap(f,xong){var s=document.createElement('script');s.src='tai-nguyen/js/'+f+'.js?v='+V;s.onload=xong||null;document.body.appendChild(s)}
+  /* đang mở trong khung chỉnh của web quản lý (cùng tên miền) */
+  if(q.get('chinh')==='1'){var C=null;try{C=parent!==window&&parent.gyBoCucCau}catch(e){}
+    if(C){document.documentElement.classList.add('gy-dang-chinh');window.GY_BC=JSON.parse(JSON.stringify(C.doc()||{}));
+      nap('gy-bo-cuc',function(){nap('gy-chinh',function(){setTimeout(function(){gyChinhMo({luu:C.luu,dong:C.dong,mua:(C.mua||[]).map(function(m){return[m[1],function(){gyDoiMua(m[0])},function(){return gyChinh.mua()===m[0]}]})})},900)})});return}}
+  var cu=null;try{cu=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+  if(co(cu)){window.GY_BC=cu;nap('gy-bo-cuc')}
+  (window.GY_TCP||Promise.resolve(null)).then(function(tc){if(!tc)return;var b=tc.bo_cuc||{},c=co(b);try{c?localStorage.setItem(K,JSON.stringify(b)):localStorage.removeItem(K)}catch(e){}
+    if(JSON.stringify(b)===JSON.stringify(cu||{}))return;window.GY_BC=b;if(window.gyChinh)gyChinh.dat(b);else if(c&&!co(cu))nap('gy-bo-cuc')}).catch(function(){});
+})();
+</script>
+<style>html.gy-dang-chinh #le-pop,html.gy-dang-chinh #gy-thiep,html.gy-dang-chinh #gy-bn,html.gy-dang-chinh #mua-strip{display:none!important}</style>
 </body></html>
