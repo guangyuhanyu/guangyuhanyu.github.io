@@ -516,7 +516,7 @@ html[data-mua="trungthu"] .gl-t::after{background-image:url("data:image/svg+xml,
   <div id="mua-stat"></div>
   <div class="st" id="mua-st"></div>
 </div>
-<script src="tai-nguyen/js/trang-chu-2.js?v=16"></script>
+<script src="tai-nguyen/js/trang-chu-2.js?v=17"></script>
 
 
 
@@ -1460,4 +1460,35 @@ html[data-mua="xuan"] .zcard .zbtn,html[data-mua="ha"] .zcard .zbtn,html[data-mu
 </script>
 <script>/* Mở bài khi mạng yếu (sw.js ở trang gốc) */
 (function(){try{if(!('serviceWorker' in navigator))return;if(location.protocol!=='https:'&&location.hostname!=='localhost')return;var dk=function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}};if(document.readyState==='complete')dk();else addEventListener('load',dk)}catch(e){}})();</script>
+<style id="noel-den">
+/* Noel 20–28/12: xanh đậm hơn mùa đông một bậc + ánh đèn vàng ấm */
+html[data-mua="dong"].gy-noel{--fb-bg:#7DB1E6}
+html[data-mua="dong"].gy-noel body{background:linear-gradient(180deg,#98C3EE 0%,#78ADE4 50%,#629BDA 100%) fixed}
+html.gy-noel #mua-tint{display:none!important}
+html[data-mua="dong"].gy-noel .hero{position:relative;background:radial-gradient(circle 330px at 76% 42%,rgba(255,226,170,.88),rgba(255,219,168,.42) 46%,transparent 76%),radial-gradient(circle 250px at 76% 92%,rgba(255,222,170,.66),transparent 72%),radial-gradient(circle 360px at 20% 58%,rgba(255,234,205,.34),transparent 76%)}
+@media (max-width:900px){html[data-mua="dong"].gy-noel .hero{background:radial-gradient(circle 260px at 50% 66%,rgba(255,226,150,.75),rgba(255,216,130,.3) 50%,transparent 76%),radial-gradient(circle 200px at 50% 95%,rgba(255,220,140,.55),transparent 74%)}}
+html.gy-noel .hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:
+ radial-gradient(circle 30px at 4% 80%,rgba(255,231,160,.75) 0 45%,transparent 100%),radial-gradient(circle 17px at 9% 89%,rgba(255,238,180,.85) 0 45%,transparent 100%),radial-gradient(circle 36px at 47% 92%,rgba(255,226,145,.6) 0 45%,transparent 100%),radial-gradient(circle 19px at 53% 82%,rgba(255,238,180,.8) 0 45%,transparent 100%),radial-gradient(circle 26px at 96% 72%,rgba(255,231,160,.75) 0 45%,transparent 100%),radial-gradient(circle 15px at 92% 84%,rgba(255,240,190,.85) 0 45%,transparent 100%),radial-gradient(circle 22px at 54% 20%,rgba(255,231,160,.6) 0 45%,transparent 100%),radial-gradient(circle 13px at 57% 33%,rgba(255,240,190,.8) 0 45%,transparent 100%),radial-gradient(circle 24px at 31% 95%,rgba(255,231,160,.65) 0 45%,transparent 100%);animation:n-den 4.5s ease-in-out infinite alternate}
+@keyframes n-den{from{opacity:.5}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){html.gy-noel .hero::before{animation:none}}
+html.gy-noel .hero>*{position:relative;z-index:1}
+html[data-mua="dong"].gy-noel .hero h1{color:#0E2A47;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+html[data-mua="dong"].gy-noel .hero h1 em,html[data-mua="dong"].gy-noel .hero h1 em .gl-t{color:#123F78;text-shadow:0 1px 0 rgba(255,255,255,.4),0 0 16px rgba(255,232,165,.8)}
+html[data-mua="dong"].gy-noel .hero p,html[data-mua="dong"].gy-noel .hero .guide span{color:#0C2541}
+html[data-mua="dong"].gy-noel .hero .quote-han,html[data-mua="dong"].gy-noel .desk .cap .han{color:#143C62}
+html[data-mua="dong"].gy-noel .bar{background:rgba(164,203,241,.74)}
+html[data-mua="dong"].gy-noel .bar .nav a:not(.lop-toi){color:#17344F}
+html.gy-noel #mua-board{border-radius:6px;background:linear-gradient(180deg,rgba(255,247,226,.88),rgba(255,239,203,.88));box-shadow:0 0 30px rgba(255,222,140,.75)}
+html[data-mua="dong"].gy-noel .hero+.wave .lay:nth-child(1) path{fill:#6FA6DF!important}
+html[data-mua="dong"].gy-noel .hero+.wave .lay:nth-child(2) path{fill:#74AAE2!important}
+html[data-mua="dong"].gy-noel .hero+.wave .lay:nth-child(3) path{fill:#7DB1E6!important}
+html[data-mua="dong"].gy-noel #cam-nhan{background:radial-gradient(ellipse 680px 420px at 50% 32%,rgba(255,236,208,.42),transparent 74%),radial-gradient(ellipse 620px 250px at 50% 72%,rgba(255,234,204,.5),transparent 74%),#7DB1E6}
+html[data-mua="dong"].gy-noel #cam-nhan .eyebrow{color:#8C1A12}
+html[data-mua="dong"].gy-noel #cam-nhan .ghost{color:#17344F;border-color:rgba(14,42,71,.6)}
+html[data-mua="dong"].gy-noel #bang-tin .bt-the{background:rgba(255,248,231,.88);border-color:#E9CD8C;box-shadow:0 0 26px rgba(255,222,140,.6)}
+html[data-mua="dong"].gy-noel .wave:not(.hero+.wave){background:#7DB1E6}
+html[data-mua="dong"].gy-noel .wave:not(.hero+.wave) .lay:nth-child(1) path{fill:#639BD8!important}
+html[data-mua="dong"].gy-noel .wave:not(.hero+.wave) .lay:nth-child(2) path{fill:#4A7FBE!important}
+html[data-mua="dong"].gy-noel #cam-nhan .head h2{color:#4E1608}
+</style>
 </body></html>

@@ -30,6 +30,13 @@
   function snow(r){const s=r*2+8;return mk(s,s,(x,w,h)=>{x.shadowColor='rgba(110,150,190,.55)';x.shadowBlur=3;const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,r);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.65,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(240,248,255,.55)');x.fillStyle=g;x.beginPath();x.arc(w/2,h/2,r,0,7);x.fill()})}
   function snowSoft(r){const s=r*2+8;return mk(s,s,(x,w,h)=>{x.shadowColor='rgba(120,155,190,.45)';x.shadowBlur=2.5;const R2=r+1;const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,R2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.55,'rgba(250,252,255,.92)');g.addColorStop(1,'rgba(235,244,252,0)');x.fillStyle=g;x.beginPath();x.arc(w/2,h/2,R2,0,7);x.fill()})}
   function flake(r){const s=r*2+8;return mk(s,s,(x,w,h)=>{x.translate(w/2,h/2);x.strokeStyle='rgba(255,255,255,.98)';x.shadowColor='rgba(100,140,185,.7)';x.shadowBlur=2.5;x.lineWidth=Math.max(1.1,r/5);x.lineCap='round';for(let i=0;i<6;i++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-r);x.moveTo(0,-r*.55);x.lineTo(r*.28,-r*.8);x.moveTo(0,-r*.55);x.lineTo(-r*.28,-r*.8);x.stroke()}})}
+  /* bông tuyết sáu cánh cho dịp Noel: k = 0 nhành, 1 sao, 2 pha lê */
+  function bong(r,k){const s=r*2+10;return mk(s,s,(x,w,h)=>{x.translate(w/2,h/2);x.strokeStyle='rgba(255,253,246,.98)';x.fillStyle='rgba(255,253,246,.98)';x.shadowColor='rgba(50,95,150,.55)';x.shadowBlur=1.6;x.lineWidth=Math.max(.8,r/8.5);x.lineCap='round';x.lineJoin='round';
+    for(let i=0;i<6;i++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-r);const v=(y,l)=>{x.moveTo(0,-r*y);x.lineTo(r*l,-r*(y+l*.72));x.moveTo(0,-r*y);x.lineTo(-r*l,-r*(y+l*.72))};
+      if(k===0){v(.34,.2);v(.6,.24)}else if(k===1){v(.52,.3)}else{v(.42,.26);v(.7,.15)}x.stroke();
+      if(k===1){x.beginPath();x.arc(0,-r,r*.09,0,7);x.fill()}
+      if(k===2){x.beginPath();x.moveTo(0,-r*.3);x.lineTo(r*.26,-r*.15);x.stroke()}}
+  })}
   function peach(r,tone){const s=r*2+6;const cols=[['#FBC6D2','#EE8FAA'],['#F9B3C4','#E9738F'],['#FDD5DE','#F2A0B6']][tone];return mk(s,s,(x,w,h)=>{x.translate(w/2,h/2);x.shadowColor='rgba(190,70,100,.25)';x.shadowBlur=2;for(let i=0;i<5;i++){x.save();x.rotate(i*Math.PI*2/5);const g=x.createRadialGradient(0,-r*.55,r*.1,0,-r*.55,r*.7);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.bezierCurveTo(-r*.62,-r*.35,-r*.5,-r*.98,-r*.1,-r*.94);x.lineTo(0,-r*.82);x.lineTo(r*.1,-r*.94);x.bezierCurveTo(r*.5,-r*.98,r*.62,-r*.35,0,0);x.fill();x.restore()}x.shadowBlur=0;x.fillStyle='#D94A6A';x.beginPath();x.arc(0,0,r*.11,0,7);x.fill();x.strokeStyle='#F2C14E';x.lineWidth=1;for(let i=0;i<7;i++){const a=i*Math.PI*2/7;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(a)*r*.3,Math.sin(a)*r*.3);x.stroke()}})}
   function leaf(L,c1,c2,vein){const w=Math.ceil(L*.62)+6,h=L+8;return mk(w,h,(x,w,h)=>{x.translate(w/2,h/2);x.shadowColor='rgba(30,50,20,.25)';x.shadowBlur=2;const g=x.createLinearGradient(-L*.3,-L/2,L*.3,L/2);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.beginPath();x.moveTo(0,-L/2);x.bezierCurveTo(L*.42,-L*.28,L*.34,L*.26,0,L/2);x.bezierCurveTo(-L*.34,L*.26,-L*.42,-L*.28,0,-L/2);x.fill();x.shadowBlur=0;x.strokeStyle=vein;x.lineWidth=1;x.beginPath();x.moveTo(0,-L/2+2);x.lineTo(0,L/2+3);x.stroke();x.lineWidth=.7;for(let i=1;i<=3;i++){const y=-L/2+L*i*.22;x.beginPath();x.moveTo(0,y);x.lineTo(L*.2,y-L*.09);x.moveTo(0,y);x.lineTo(-L*.2,y-L*.09);x.stroke()}})}
   function ginkgo(R,c1,c2){const s=R*2+8;return mk(s,s,(x,w,h)=>{x.translate(w/2,h/2+R*.25);x.shadowColor='rgba(120,70,10,.3)';x.shadowBlur=2;const g=x.createRadialGradient(0,-R*.3,R*.1,0,-R*.3,R*1.1);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.beginPath();x.moveTo(0,R*.5);x.lineTo(-R*.95,-R*.55);x.quadraticCurveTo(-R*.45,-R*1.05,-R*.05,-R*.62);x.lineTo(0,-R*.5);x.lineTo(R*.05,-R*.62);x.quadraticCurveTo(R*.45,-R*1.05,R*.95,-R*.55);x.closePath();x.fill();x.shadowBlur=0;x.strokeStyle='rgba(150,80,10,.45)';x.lineWidth=.8;for(let i=-3;i<=3;i++){x.beginPath();x.moveTo(0,R*.5);x.lineTo(i*R*.3,-R*.62+Math.abs(i)*R*.07);x.stroke()}})}
@@ -44,6 +51,7 @@
   function sprites(s){
     if(SPR[s])return SPR[s];let a=[];
     if(s==='dong'){[1.4,1.9,2.5,3.2,4].forEach(r=>a.push(snowSoft(r)));a.push(flake(6))}
+    if(s==='noel'){[5,6.5,8,10,13].forEach(r=>[0,1,2].forEach(k=>a.push(bong(r,k))))}
     if(s==='trungthu'){[[18,20],[22,25],[26,30]].forEach(k=>{a.push(lantern(k[0],k[1]));a.push(lantern(k[0],k[1]))});[7,9,11].forEach(r=>a.push(star(r)))}
     if(s==='tet'){[7,9].forEach(r=>a.push(coin(r)));[9,11,9].forEach(r=>a.push(mai(r)))}
     if(s==='xuan'){[0,1,2].forEach(t=>[9,11,13].forEach(r=>a.push(peach(r,t))))}
@@ -63,16 +71,17 @@
   };
   const R=(a,b)=>a+Math.random()*(b-a);
   function spawn(p,init){
-    const c=CFG[season],sp=sprites(season);
+    const noel=season==='dong'&&document.documentElement.classList.contains('gy-noel'),c=CFG[season],sp=sprites(noel?'noel':season);
     p.z=Math.random();p.img=season==='dong'?(Math.random()<.025?sp[sp.length-1]:sp[Math.min(sp.length-2,Math.floor(p.z*(sp.length-1)))]):sp[Math.floor(Math.random()*sp.length)];p.sc=R(c.size[0],c.size[1])*(Math.random()<.25?.75:1);
     p.x=R(-40,W+40);p.y=init?R(-H,H):R(-60,-10);p.vy=R(c.vy[0],c.vy[1]);p.sw=R(c.sway[0],c.sway[1]);p.ph=R(0,6.28);p.sf=R(.5,1.3);
     p.rot=R(0,6.28);p.rs=R(-1,1)*R(c.rot[0],c.rot[1]);p.fl=R(0,6.28);p.fs=R(.6,1)*c.flip;p.wind=season==='dong'?R(-6,10):R(4,22);
     p.al=season==='dong'?R(.5,.8)*(.6+.55*p.z):R(.85,1);
     if(season==='dong'){p.sc=.8+.7*p.z;p.vy=16+p.z*34+R(0,8);p.sw=6+p.z*20;p.sf=R(.3,.8);p.wind=R(-2,4);p.rs=0;p.rot=0}
+    if(noel){const b=Math.min(4,Math.floor(p.z*p.z*5));p.img=sp[b*3+Math.floor(Math.random()*3)];p.sc=R(.85,1.1);p.vy=14+p.z*26+R(0,6);p.rot=R(0,6.28);p.rs=R(-.5,.5);p.al=.62+.36*p.z}
   }
   function build(){
     parts=[];if(fxOff||season==='tat'||RM||!CFG[season])return;
-    const c=CFG[season];const n=Math.round(Math.max(22,Math.min(110,W*H/16000))*c.n*(season==='dong'?1:1));
+    const c=CFG[season];const n=Math.round(Math.max(22,Math.min(110,W*H/16000))*c.n*(document.documentElement.classList.contains('gy-noel')?.55:1));
     for(let i=0;i<n;i++){const p={};spawn(p,true);parts.push(p)}
   }
   function frame(t){
