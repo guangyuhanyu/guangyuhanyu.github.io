@@ -879,11 +879,12 @@ html[data-mua="xuan"] svg.gar{display:block}
 #bang-tin .chu h3{justify-content:center}
 /* chỉ hiện nửa dưới ảnh story (phiên âm, nghĩa, khung "Bạn có biết?"), xén nhẹ hai bên cho chữ to hơn */
 #bang-tin .chu .anh{display:block;position:relative;overflow:hidden;width:calc(100% + 20px);margin:0 -10px;aspect-ratio:929/975;padding:0;border:0;border-radius:12px;box-shadow:0 6px 18px rgba(66,89,97,.18);cursor:zoom-in;background:var(--kem)}
-#bang-tin .chu .anh img{position:absolute;left:-8.14%;bottom:-5.13%;width:116.28%;max-width:none;height:auto}
+#bang-tin .chu .anh>img{position:absolute;left:-8.14%;bottom:-5.13%;width:116.28%;max-width:none;height:auto}
 #bang-tin .chu .tuan{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 #bang-tin .chu .tuan button{border:2px solid transparent;background:none;padding:0;border-radius:8px;width:48px;cursor:pointer;overflow:hidden;opacity:.75}
 #bang-tin .chu .tuan button img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 28%}
 #bang-tin .chu .tuan button.on{border-color:var(--chu-sa);opacity:1}
+#bang-tin .chu .tuan .o{display:grid;place-items:center;width:100%;aspect-ratio:1/1;font-size:20px}
 #bang-tin .chu .ghi{font-size:12.5px;color:var(--xam-xanh);text-align:center;margin:8px 0 0}
 #bang-tin .xem{margin-top:10px;font:700 13.5px var(--f-body);color:var(--mac-dam);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 #btHop{position:fixed;inset:0;z-index:9980;background:rgba(30,40,44,.6);display:none;align-items:center;justify-content:center;padding:2vh 2vw}
@@ -916,7 +917,8 @@ html[data-mua="trungthu"] .tin .ngay{--r1:"✦";--r2:"✧"}
 @media (max-width:900px){#bang-tin .bt-luoi{grid-template-columns:1fr}#bang-tin .chu .anh{width:min(460px,calc(100% + 28px));margin:0 max(-14px,calc((100% - 460px)/2))}}
 </style>
 <script src="tai-nguyen/js/trang-chu-tb.js?v=13"></script>
-<script src="tai-nguyen/js/bang-tin.js?v=9"></script>
+<script src="tai-nguyen/js/the-biet.js?v=1"></script>
+<script src="tai-nguyen/js/bang-tin.js?v=10"></script>
 <script src="tai-nguyen/js/thong-ke.js?v=1" defer></script>
 <script src="tai-nguyen/js/lien-he.js?v=1" defer></script>
 <style id="h-style">
