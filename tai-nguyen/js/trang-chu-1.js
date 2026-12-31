@@ -196,7 +196,7 @@ function taiCSV(){if(CONFIG.camNhanCSV){dbg(['Đang tải link Google Sheet…']
   if(list.length)useList(list);
 }).catch(e=>{dbg(['Không tải được link Google Sheet.','Lỗi: '+(e&&e.message||e),'Hãy kiểm tra: tab đã "Công bố lên web" dạng .csv chưa, và trang có đang mở trên guangyuhanyu.github.io không.'])})}}
 /* (12/2026) Cài đặt trang chủ Thầy chỉnh trong web quản lý (mục Trang chủ) – đọc 1 lần, dùng chung cho các file trang-chu-*.js */
-window.GY_TC=window.GY_TC||fetch('https://tifzrefqfygavobfjysi.supabase.co/rest/v1/rpc/trang_chu_cong_khai',{method:'POST',headers:{apikey:'sb_publishable_PS5aOpMFzG8tC25KC5yFMg_XZFV1uli','Content-Type':'application/json'},body:'{}',cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+window.GY_TCP=window.GY_TCP||fetch('https://tifzrefqfygavobfjysi.supabase.co/rest/v1/rpc/trang_chu_cong_khai',{method:'POST',headers:{apikey:'sb_publishable_PS5aOpMFzG8tC25KC5yFMg_XZFV1uli','Content-Type':'application/json'},body:'{}',cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 function apCapDo(d){
   if(d.ds_cap_do){['gt','hsk'].forEach(k=>{const ds=d.ds_cap_do[k];if(!Array.isArray(ds)||!CONFIG[k])return;
     CONFIG[k].items=ds.filter(it=>it&&it.trang_thai!=='an'&&(it.title||it.no)).map(it=>({no:it.no||'',title:it.title||'',han:it.han||'',href:it.href||'#',ready:it.trang_thai!=='sap',feat:!!it.feat}))});}
@@ -219,7 +219,7 @@ function apDangKy(k){if(!k)return;const s=$('lien-he');if(!s)return;const h=s.qu
   if(k.nut&&b)b.textContent=k.nut}
 /* áp ngay bản đã lưu trên máy (tránh chữ nhấp nháy), rồi cập nhật khi tải xong */
 try{const c=JSON.parse(localStorage.getItem('gy_tc_ch')||'null');if(c){apCapDo(c);apDauTrang(c.dau_trang);apMenu(c.menu);apDangKy(c.dang_ky)}}catch(e){}
-GY_TC.then(d=>{if(!d){taiCSV();return}
+GY_TCP.then(d=>{if(!d){taiCSV();return}
   try{localStorage.setItem('gy_tc_ch',JSON.stringify({ds_cap_do:d.ds_cap_do,cap_do:d.cap_do,dau_trang:d.dau_trang,menu:d.menu,dang_ky:d.dang_ky}))}catch(e){}
   try{apCapDo(d)}catch(e){}try{apDauTrang(d.dau_trang)}catch(e){}try{apMenu(d.menu)}catch(e){}try{apDangKy(d.dang_ky)}catch(e){}
   if(+d.so_the>0)CONFIG.soThe=Math.min(12,+d.so_the);

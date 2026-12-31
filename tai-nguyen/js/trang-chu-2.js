@@ -405,11 +405,11 @@
   const cached=LS('gy_mua');
   apply(valid(q)?q:(valid(cached)?cached:'auto'));
  /* (12/2026) mùa & thông báo cũ Thầy chỉnh trong web quản lý (mục Trang chủ) – ưu tiên hơn Apps Script */
- (window.GY_TC||Promise.resolve(null)).then(tc=>{if(!tc)return;if(!valid(q)&&valid(tc.mua)){LS('gy_mua',tc.mua);if(tc.mua!==setting)apply(tc.mua)}
+ (window.GY_TCP||Promise.resolve(null)).then(tc=>{if(!tc)return;if(!valid(q)&&valid(tc.mua)){LS('gy_mua',tc.mua);if(tc.mua!==setting)apply(tc.mua)}
    if(tc.tb_cu_tat&&notice){notice=null;LS('gy_notice','null');try{renderStrip()}catch(e){}}});
   {
     const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),5000);
-    fetch(API+'?mua=1',{signal:ctl.signal}).then(r=>r.json()).then(d=>(window.GY_TC||Promise.resolve(null)).then(tc=>{if(d&&tc){if(valid(tc.mua))d.season=tc.mua;if(tc.tb_cu_tat)d.notice=null}return d})).then(d=>{clearTimeout(to);if(!(d&&d.ok))return;
+    fetch(API+'?mua=1',{signal:ctl.signal}).then(r=>r.json()).then(d=>(window.GY_TCP||Promise.resolve(null)).then(tc=>{if(d&&tc){if(valid(tc.mua))d.season=tc.mua;if(tc.tb_cu_tat)d.notice=null}return d})).then(d=>{clearTimeout(to);if(!(d&&d.ok))return;
       if(!valid(q)&&valid(d.season)){LS('gy_mua',d.season);if(d.season!==setting)apply(d.season)}
       if('notice' in d){notice=(d.notice&&d.notice.text)?d.notice:null;LS('gy_notice',JSON.stringify(notice));renderStrip()}
     }).catch(()=>{});
