@@ -55,14 +55,29 @@
   function mayThay() { try { return localStorage.getItem('gy-teacher') === '1'; } catch (e) { return false; } }
   function tungKhung(fn) { fn(document, false); [].forEach.call(document.querySelectorAll('iframe'), function (fr) { try { if (fr.contentDocument && fr.contentDocument.body) fn(fr.contentDocument, true); } catch (e) { } }); }
   /* chân trang chỉ được nằm SAU hết nội dung; nếu bố cục trang làm nó chen vào giữa bài thì ẩn đi */
+  /* trang có lề quanh thân (ôn tập, thi thử, tra cứu…): kéo chân trang sát mép và sát đáy (1/1/2027) */
+  function sat(f, d) {
+    if (f.parentNode !== d.body) return; var b = (d.defaultView || window).getComputedStyle(d.body); if (b.display !== 'block') return;
+    f.style.marginTop = ''; f.style.width = 'auto'; f.style.marginLeft = '-' + b.paddingLeft; f.style.marginRight = '-' + b.paddingRight; f.style.marginBottom = '-' + b.paddingBottom;
+  }
+  /* trang ngắn hơn màn hình: đẩy chân trang xuống đáy (trừ trang dựng bằng khung nổi kín màn hình) */
+  function ngan(f, d, r) {
+    var R = d.documentElement, w = d.defaultView || window; if (f.parentNode !== d.body || R.scrollHeight > R.clientHeight + 2 || r.top < 200) return false;
+    return ![].some.call(d.body.children, function (e) {
+      if (e === f) return false; var p = w.getComputedStyle(e), q = e.getBoundingClientRect(); if (!q.width || !q.height || p.visibility === 'hidden') return false;
+      if (/fixed|absolute/.test(p.position)) return p.pointerEvents !== 'none' && +p.zIndex !== -1 && q.width * q.height > R.clientWidth * R.clientHeight * .4;
+      return !!(f.compareDocumentPosition(e) & 4);
+    });
+  }
   function soatChanTrang() {
     var fs = dangFS(), thay = mayThay();
     tungKhung(function (d, khung) {
       var R = d.documentElement; R.classList.toggle('gy-fs', fs);
       [].forEach.call(d.querySelectorAll('footer.gyf-bai,footer.gyf-phu'), function (f) {
         if (fs || (khung && thay)) { f.style.setProperty('display', 'none', 'important'); return; }
-        f.style.removeProperty('display'); if (!f.getClientRects().length) return;
+        f.style.removeProperty('display'); if (!f.getClientRects().length) return; sat(f, d);
         var r = f.getBoundingClientRect(), cuon = Math.max(R.scrollHeight - R.scrollTop, d.body.scrollHeight - d.body.scrollTop - (d.body.scrollTop ? 0 : R.scrollTop));
+        if (cuon - r.bottom > 2 && ngan(f, d, r)) { f.style.marginTop = (parseFloat((d.defaultView || window).getComputedStyle(f).marginTop) || 0) + cuon - r.bottom + 'px'; return; }
         if (cuon - r.bottom > 60) f.style.setProperty('display', 'none', 'important');
       });
     });
@@ -98,7 +113,8 @@
     return f;
   }
   function anCu(d) {   /* ẩn dòng "Liên hệ Zalo … (Thầy Vy)" kiểu cũ khi đã có chân trang mới */
-    [].forEach.call(d.querySelectorAll('footer:not(.gyf):not(.gyf-bai)'), function (f) { if (/Liên hệ Zalo/.test(f.textContent) && f.textContent.length < 80) f.style.display = 'none'; });
+    [].forEach.call(d.querySelectorAll('footer:not(.gyf):not(.gyf-bai)'), function (f) { if (/Zalo\s*0358/.test(f.textContent) && f.textContent.length < 80) f.style.display = 'none'; });
+    [].forEach.call(d.querySelectorAll('div,p'), function (e) { var t = (e.textContent || '').trim(); if (t.length < 60 && /^Guangyu Hanyu\s*·\s*0358/.test(t)) e.style.display = 'none'; });
     [].forEach.call(d.querySelectorAll('p,div,span'), function (e) { if (e.children.length < 2 && /^Liên hệ Zalo\s*[\d\s]+\(Thầy Vy\)$/.test((e.textContent || '').trim())) e.style.display = 'none'; });
   }
   function ganKhung() {   /* khung "Học từ vựng" / "Ôn từ vựng" mở trong trang bài: dùng chân trang giống bên ngoài */
@@ -144,7 +160,7 @@
     'footer.gyf-phu img{height:44px;width:auto;display:block}footer.gyf-phu button{color:inherit}' +
     'html.present footer.gyf-phu,body.present footer.gyf-phu{display:none}body:has(footer.gyf-phu) .hub-foot{display:none}' +
     '@media(max-width:560px){footer.gyf-phu .gyf-in{justify-content:center;text-align:center}footer.gyf-phu span{font-size:12.5px}}@media print{footer.gyf-phu{display:none}}';
-  css += 'footer.gyf-bai{position:relative;z-index:2;clear:both;flex:0 0 100%;width:100%;box-sizing:border-box;margin:36px 0 0;font:500 14px/1.5 "Be Vietnam Pro",system-ui,sans-serif}' +
+  css += 'footer.gyf-bai{position:relative;z-index:2;clear:both;flex:0 0 100%;width:100%;box-sizing:border-box;margin:36px 0 0;border-radius:0;font:500 14px/1.5 "Be Vietnam Pro",system-ui,sans-serif}' +
     'footer.gyf-bai .gyf-in{max-width:1180px;margin:0 auto;padding:30px 24px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}' +
     'footer.gyf-bai img{height:44px;width:auto;display:block}' +
     'footer.gyf-bai.toi{color:#fff;background:linear-gradient(180deg,rgba(var(--gyb-rgb),0) 0%,rgba(var(--gyb-rgb),.82) 34%,rgba(var(--gyb-rgb),.94) 100%)}' +
