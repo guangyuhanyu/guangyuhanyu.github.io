@@ -302,6 +302,8 @@
     addEventListener('scroll', snSpy, { passive: true }); snSpy();
   }
   /* Quyển 5: nền sơn thuỷ tím */
+  /* thẻ từ HSK 1–2: nút "Hán tự + Pinyin" và mặt sau luôn hiện pinyin, dù nút Pinyin chung của bài đang tắt */
+  if (/^\/h[12]\//i.test(location.pathname)) css += 'body.nopy .fc .bpy{visibility:visible!important;pointer-events:none}';
   if (/^\/q5\//i.test(location.pathname)) css += 'body::before{background:#ece6f2 url(/q5/nen-q5.jpg) center top/cover no-repeat!important}header.gyb{background:#fbf9fe!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}button.card,a.card,.scr{background-color:#fffdfb!important}html body a.card.locked{background-color:#f8f5fc!important}.tool,header.banner,.lesson,button.gy-tab:not(.on){background-color:#fbf9fe!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}div.banner,#paper,div.note,div.qz,div.passage{background-color:#fff!important}';
   if (st) st.textContent = css;
   function canh() { try { datCSS(); batBam(); gan(); ganChanTrangBai(); ganChanTrangPhu(); } catch (x) { } try { ghiBai(); chaoHV(); } catch (x) { } try { mucLucHV(); } catch (x) { } try { ganKhung(); if (document.querySelector('footer.gyf-bai')) anCu(document); } catch (x) { } }
