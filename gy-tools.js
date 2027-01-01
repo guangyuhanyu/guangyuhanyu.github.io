@@ -41,6 +41,7 @@ var CSS=[
 '#gyBar .sw{width:24px;min-width:24px;height:24px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.18)}#gyBar .sw.on{box-shadow:0 0 0 3px #2a5d76}',
 '#gyBar .sz i{display:block;border-radius:50%;background:currentColor}',
 '#gyBar button.okb,#gyBar button.nob{color:#fff;font:900 21px/1 system-ui,sans-serif;width:34px;min-width:34px;height:34px;padding:0;margin:0 2px;border-radius:50%;text-shadow:0 1px 1px rgba(0,0,0,.25)}#gyBar button.okb{background:#00b14f;box-shadow:0 2px 6px rgba(0,150,70,.45)}#gyBar button.nob{background:#ff1744;box-shadow:0 2px 6px rgba(220,0,50,.45)}#gyBar button.okb:hover{background:#00c853}#gyBar button.nob:hover{background:#ff3d5a}#gyBar button.okb.on{background:#00b14f;box-shadow:0 0 0 3px #fbf6ec,0 0 0 5.5px #00b14f}#gyBar button.nob.on{background:#ff1744;box-shadow:0 0 0 3px #fbf6ec,0 0 0 5.5px #ff1744}',
+'#gyBar button.xca{font-size:13px;color:#a83a2c;white-space:nowrap}#gyBar button.xca.cho{background:#a83a2c;color:#fff}',
 '#gyWm{position:fixed;right:18px;bottom:14px;z-index:7000;display:none;align-items:center;gap:8px;opacity:.16;pointer-events:none;font:700 20px/1 "Lora","Be Vietnam Pro",serif;color:#2a5d76;letter-spacing:.06em}',
 '#gyWm img{width:46px;height:46px;object-fit:contain}html.gyP #gyWm{display:flex}html.gyBarOn #gyWm{bottom:66px}',
 '#gyTip{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9001;background:rgba(44,36,31,.9);color:#f6efe2;border:1px solid rgba(200,150,30,.5);font:600 14px/1.4 "Be Vietnam Pro",system-ui,sans-serif;padding:8px 14px;border-radius:10px;display:none;pointer-events:none;max-width:90vw;text-align:center}',
@@ -156,7 +157,7 @@ help.innerHTML='<div class="bx"><h4>Phím tắt của Thầy <span style="font:5
 '<tr><td><kbd>R</kbd></td><td>Bút laze: chấm tròn xanh trong suốt, bật/tắt (vẫn viết, gõ được như thường)</td><td><kbd>Y</kbd></td><td>Pinyin trên chữ Hán Thầy gõ</td></tr>'+
 '<tr><td><kbd>W</kbd></td><td>Mở bảng nháp đè lên bài (✕ hoặc Esc để đóng, W mở lại)</td><td>'+(DECK?'':'<kbd>T</kbd>')+'</td><td>'+(DECK?'':'Bật/tắt mục lục bên trái')+'</td></tr>'+
 (DECK?'':'<tr><td><kbd>N</kbd> · <kbd>⇧</kbd><kbd>N</kbd></td><td>Sang phần sau · về phần trước (Từ vựng, Bài khóa…)</td><td></td><td></td></tr>')+
-'<tr><td><kbd>Z</kbd> · <kbd>⇧</kbd><kbd>Z</kbd></td><td>Hoàn tác · làm lại</td><td><kbd>X</kbd> ×2</td><td>Xóa hết ghi chú '+(DECK?'của slide đang xem':'của bài')+'</td></tr>'+
+'<tr><td><kbd>Z</kbd> · <kbd>⇧</kbd><kbd>Z</kbd></td><td>Hoàn tác · làm lại</td><td><kbd>X</kbd> ×2</td><td>Xóa hết ghi chú '+(DECK?'của slide đang xem · <kbd>⇧</kbd><kbd>X</kbd> ×2: của mọi slide trong bài':'của bài')+'</td></tr>'+
 '<tr><td><kbd>U</kbd></td><td>Gửi trang có ghi chú lên trang Lớp của tôi (gửi xong tự xoá ghi chú)</td><td><kbd>J</kbd></td><td>Điều khiển bài bằng điện thoại (quét mã QR)</td></tr>'+
 '<tr><td><kbd>O</kbd></td><td>Ôn nhanh đầu buổi: chiếu 10 từ lớp hay sai (từ Sổ từ cần ôn)</td><td><kbd>C</kbd></td><td>Khen 棒 tràn màn hình</td></tr>'+
 '<tr><td><kbd>Q</kbd></td><td>Bảng 等一下 chờ một chút (Q / Esc để tắt)</td><td></td><td></td></tr>'+
@@ -172,7 +173,7 @@ COLORS.forEach(function(c){h+='<button type="button" class="sw" data-c="'+c+'" s
 h+='<span class="sep"></span>';
 [6,9,13].forEach(function(d,i){h+='<button type="button" class="sz" data-s="'+i+'" title="Cỡ (7 8 9)"><i style="width:'+d+'px;height:'+d+'px"></i></button>';});
 h+='<button type="button" data-a="sm" title="Nhỏ dần ([)">‹</button><button type="button" data-a="sb" title="To dần (])">›</button><span class="sep"></span>';
-h+='<button type="button" data-a="undo" title="Hoàn tác (Z)">↶</button><button type="button" data-a="redo" title="Làm lại (⇧Z)">↷</button><button type="button" data-a="clear" title="Xóa hết (X ×2)">🗑</button><span class="sep"></span>';
+h+='<button type="button" data-a="undo" title="Hoàn tác (Z)">↶</button><button type="button" data-a="redo" title="Làm lại (⇧Z)">↷</button><button type="button" data-a="clear" title="Xóa ghi chú '+(DECK?"slide đang xem":"của bài")+' (X ×2)">🗑</button>'+(DECK?'<button type="button" class="xca" data-a="clearAll" title="Xóa ghi chú mọi slide trong bài (⇧X ×2)">🗑 cả bài</button>':'')+'<span class="sep"></span>';
 h+='<button type="button" data-a="npy" title="Pinyin chữ Thầy gõ (Y)">拼</button><button type="button" data-a="wb" title="Bảng trắng (W)">▭</button><button type="button" data-a="dl" title="Tải bài kèm ghi chú (K)">⬇</button><button type="button" data-a="send" title="Gửi ghi chú cho lớp (U)">📤</button><button type="button" data-a="on" title="Ôn nhanh đầu buổi: từ lớp hay sai (O)">📒</button><button type="button" data-a="bang" title="Khen cả lớp: 棒 tràn màn hình (C)">棒</button><button type="button" data-a="doi" title="等一下 · chờ một chút (Q, bấm lần nữa để tắt)">⏳</button><button type="button" data-a="dk" title="Điều khiển bằng điện thoại (J)">📱</button><button type="button" data-a="help" title="Phím tắt (?)">?</button><button type="button" data-a="hide" title="Ẩn thanh công cụ (M)">✕</button>';
 bar.innerHTML=h;document.body.appendChild(bar);
 var barOn=false;try{barOn=localStorage.getItem('gyp-bar')==='1';}catch(e){}
@@ -462,6 +463,7 @@ function doA(a,back){
  if(a.k==='s'){if(back){var i=s.S.indexOf(a.o);if(i>=0)s.S.splice(i,1);}else s.S.push(a.o);}
  else if(a.k==='e'){if(back)a.l.slice().reverse().forEach(function(x){s.S.splice(Math.min(x.i,s.S.length),0,x.o);});else a.l.forEach(function(x){var i=s.S.indexOf(x.o);if(i>=0)s.S.splice(i,1);});}
  else if(a.k==='n+'||a.k==='n-'){var add=(a.k==='n+')!==back,k=s.N.indexOf(a.n);if(add){if(k<0)s.N.push(a.n);}else if(k>=0)s.N.splice(k,1);}
+ else if(a.k==='C'){a.l.forEach(function(x){if(back){x.s.S=x.S.slice();x.s.N=x.N.slice();}else{x.s.S=[];x.s.N=[];}render(x.s);});return;}
  else if(a.k==='c'){if(back){s.S=a.S.slice();s.N=a.N.slice();}else{s.S=[];s.N=[];}}
  render(s);
 }
@@ -472,6 +474,18 @@ function clearAll(){
  var s=curSurf();if(!s||(!s.S.length&&!s.N.length)){say(DECK?'Slide này chưa có ghi chú':'Chưa có ghi chú nào');return;}
  if(Date.now()-clrArm>2500){clrArm=Date.now();say('Nhấn X lần nữa để xóa hết ghi chú'+(DECK?' của slide này':''));return;}
  clrArm=0;act({k:'c',S:s.S.slice(),N:s.N.slice(),s:s});s.S=[];s.N=[];render(s);say('Đã xóa · Z để lấy lại');
+}
+/* xoá ghi chú của MỌI slide trong bài (⇧X ×2 hoặc nút "🗑 cả bài"); Z lấy lại hết một lượt */
+var caArm=0,caHen=0;
+function clearDeck(){
+ if(!DECK){clearAll();return;}blurNote();selNote(null);
+ var l=SURF.filter(function(s){return s.S.length||s.N.length;}),nb=bar.querySelector('.xca');
+ if(!l.length){say('Bài này chưa có ghi chú nào');return;}
+ clearTimeout(caHen);
+ if(Date.now()-caArm>3500){caArm=Date.now();if(nb)nb.classList.add('cho');caHen=setTimeout(function(){if(nb)nb.classList.remove('cho');},3500);say('Bấm lần nữa để xóa ghi chú của '+l.length+' slide trong bài',3400);return;}
+ caArm=0;if(nb)nb.classList.remove('cho');
+ act({k:'C',l:l.map(function(s){return{s:s,S:s.S.slice(),N:s.N.slice()};})});
+ l.forEach(function(s){s.S=[];s.N=[];render(s);});say('Đã xóa ghi chú của '+l.length+' slide · Z để lấy lại',2600);
 }
 function pyBtn(){return document.querySelector('.lesson [data-py],.wrap [data-py],[data-bai="py"]')||document.getElementById('pyBtn')||document.getElementById('gy-pyt')||document.getElementById('tp');}
 function togglePy(){var b=pyBtn();if(b){b.click();return true;}return false;}
@@ -615,7 +629,7 @@ bar.addEventListener('click',function(e){
   if(EDN){EDN.n.c=penC;gyEd.style.color=penC;var rb0=EDN.n.el&&EDN.n.el.querySelector('.gyNt');if(rb0)rb0.style.color=penC;var rr=EDN.n.el&&EDN.n.el.querySelector('.gyNr');if(rr)rr.style.color=penC;focusEd();}return;}
  if(b.hasAttribute('data-s')){setSize(+b.getAttribute('data-s'));return;}
  var a=b.getAttribute('data-a');
- if(a==='pres')togglePres();else if(a==='undo')undo();else if(a==='redo')redo();else if(a==='clear')clearAll();
+ if(a==='pres')togglePres();else if(a==='undo')undo();else if(a==='redo')redo();else if(a==='clear')clearAll();else if(a==='clearAll')clearDeck();
  else if(a==='npy')toggleNotePy();else if(a==='wb')openBoard();else if(a==='sm')sizeBy(1/1.2);else if(a==='sb')sizeBy(1.2);else if(a==='dl')download();else if(a==='send')guiLop();else if(a==='dk')dienThoai();else if(a==='on')onNhanh();else if(a==='bang')khen('bang');else if(a==='doi')khen('doi');
  else if(a==='help')help.classList.toggle('show');else if(a==='hide'){barOn=false;applyBar();}
 });
@@ -679,6 +693,7 @@ addEventListener('load',function(){try{navBuild();}catch(e){}});
 
 addEventListener('keydown',function(e){
  if(document.getElementById('gyOn'))return;   /* đang mở Ôn nhanh: phím do gy-on.js xử lý */
+ if(document.getElementById('gyGL'))return;   /* đang mở hộp Gửi lớp: phím do gy-gui-lop.js xử lý */
  var wbf=document.getElementById('gyWbF');if(wbf&&wbf.style.display!=='none'){try{wbf.contentWindow.focus();}catch(_){}return;}
  var fov=document.querySelector('.fov,.gy-ov,.bai-xem');
  if(fov){var fr=fov.querySelector('iframe');try{if(fr)fr.contentWindow.focus();}catch(_){}return;}
@@ -710,7 +725,7 @@ addEventListener('keydown',function(e){
   case 'n':if(navOk())navGo(e.shiftKey?-1:1);else done=false;break;
   case 't':if(navOk())navToggle();else done=false;break;
   case 'z':if(e.shiftKey)redo();else undo();break;
-  case 'x':clearAll();break;
+  case 'x':if(e.shiftKey&&DECK)clearDeck();else clearAll();break;
   case '[':sizeBy(1/1.2);break;
   case ']':sizeBy(1.2);break;
   case 'f':if(DECK)done=false;else togglePres();break;
@@ -747,7 +762,7 @@ function watchFrame(f){if(f.__gyW)return;f.__gyW=1;f.addEventListener('load',fun
 [].forEach.call(document.querySelectorAll('iframe'),watchFrame);
 try{new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(nd){if(nd.nodeType!==1)return;if(nd.tagName==='IFRAME')watchFrame(nd);else if(nd.querySelectorAll)[].forEach.call(nd.querySelectorAll('iframe'),watchFrame);});});}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 try{if(IFR&&PDOC&&PDOC.documentElement.classList.contains('gyP')){setTimeout(function(){enter(true);try{window.focus();}catch(e){}},60);}}catch(e){}
-function guiLop(){blurNote();if(window.GYGuiLop){window.GYGuiLop.mo();return;}say('Đang mở phần gửi lớp…');var sc=document.createElement('script');sc.src=GY_BASE+'gy-gui-lop.js?v=2';sc.onload=function(){if(window.GYGuiLop)window.GYGuiLop.mo();};sc.onerror=function(){say('Chưa tải được phần gửi lớp (mất mạng?)',2500);};document.head.appendChild(sc);}
+function guiLop(){blurNote();if(window.GYGuiLop){window.GYGuiLop.mo();return;}say('Đang mở phần gửi lớp…');var sc=document.createElement('script');sc.src=GY_BASE+'gy-gui-lop.js?v=3';sc.onload=function(){if(window.GYGuiLop)window.GYGuiLop.mo();};sc.onerror=function(){say('Chưa tải được phần gửi lớp (mất mạng?)',2500);};document.head.appendChild(sc);}
 function napDk(cb){if(window.GYDk)return cb();var sc=document.createElement('script');sc.src=GY_BASE+'gy-dk.js?v=4';sc.onload=function(){if(window.GYDk)cb();};sc.onerror=function(){say('Chưa tải được phần điều khiển (mất mạng?)',2500);};document.head.appendChild(sc);}
 function dienThoai(){blurNote();napDk(function(){window.GYDk.mo();});}
 function khen(k){blurNote();napKhen(function(){if(k==='bang')window.GYKhen.bang();else{var on=window.GYKhen.doi();var b=bar.querySelector('[data-a="doi"]');if(b)b.classList.toggle('on',on);}});}

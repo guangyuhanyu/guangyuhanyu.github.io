@@ -57,23 +57,55 @@
   function locNode(n) { return !(n && n.id && /^(gyBar|gyTip|gyHelp|gyNutHv|gyChuMo|gyGL|gyWm)$/.test(n.id)); }
   function dauAnh(cv) {   // in chìm nhỏ góc phải dưới
     var c = cv.getContext('2d'), d = new Date(), t = 'Guangyu Hanyu · ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
-    var f = Math.max(14, Math.round(cv.width / 70)); c.font = '600 ' + f + 'px "Be Vietnam Pro",Helvetica,Arial,sans-serif'; c.textAlign = 'right';
-    c.fillStyle = 'rgba(42,93,118,.55)'; c.fillText(t, cv.width - f, cv.height - f * 0.8);
+    var f = Math.max(14, Math.round(cv.width / 70)); c.font = '600 ' + f + 'px "Be Vietnam Pro",Helvetica,Arial,sans-serif'; c.textAlign = P.deck ? 'left' : 'right';   // bài slide: bên phải đã có logo của slide
+    c.fillStyle = 'rgba(42,93,118,.55)'; c.fillText(t, P.deck ? f * 1.4 : cv.width - f, cv.height - f * (P.deck ? 1 : 0.8));
+  }
+  /* ---------- bài slide: LUÔN ra ảnh khổ ngang, đúng tỉ lệ màn chiếu (Thầy dặn 01/2027) ---------- */
+  function khoNgang(W, host) {   // chiều cao 1 khung ngang
+    var m = document.querySelector('#deck .slide.active'), chieu = m && m.offsetWidth && getComputedStyle(host.parentNode).display !== 'none' && [].filter.call(host.parentNode.children, function (x) { return x.classList.contains('slide') && x.offsetWidth; }).length <= 2;
+    var h = chieu ? m.clientHeight * W / m.offsetWidth : W * 9 / 16;
+    return Math.round(Math.max(W * 0.42, Math.min(W * 0.66, h)));
+  }
+  function khungNgang(s, H, h) {   // slide phải cuộn: cắt thành các khung ngang, mỗi khung ôm trọn cụm ghi chú
+    var v = vungGhiChu(s), out = [], cum = null;
+    v.forEach(function (x) { if (cum && x[1] - cum[0] <= h * 0.9) cum[1] = Math.max(cum[1], x[1]); else { cum = [x[0], x[1]]; out.push(cum); } });
+    return out.reduce(function (r, c) {
+      for (var y = c[0]; ; y += h) { var het = c[1] - y <= h, a = het ? (y + c[1]) / 2 - h / 2 : y; a = Math.max(0, Math.min(H - h, a)); r.push([a, a + h]); if (het) break; }
+      return r;
+    }, []);
+  }
+  function nenCua(el) { for (var e = el; e; e = e.parentElement) { var c = getComputedStyle(e).backgroundColor; if (c && !/rgba\(.*,\s*0(\.\d+)?\)|transparent/.test(c)) return c; } return '#ffffff'; }
+  function datNen(cv, nen, tiLe) {   // lót nền (ảnh JPG không có nền sẽ bị đen); slide hơi dài thì thu vừa khung ngang
+    var w = tiLe ? Math.round(cv.height * tiLe) : cv.width, o = document.createElement('canvas'); o.width = w; o.height = cv.height;
+    var c = o.getContext('2d'); c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, cv.height); c.fillStyle = nen; c.fillRect(0, 0, w, cv.height); c.drawImage(cv, Math.round((w - cv.width) / 2), 0); return o;
   }
   async function chupMat(s) {
     var host = s.host, MS = window.modernScreenshot, ra = [];
-    var an = getComputedStyle(host).display === 'none', cu = host.style.cssText;
-    if (an) host.style.setProperty('display', 'block', 'important');
+    /* chữ Hán nét viết: khung cắt nét ghi bằng link đầy đủ → ảnh chụp mất khung, chữ thành mảng đặc. Đổi sang link trong trang */
+    [].forEach.call(host.querySelectorAll('[clip-path*="http"],[mask*="http"],[fill*="url(http"],[filter*="url(http"]'), function (x) { ['clip-path', 'mask', 'fill', 'filter'].forEach(function (k) { var v = x.getAttribute(k); if (v && /url\(["']?http/.test(v)) x.setAttribute(k, v.replace(/url\(["']?[^#)]*#([^"')]+)["']?\)/, 'url(#$1)')); }); });
+    var an = getComputedStyle(host).display === 'none', cu = host.style.cssText, pend = [];
+    if (an) {   // slide đang ẩn: dựng vô hình, đè đúng chỗ slide đang xem → màn hình Thầy đứng yên, không lật slide
+      var mau = host.parentNode.querySelector(':scope > .slide.active') || [].filter.call(host.parentNode.children, function (x) { return x !== host && x.classList.contains('slide') && x.offsetWidth; })[0];
+      host.classList.add('active'); var kieu = getComputedStyle(host).display; host.classList.remove('active');   // slide bìa dùng flex, slide thường dùng block
+      var dat = { display: kieu === 'none' ? 'block' : kieu, position: 'absolute', left: '0', top: '0', margin: '0', opacity: '0', 'z-index': '-1', 'pointer-events': 'none', animation: 'none', transition: 'none' };
+      if (mau) { dat.width = mau.offsetWidth + 'px'; dat.height = mau.offsetHeight + 'px'; dat['max-width'] = 'none'; }
+      for (var kk in dat) host.style.setProperty(kk, dat[kk], 'important');
+    }
+    [].forEach.call(host.querySelectorAll('[data-st].pend'), function (x) { if (an) { x.classList.remove('pend'); pend.push(x); } });   // phần hiện từng bước: cho hiện đủ trong ảnh
     try {
       var W = host.offsetWidth, H = Math.max(host.scrollHeight, host.offsetHeight), scale = Math.min(2, 1800 / Math.max(1, W));
-      var ds = P.deck ? [[0, H]] : dai(s, H);
+      var nen = nenCua(host), NG = P.deck ? khoNgang(W, host) : 0, gon = P.deck && H > NG + 4 && H <= NG * 1.35;
+      var ds = P.deck ? (H <= NG * 1.35 ? [[0, H]] : khungNgang(s, H, NG)) : dai(s, H);
       for (var i = 0; i < ds.length; i++) {
         var y0 = ds[i][0], h = Math.round(ds[i][1] - y0);
-        var opt = { scale: scale, backgroundColor: '#ffffff', width: W, height: h, filter: locNode, style: { transform: 'translateY(' + (-y0) + 'px)', transformOrigin: '0 0', margin: '0' } };
+        var opt = { scale: scale, backgroundColor: nen, width: W, height: h, filter: locNode, style: { transform: 'translateY(' + (-y0) + 'px)', transformOrigin: '0 0', margin: '0' } };
+        if (P.deck) { opt.style.height = H + 'px'; opt.style.overflow = 'hidden'; opt.style.animation = 'none'; }
+        if (an) { opt.style.opacity = '1'; opt.style.position = 'relative'; opt.style.zIndex = 'auto'; }
+        if (/feTurbulence|filter/i.test(getComputedStyle(host).backgroundImage)) opt.style.backgroundImage = 'none';   // nền giấy nhám (HSK 3–4) chụp ra thành đen
         try { await MS.domToCanvas(host, opt); } catch (e) { }   // Safari: lần đầu để nạp ảnh/phông
-        var cv = await MS.domToCanvas(host, opt); dauAnh(cv); ra.push(cv);
+        var cv = datNen(await MS.domToCanvas(host, opt), nen, gon ? W / NG : 0); dauAnh(cv); ra.push(cv);
       }
-    } finally { if (an) host.style.cssText = cu; }
+    } finally { pend.forEach(function (x) { x.classList.add('pend'); }); if (an) host.style.cssText = cu; }
     return ra;
   }
 
@@ -170,5 +202,12 @@
       tt.innerHTML = '<span class="loi">Chưa gửi được: ' + esc(e.message || e) + (/bucket|not found|relation|ghi_chu_buoi/i.test(e.message || '') ? ' (Thầy chạy file SQL 18 chưa?)' : '') + '. Ghi chú vẫn giữ nguyên.</span>';
     }
   }
+  /* đang mở hộp này: phím không lọt xuống bài (mũi tên, Space, Enter từng làm slide chạy); Esc = đóng */
+  addEventListener('keydown', function (e) {
+    var d = document.getElementById('gyGL'); if (!d || e.metaKey || e.ctrlKey) return;
+    e.stopImmediatePropagation();
+    if (e.key === 'Escape') { var x = d.querySelector('[data-x]'); if (x) { e.preventDefault(); dong(); } return; }
+    if (!d.contains(e.target)) e.preventDefault();
+  }, true);
   window.GYGuiLop = { mo: mo };
 })();
