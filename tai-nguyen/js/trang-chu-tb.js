@@ -91,7 +91,7 @@
     var bn = (cfg.banner || []).filter(function (b) { return dangChay(b, h) && b.chu && (!b.noi || b.noi.tc); }), ng = bn.filter(function (b) { return b.loai === 'nghi'; });
     veBanner(ng.length ? ng : bn);
     var th = (cfg.thiep || []).filter(function (t) { return dangChay(t, h) && t.anh; });
-    if (th.length) setTimeout(function () { veThiep(th[0]); }, 900);
+    if (th.length && !/^#tin[=-]/.test(location.hash)) setTimeout(function () { veThiep(th[0]); }, 900);
   }
   try {
     fetch(URL, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: '{}' })
