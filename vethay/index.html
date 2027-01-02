@@ -53,6 +53,27 @@ h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance}
 .facts li{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--vang-nhat);border-radius:99px;padding:8px 16px;font:600 14px var(--f-body);color:var(--mac-dam)}
 .facts li::before{content:"";width:7px;height:7px;background:var(--chu-sa);transform:rotate(45deg);flex:0 0 auto}
 
+/* tên mình */
+.ten{padding-block:64px;background:var(--giay-nga)}
+.ten .inner{max-width:980px}
+.ten-o{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:center}
+.ten-chu{display:grid;gap:16px}
+.ten-chu div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;align-items:center;background:#FFFDF6;border:1px solid var(--vang-nhat);border-radius:18px;padding:14px 20px 14px 14px}
+.ten-chu b{display:grid;place-items:center;height:112px;border-radius:12px;background:var(--mac-dam);color:#fff;font:700 74px/1 var(--f-han)}
+.ten-chu span{font:600 20px/1.3 var(--f-body);color:var(--lam-hac)}
+.ten-chu small{display:block;font:500 14.5px/1.5 var(--f-body);color:#33464C;margin-top:4px}
+.ten-loi p{margin:0 0 16px;font-size:17px;line-height:1.85;color:#26343A}
+.ten-loi p:last-child{margin-bottom:0}
+.ten-tho{margin:40px 0 0;text-align:center;border-block:1px solid var(--vang-nhat);padding:28px 16px}
+.ten-tho .h i{font-style:normal}
+.ten-tho .h{font:700 clamp(23px,3vw,32px)/1.5 var(--f-han);color:var(--nau-son)}
+.ten-tho .p{font:500 15px/1.6 var(--f-body);color:var(--lam-hac);margin-top:4px}
+.ten-tho .v{font:italic 500 19px/1.6 var(--f-head);color:var(--mac-dam);margin-top:10px}
+.ten-tho cite{display:block;font:500 13px var(--f-body);color:#5D6F73;margin-top:8px}
+.ten-ket,.ten .head h2,.ten-tho .v{text-wrap:balance}
+.ten-ket{max-width:36em;margin:24px auto 0;text-align:center;font-size:17px;line-height:1.8;color:#26343A}
+@media (max-width:820px){.ten{padding-block:48px}.ten-o{grid-template-columns:minmax(0,1fr);gap:26px}.ten-chu{grid-template-columns:1fr 1fr;gap:12px}.ten-chu div{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px;text-align:center}.ten-chu b{height:104px;font-size:66px}.ten-tho .h i{display:block;font-style:normal}}
+
 /* câu chuyện */
 .story{background:var(--kem);padding-block:64px}
 .story .inner{max-width:780px}
@@ -127,6 +148,24 @@ footer .inner{padding-block:18px;display:flex;justify-content:space-between;gap:
       <li>Dạy tiếng Trung từ năm 2018</li>
     </ul>
   </div>
+</div></section>
+
+<section class="ten" id="ten-minh"><div class="inner">
+  <div class="head">
+    <span class="eyebrow">Tên mình<span class="han">我的名字</span></span>
+    <h2>Guangyu là tên gốc của mình</h2>
+    <svg class="divider" viewBox="0 0 400 40" aria-hidden="true"><path d="M10 20H168M232 20H390" stroke-width="2"/><path d="M168 20l8-8 8 8-8 8z" stroke-width="2"/><path d="M232 20l-8-8-8 8 8 8z" stroke-width="2"/><rect x="190" y="10" width="20" height="20" fill="#CF3D2F" stroke="none"/></svg>
+  </div>
+  <div class="ten-o">
+    <div class="ten-chu" lang="zh-Hans"><div><b>光</b><span>guāng<small lang="vi">ánh sáng; chữ lót của đời mình</small></span></div><div><b>余</b><span>yú<small lang="vi">phần dư ra, còn lại; tên riêng của mình</small></span></div></div>
+    <div class="ten-loi">
+      <p>Guangyu không phải nghệ danh, mà là tên gốc của mình: 光余 (Guāngyú).</p>
+      <p>Mình là người Hoa. Trong gia đình mình, mỗi đời có một chữ lót riêng: đời cha một chữ, đời con một chữ, đời cháu lại một chữ khác. 光 là chữ của đời mình, còn 余 là tên riêng của mình.</p>
+      <p>Theo âm Hán Việt, 光余 đọc là Quang Dư. Do lỗi trong quá trình dịch thuật khi làm giấy tờ, tên tiếng Việt của mình trở thành Quang Vy. Vì vậy khi dạy tiếng Trung, mình dùng lại tên gốc.</p>
+    </div>
+  </div>
+  <blockquote class="ten-tho"><div class="h" lang="zh-Hans"><i>子可分我余光，</i><i>无损子明。</i></div><div class="p">Zǐ kě fēn wǒ yú guāng, wú sǔn zǐ míng.</div><div class="v">Bạn chia cho tôi chút ánh sáng dư, đèn của bạn cũng đâu có tối đi.</div><cite>Sử ký 史记</cite></blockquote>
+  <p class="ten-ket">Ghép hai chữ lại, mình hiểu là ánh sáng còn dư để sẻ chia. Dạy học cũng vậy: điều mình biết, chia ra không vơi đi, mà lại có thêm một người sáng đường.</p>
 </div></section>
 
 <section class="story"><div class="inner">
